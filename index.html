@@ -250,7 +250,7 @@ dialog li b{color:var(--ink);font-weight:600;font-size:14px}
 </nav>
 
 <header class="hero" id="top">
- <canvas id="hud" aria-label="Interactive demo: a pan-tilt turret tracks your cursor using the tracking code from my real turret" role="img"></canvas>
+ <canvas id="hud" aria-label="Interactive demo: a pan-tilt turret tracks a drone using the tracking code from my real turret" role="img"></canvas>
  <div class="over" id="over">
   <div class="intro">
    <span class="mono">NYU Tandon School of Engineering · 2029<br>Electrical and Computer Engineering major · Robotics minor</span>
@@ -264,11 +264,11 @@ dialog li b{color:var(--ink);font-weight:600;font-size:14px}
    </div>
   </div>
   <div class="hint">
-   <p><b>Move your cursor.</b> The turret runs the same tracking and fire code as my real one, with its real servo limits. Once locked on, it fires 7 darts a second at where the drone will be. Turn prediction off to see it fall behind.</p>
+   <p><b>Watch it track.</b> The turret runs the same tracking and fire code as my real one, with its real servo limits. Once locked on, it fires 7 darts a second at where the drone will be. Turn auto flight off to fly the drone with your cursor, or turn prediction off to see it fall behind.</p>
    <p id="codeline" hidden><a id="codelink" href="#" target="_blank" rel="noopener">See the turret code</a></p>
    <div class="tg">
     <button id="t-pred" aria-pressed="true">Predict on</button>
-    <button id="t-fly" aria-pressed="false">Auto flight off</button>
+    <button id="t-fly" aria-pressed="true">Auto flight on</button>
    </div>
    <p class="keys">Press <kbd>T</kbd> to turn auto flight on or off.</p>
   </div>
@@ -686,6 +686,7 @@ tPred.addEventListener('click', () => setPred(!predict));
 const tFly = $('#t-fly');
 const setFly = v => { autoFly = v; tFly.setAttribute('aria-pressed', v); tFly.textContent = v ? 'Auto flight on' : 'Auto flight off'; hero.style.cursor = v ? 'default' : ''; };
 tFly.addEventListener('click', () => setFly(!autoFly));
+setFly(true);
 addEventListener('keydown', e => { if (scrollY > H * .5 || e.target.closest?.('input,textarea,dialog')) return; if (e.key === 'p' || e.key === 'P') setPred(!predict); if (e.key === 't' || e.key === 'T') setFly(!autoFly); });
 
 const step = dt => {
