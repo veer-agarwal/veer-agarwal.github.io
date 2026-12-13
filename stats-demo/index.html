@@ -12,10 +12,8 @@
   --accent:#57068c;--accent-ink:#fff;--ok:#1f8f4e;--warn:#b45309;--bad:#b3261e;
   --g0:#c62828;--g1:#e07b1a;--g2:#c9a400;--g3:#3f9a3f;--g4:#1f6fd1;
   --tap:56px;
-  color-scheme:light dark;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#111114;--card:#1c1c22;--ink:#f1f1f4;--muted:#9a9aa6;--line:#2e2e37;}
+  color-scheme:dark;
+  --bg:#111114;--card:#1c1c22;--ink:#f1f1f4;--muted:#9a9aa6;--line:#2e2e37;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -81,7 +79,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:40px
 <section id="home" class="screen active">
   <div class="topbar">
     <h1>MVB Serve &amp; Pass Stats</h1>
-    <button class="pill" id="syncPillHome" style="flex:0" onclick="UI.openSetup()">Demo</button>
+    <button class="pill" id="syncPillHome" style="flex:0" onclick="UI.toast('Demo: taps stay in this window')">Demo</button>
   </div>
 
   <div class="card">
@@ -102,7 +100,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:40px
   <div class="label">Games &amp; practices</div>
   <div id="gameList" class="list"></div>
   <p class="hint">Demo copy for my portfolio: taps stay in this window. In the real app every serve and pass goes to the coaches' Google Sheet as it's tapped, and queues on the phone if the gym Wi-Fi drops.</p>
-  <div class="row" style="margin-top:8px"><button class="ghost small" onclick="UI.openSetup()">Connection settings</button><button class="ghost small" onclick="UI.openRoster()">Roster (offline fallback)</button></div>
+  <div class="row" style="margin-top:8px"><button class="ghost small" onclick="UI.openRoster()">Edit roster</button></div>
 </section>
 
 <!-- ============ GAME ============ -->
@@ -116,7 +114,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:40px
   <div class="row" style="margin:4px 0 10px">
     <button onclick="UI.openSub()">Sub</button>
     <button id="newSetBtn" onclick="UI.newSet()">New set</button>
-    <button class="pill" id="syncPillGame" onclick="UI.openSetup()">Demo</button>
+    <button class="pill" id="syncPillGame" onclick="UI.toast('Demo: taps stay in this window')">Demo</button>
   </div>
 
   <div id="lineupPanel" class="card" hidden>
