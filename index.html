@@ -167,6 +167,11 @@ dialog{margin:auto;width:min(920px,100% - 24px);max-height:min(92vh,980px);backg
 dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
 dialog .media{aspect-ratio:16/8;background:#050505;border-bottom:1px solid var(--line);position:relative}
 dialog .media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+dialog .media.demo{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 16px 18px}
+dialog .media.demo>*{position:relative;inset:auto}
+.phone{width:min(320px,100%);height:min(640px,72vh);border:1.5px solid var(--line2);border-radius:38px;padding:10px;background:#000;box-shadow:0 0 0 6px #0b0b0b,0 30px 80px rgba(155,92,246,.12)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:28px;background:#111114;display:block}
+dialog .media.demo p{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute);margin:0;text-align:center}
 dialog .in{padding:32px clamp(20px,4vw,44px) 40px}
 dialog .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 dialog .when{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
@@ -310,7 +315,7 @@ const SITE = {
   email: "",
   resume: "",
   media: { turret: "", arc: "", arm: "", glove: "", droid: "", stats: "" },
-  code: { turret: "https://github.com/veer-agarwal/robotarm", arc: "", arm: "https://github.com/veer-agarwal/robotarm", glove: "", droid: "", stats: "" }
+  code: { turret: "https://github.com/veer-agarwal/robotarm", arc: "", arm: "https://github.com/veer-agarwal/robotarm", glove: "", droid: "", stats: "https://github.com/veer-agarwal/volleyballstats" }
 };
 
 const P = [
@@ -371,7 +376,7 @@ const P = [
    next:"Bring up the custom board and get the droid driving under its own control." },
  { id:"stats", title:"Volleyball stats web app", when:"For NYU men's volleyball, fall 2026",
    tags:["Software"],
-   short:"A phone web app my team's manager uses to log live serve and pass stats during games and practices.",
+   short:"A phone web app my team's manager uses to log live serve and pass stats during games and practices. Open it to try a live demo.",
    stats:[],
    bullets:[
     ["What it does","the manager taps in serve and pass grades by player, with substitutions, and the numbers land in the coaches' Google Sheets live."],
@@ -494,7 +499,7 @@ const open = id => {
  const i = P.findIndex(p => p.id === id); if (i < 0) return false;
  const p = P[i], prev = P[(i + P.length - 1) % P.length], nx = P[(i + 1) % P.length];
  dlg.innerHTML = `
-  <div class="media">${media(p.id, true)}</div>
+  ${p.id === 'stats' ? `<div class="media demo"><div class="phone"><iframe src="stats-demo/index.html" title="Live demo of the volleyball stats app" loading="lazy"></iframe></div><p>LIVE DEMO · TAP A PLAYER, THEN A GRADE · NOTHING IS SENT ANYWHERE</p></div>` : `<div class="media">${media(p.id, true)}</div>`}
   <div class="in">
    <div class="top"><div><span class="when">${p.when}</span><h3 id="d-title">${p.title}</h3></div><button class="x" id="d-x" aria-label="Close">${ico('x')}</button></div>
    <p class="lead">${p.short}</p>
