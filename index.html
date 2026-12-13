@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Veer Agarwal, robotics</title>
-<meta name="claude:search" content="A personal robotics engineering portfolio website. The opening screen is a full-screen black camera view where a drawn pan-tilt turret tracks the visitor's cursor with a targeting display: search, track, lock and fire states, angle tapes and a laser line. Below it are filterable project cards that open into case studies, an experience list, skills and contact links. Black and white with violet and gold accents, clean and minimal. Also called a portfolio site, personal homepage or project showcase.">
+<meta name="claude:search" content="A personal robotics engineering portfolio website. The opening screen is a full-screen black camera view where a drawn pan-tilt turret tracks the visitor's cursor with a targeting display: search, track, lock and fire states, angle tapes and a laser line. Below it are filterable project cards that open into case studies, an experience list, skills and contact links. Black and white with violet accents and red for firing, clean and minimal. Also called a portfolio site, personal homepage or project showcase.">
 <meta name="description" content="Veer Agarwal: Electrical and Computer Engineering at NYU Tandon. Robotics projects in perception, controls and simulation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 :root{
  --bg:#000;--bg2:#0a0a0a;--card:#0d0d0d;--line:#1c1c1c;--line2:#2a2a2a;
  --ink:#f4f4f4;--mute:#8c8c8c;--dim:#555;
- --vio:#9b5cf6;--gold:#f2c14e;
+ --vio:#9b5cf6;--red:#ff4545;
  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
@@ -114,7 +114,7 @@ h2{font-size:clamp(34px,4.6vw,56px);font-weight:600;letter-spacing:-.035em;line-
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:8px 0 4px}
 .stats b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
 .stats span{font-size:12px;color:var(--mute);line-height:1.4;display:block}
-.pill{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);background:#000}
+.pill{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--vio);color:var(--vio);background:#000}
 
 /* experience */
 .xp{border-top:1px solid var(--line)}
@@ -425,10 +425,10 @@ const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[n
 const SKI = ["Simulation","Perception","Embedded","Software","Fab"];
 
 /* ---------- line drawings shown until a photo or video is added ---------- */
-const W_ = '#e9e9e9', G_ = '#2a2a2a', M_ = '#6a6a6a', C_ = '#9b5cf6', O_ = '#f2c14e';
+const W_ = '#e9e9e9', G_ = '#2a2a2a', M_ = '#6a6a6a', C_ = '#9b5cf6', O_ = '#9b5cf6', R_ = '#ff4545';
 const grid = `<g stroke="#121212">${[...Array(11)].map((_,i)=>`<line x1="${i*40}" y1="0" x2="${i*40}" y2="250"/>`).join('')}${[...Array(7)].map((_,i)=>`<line x1="0" y1="${i*40+5}" x2="400" y2="${i*40+5}"/>`).join('')}</g>`;
 const ART = {
- turret:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${G_}"><circle cx="272" cy="86" r="58"/><circle cx="272" cy="86" r="30"/></g><path d="M272 66 L292 86 L272 106 L252 86Z" fill="none" stroke="${C_}" stroke-width="1.5"/><g transform="translate(272 86)" stroke="${W_}" stroke-width="2.2"><line x1="-11" y1="-6" x2="11" y2="6"/><line x1="-11" y1="6" x2="11" y2="-6"/></g><line x1="164" y1="160" x2="268" y2="90" stroke="${O_}" stroke-width="1.8"/><g fill="none" stroke="${W_}" stroke-width="1.6"><path d="M92 232 H178"/><path d="M104 232 V214 H166 V232"/><path d="M118 214 L124 188 H146 L152 214"/><g transform="translate(135 182) rotate(-34)"><rect x="-20" y="-12" width="40" height="24" rx="5"/><rect x="20" y="-4" width="26" height="8" rx="2"/><circle cx="-6" cy="0" r="5" stroke="${C_}"/></g></g></svg>`,
+ turret:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${G_}"><circle cx="272" cy="86" r="58"/><circle cx="272" cy="86" r="30"/></g><path d="M272 66 L292 86 L272 106 L252 86Z" fill="none" stroke="${C_}" stroke-width="1.5"/><g transform="translate(272 86)" stroke="${W_}" stroke-width="2.2"><line x1="-11" y1="-6" x2="11" y2="6"/><line x1="-11" y1="6" x2="11" y2="-6"/></g><line x1="164" y1="160" x2="268" y2="90" stroke="${R_}" stroke-width="1.8"/><g fill="none" stroke="${W_}" stroke-width="1.6"><path d="M92 232 H178"/><path d="M104 232 V214 H166 V232"/><path d="M118 214 L124 188 H146 L152 214"/><g transform="translate(135 182) rotate(-34)"><rect x="-20" y="-12" width="40" height="24" rx="5"/><rect x="20" y="-4" width="26" height="8" rx="2"/><circle cx="-6" cy="0" r="5" stroke="${C_}"/></g></g></svg>`,
  arc:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${W_}" stroke-width="1.6"><rect x="104" y="148" width="192" height="44" rx="8"/>${[118,170,230,282].map(x=>`<circle cx="${x}" cy="198" r="16"/><circle cx="${x}" cy="198" r="5" stroke="${M_}"/>`).join('')}<rect x="182" y="114" width="36" height="34" rx="4"/><g transform="translate(200 104)"><rect x="-32" y="-16" width="64" height="32" rx="7"/><rect x="32" y="-5" width="58" height="10" rx="2"/><circle cx="-12" cy="0" r="7" stroke="${C_}"/></g></g><g stroke="${M_}" stroke-dasharray="3 5"><line x1="290" y1="104" x2="370" y2="70"/></g><circle cx="372" cy="69" r="4" fill="${C_}"/><text x="40" y="44" fill="${M_}" font-size="11" font-family="JetBrains Mono, monospace" letter-spacing="1">GAZEBO · ROS 2</text></svg>`,
  arm:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<line x1="40" y1="222" x2="360" y2="222" stroke="${G_}"/><g fill="none" stroke="${W_}" stroke-width="1.6" stroke-linejoin="round"><path d="M110 222 V200 H170 V222"/><path d="M128 200 L140 112 L156 112 L162 200"/><circle cx="148" cy="106" r="13"/><path d="M158 98 L246 120 L242 136 L152 116"/><circle cx="250" cy="130" r="10"/><path d="M254 138 L270 172 L258 176 L244 142"/><path d="M258 176 L254 196 M270 172 L280 192"/><rect x="261" y="152" width="12" height="9" rx="2" stroke="${C_}"/></g><rect x="252" y="196" width="34" height="24" rx="3" fill="none" stroke="${O_}" stroke-width="1.6"/></svg>`,
  glove:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${G_}" stroke-dasharray="3 6"><path d="M300 70 q36 24 26 62"/><path d="M318 48 q56 34 40 96"/></g><path d="M150 236 L150 156 Q140 146 140 126 L140 76 Q140 64 152 64 Q164 64 164 76 L164 116 L168 116 L168 56 Q168 44 180 44 Q192 44 192 56 L192 112 L196 112 L196 52 Q196 40 208 40 Q220 40 220 52 L220 114 L224 114 L224 66 Q224 54 236 54 Q248 54 248 66 L248 144 Q248 154 262 134 L276 116 Q286 104 296 112 Q304 120 296 132 L262 190 Q246 214 240 236" fill="none" stroke="${W_}" stroke-width="1.6"/>${[[152,72],[180,52],[208,48],[236,62]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${C_}"/>`).join('')}<rect x="174" y="152" width="52" height="36" rx="5" fill="none" stroke="${W_}" stroke-width="1.4"/><rect x="184" y="162" width="14" height="8" fill="none" stroke="${C_}"/></svg>`,
@@ -580,7 +580,7 @@ const tgt = { x: 0, y: 0 }, vel = { x: 0, y: 0 }, mouse = { x: 0, y: 0 }, hist =
 let darts = [], bursts = [];
 const RATE = 7, DART_V = 7000;                 // darts per second (the real blaster), dart speed in px/s
 const LEAD_FADE = [4, 10];                     // deg/s: no lead below 4, full lead above 10 (turret_track.py)
-let kp = null, kt = null, head = null, goal = null, aimFl = 0, meas = { x: 0, y: 0 };
+let kp = null, kt = null, head = null, goal = null, aimFl = 0, leadS = 0, holdGoal = false, disp = null, meas = { x: 0, y: 0 };
 const piv = () => W > 900 ? { x: W * 0.6, y: H - 64 } : { x: W * 0.74, y: H - 110 };
 const autoPos = t => ({ x: W * (W > 900 ? .6 : .5) + W * .22 * Math.sin(t * .7) + W * .05 * Math.sin(t * 1.9), y: H * .42 + H * .16 * Math.sin(t * 1.15 + .8) });
 const p0 = autoPos(0); tgt.x = p0.x; tgt.y = p0.y;
@@ -624,16 +624,27 @@ const step = dt => {
   // darts also lead by their flight time, faded out on a slow target (turret_track.py)
   const pv0 = piv(), flight = Math.hypot(m.x - pv0.x, m.y - pv0.y) / DART_V;
   const rate = Math.hypot(kp.x[1], kt.x[1]), w = Math.min(1, Math.max(0, (rate - LEAD_FADE[0]) / (LEAD_FADE[1] - LEAD_FADE[0])));
-  const lead = (LEAD + flight) * w; leadMs = predict ? Math.round(lead * 1000) : 0; aimFl = flight * w;
+  const lead = (LEAD + flight) * w; leadMs = predict ? Math.round(lead * 1000) : 0; aimFl = flight * w; leadS = lead;
+  holdGoal = Math.max(Math.abs(kp.x[1]), Math.abs(kt.x[1])) > RUNAWAY;
   if (!predict) goal = { p: mp, t: mt };
   else if (Math.max(Math.abs(kp.x[1]), Math.abs(kt.x[1])) <= RUNAWAY) goal = { p: kp.at(clock + lead), t: kt.at(clock + lead) };
  }
  if (!head || !goal || !kp) return 99;
+ // between camera frames the filter's own extrapolation keeps the goal moving, so the servo never sees a step
+ if (predict && !holdGoal) goal = { p: kp.at(clock + leadS), t: kt.at(clock + leadS) };
+ // what's drawn: the camera box, the lead mark and the aim, eased over ~30 ms so nothing ticks at the camera rate
+ const seen = predict ? { x: kp.at(clock - LATENCY) / k, y: -kt.at(clock - LATENCY) / k } : { x: meas.x, y: meas.y };
+ const show = { mx: seen.x, my: seen.y, gx: goal.p / k, gy: -goal.t / k };
+ if (!disp || Math.hypot(disp.mx - show.mx, disp.my - show.my) > 400) disp = { ...show, ax: head.p / k, ay: -head.t / k };
+ const ea = 1 - Math.exp(-dt / .03);
+ const eg = 1 - Math.exp(-dt / .06);                                  // the lead mark rides on the velocity estimate: ease it a bit more
+ disp.mx += (show.mx - disp.mx) * ea; disp.my += (show.my - disp.my) * ea; disp.gx += (show.gx - disp.gx) * eg; disp.gy += (show.gy - disp.gy) * eg;
  // servo in position mode: accelerates at most SERVO_A, tops out at SERVO_V and brakes to stop on the goal, so no jolts
  for (const a of ['p', 't']) {
   const e = goal[a] - head[a], vd = Math.sign(e) * Math.min(SERVO_V, Math.sqrt(1.6 * SERVO_A * Math.abs(e)), Math.abs(e) / .02);
   sv[a] += Math.max(-SERVO_A * dt, Math.min(SERVO_A * dt, vd - sv[a])); head[a] += sv[a] * dt;
  }
+ const eh = 1 - Math.exp(-dt / .015); disp.ax += (head.p / k - disp.ax) * eh; disp.ay += (-head.t / k - disp.ay) * eh;
  // fire rule (turret_hud.py FireControl)
  // aim error: where the muzzle points vs where the drone will be when a dart gets there
  const mpP = predict ? kp.at(clock + aimFl) : tgt.x * k, mpT = predict ? kt.at(clock + aimFl) : -tgt.y * k;
@@ -674,7 +685,7 @@ const step = dt => {
 };
 
 /* drawing */
-const C = { w: '#f2f2f2', m: '#6a6a6a', d: '#2b2b2b', f: '#141414', c: '#9b5cf6', o: '#f2c14e' };
+const C = { w: '#f2f2f2', m: '#6a6a6a', d: '#2b2b2b', f: '#141414', c: '#9b5cf6', o: '#ff4545' };
 const col = () => state === 'FIRE' ? C.o : state === 'LOCK' ? C.c : C.w;
 const mono = (s, x, y, size, color, align = 'left') => { cx.font = `500 ${size}px "JetBrains Mono", ui-monospace, monospace`; cx.fillStyle = color; cx.textAlign = align; cx.fillText(s, x, y); };
 const drawDrone = (x, y) => {                   // a small quadcopter with prop guards, like the Tello
@@ -705,7 +716,8 @@ const frame = err => {
  for (const f of [.22, .44, .66, .88]) { cx.beginPath(); cx.ellipse(cxp, cyp, R * f, R * f * .62, 0, 0, 7); cx.stroke(); }
  cx.beginPath(); cx.moveTo(0, cyp); cx.lineTo(W, cyp); cx.moveTo(cxp, 0); cx.lineTo(cxp, H); cx.stroke();
  if (!head) return;
- const aim = { x: head.p / k, y: -head.t / k }, sc = col();
+ const aim = disp ? { x: disp.ax, y: disp.ay } : { x: head.p / k, y: -head.t / k }, sc = col();
+ const mk = disp ? { x: disp.mx, y: disp.my } : meas;
  // pan tape (top)
  const ty = 92; cx.strokeStyle = C.d; cx.beginPath(); cx.moveTo(W * .2, ty); cx.lineTo(W * .8, ty); cx.stroke();
  const span = W * .3, base = head.p;
@@ -730,22 +742,22 @@ const frame = err => {
  mono(`ERR ${err.toFixed(2)}°   LEAD ${predict ? leadMs : 0} MS   LATENCY ${LATENCY * 1000} MS   ${RATE} DARTS/S   HITS ${hits}/${shots}`, W / 2, sy + 50, 10, C.m, 'center');
  // where the camera last saw it (diamond) and the lead mark
  cx.strokeStyle = sc; cx.lineWidth = 1.4; cx.beginPath();
- cx.moveTo(meas.x, meas.y - 34); cx.lineTo(meas.x + 34, meas.y); cx.lineTo(meas.x, meas.y + 34); cx.lineTo(meas.x - 34, meas.y); cx.closePath(); cx.stroke();
- if (predict && goal) { const gx = goal.p / k, gy = -goal.t / k; cx.strokeStyle = C.m; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(gx - 5, gy); cx.lineTo(gx + 5, gy); cx.moveTo(gx, gy - 5); cx.lineTo(gx, gy + 5); cx.stroke(); }
+ cx.moveTo(mk.x, mk.y - 34); cx.lineTo(mk.x + 34, mk.y); cx.lineTo(mk.x, mk.y + 34); cx.lineTo(mk.x - 34, mk.y); cx.closePath(); cx.stroke();
+ if (predict && disp) { const gx = disp.gx, gy = disp.gy; cx.strokeStyle = C.m; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(gx - 5, gy); cx.lineTo(gx + 5, gy); cx.moveTo(gx, gy - 5); cx.lineTo(gx, gy + 5); cx.stroke(); }
  drawDrone(tgt.x, tgt.y);
  // turret
  const pv = piv(), ang = Math.atan2(aim.y - pv.y, aim.x - pv.x);
  const tip = { x: pv.x + Math.cos(ang) * 58, y: pv.y + Math.sin(ang) * 58 };
- cx.save(); cx.strokeStyle = 'rgba(242,193,78,.16)'; cx.lineWidth = 1;          // laser: always on, very dim
+ cx.save(); cx.strokeStyle = 'rgba(255,69,69,.16)'; cx.lineWidth = 1;          // laser: always on, very dim
  cx.beginPath(); cx.moveTo(tip.x, tip.y); cx.lineTo(aim.x, aim.y); cx.stroke();
- cx.fillStyle = 'rgba(242,193,78,.45)'; cx.beginPath(); cx.arc(aim.x, aim.y, 1.8, 0, 7); cx.fill(); cx.restore();
+ cx.fillStyle = 'rgba(255,69,69,.45)'; cx.beginPath(); cx.arc(aim.x, aim.y, 1.8, 0, 7); cx.fill(); cx.restore();
  for (const d of darts) {                                                           // darts in flight
   const u = 1 / DART_V, tx = d.x - d.vx * u * 26, ty = d.y - d.vy * u * 26;
-  const g = cx.createLinearGradient(tx, ty, d.x, d.y); g.addColorStop(0, 'rgba(242,193,78,0)'); g.addColorStop(1, C.o);
+  const g = cx.createLinearGradient(tx, ty, d.x, d.y); g.addColorStop(0, 'rgba(255,69,69,0)'); g.addColorStop(1, C.o);
   cx.strokeStyle = g; cx.lineWidth = 2.2; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(d.x, d.y); cx.stroke(); cx.lineCap = 'butt';
  }
  for (const b of bursts) {                                                          // impacts
-  const f = b.age / .35; cx.strokeStyle = b.hit ? `rgba(242,193,78,${1 - f})` : `rgba(140,140,140,${.6 * (1 - f)})`;
+  const f = b.age / .35; cx.strokeStyle = b.hit ? `rgba(255,69,69,${1 - f})` : `rgba(140,140,140,${.6 * (1 - f)})`;
   cx.lineWidth = 1.4; cx.beginPath(); cx.arc(b.x, b.y, 4 + f * (b.hit ? 22 : 10), 0, 7); cx.stroke();
  }
  cx.strokeStyle = C.w; cx.lineWidth = 1.5; cx.lineJoin = 'round';
