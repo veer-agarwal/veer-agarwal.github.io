@@ -185,6 +185,9 @@ dialog .gal h4{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-
 .gal figcaption{font-size:13.5px;color:var(--mute);line-height:1.45}
 .gal figcaption b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:2px}
 .gal figcaption i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dim);margin-right:6px}
+.gal .grid3.two{grid-template-columns:repeat(2,1fr)}
+.gal .two figure.wide{grid-column:auto}
+.gal .two .gbox{height:auto;aspect-ratio:16/10}
 @media (max-width:640px){.gal .grid3{grid-template-columns:1fr}.gal figure.wide{grid-column:auto}.gal .gbox{height:auto;aspect-ratio:9/12}.gal figure.wide .box{aspect-ratio:16/9}dialog .media.tall{height:min(64vh,560px)}}
 dialog .in{padding:32px clamp(20px,4vw,44px) 40px}
 dialog .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
@@ -226,7 +229,7 @@ dialog li b{color:var(--ink);font-weight:600;font-size:14px}
  <div class="wrap">
   <a class="brand" href="#top"><i></i>Veer Agarwal</a>
   <div class="nl" id="navlinks">
-   <a class="tx" href="#work">Work</a>
+   <a class="tx" href="#work">Projects</a>
    <a class="tx" href="#experience">Experience</a>
    <a class="tx" href="#skills">Skills</a>
    <a class="tx" href="#about">About</a>
@@ -244,7 +247,7 @@ dialog li b{color:var(--ink);font-weight:600;font-size:14px}
    <h1>Veer<br>Agarwal</h1>
    <p>Perception, controls and simulation for real hardware. Right now: <b>NYU's RoboMaster team</b> and a <b>counter-drone turret</b>.</p>
    <div class="btns">
-    <a class="btn main" href="#work">View work</a>
+    <a class="btn main" href="#work">View projects</a>
     <a class="btn" id="h-cv" href="#" hidden></a>
     <a class="btn" id="h-gh" href="#" hidden></a>
     <a class="btn" id="h-li" href="#" hidden></a>
@@ -267,7 +270,7 @@ dialog li b{color:var(--ink);font-weight:600;font-size:14px}
 <section id="work">
  <div class="wrap">
   <div class="sh rv">
-   <div><span class="mono">01</span><h2>Work</h2><p class="sub">Open a project for the full write-up, video and what I learned.</p></div>
+   <div><span class="mono">01</span><h2>Projects</h2><p class="sub">Open a project for the full write-up, video and what I learned.</p></div>
    <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
   </div>
   <div class="grid" id="grid"></div>
@@ -294,7 +297,6 @@ dialog li b{color:var(--ink);font-weight:600;font-size:14px}
   <div class="ab rv">
    <div>
     <p class="big">I'm a sophomore in <b>Electrical and Computer Engineering</b> at NYU Tandon, with minors in Robotics and Computer Science. Most of my free time goes into building things at my desk and in the NYU makerspace.</p>
-    <p class="more2">I'm looking for a summer 2027 robotics or hardware engineering internship, full time from June to August, and I'm willing to obtain a security clearance.</p>
    </div>
    <div class="facts" id="facts"></div>
   </div>
@@ -331,7 +333,7 @@ const SITE = {
   github: "https://github.com/veer-agarwal",
   email: "",
   resume: "",
-  media: { turret: "media/turret-hud.mp4", arc: "media/arc-sim-first.mp4", arm: "media/arm-pick.mp4", glove: "", droid: "", stats: "" },
+  media: { turret: "media/turret-hud.mp4", arc: "media/arc-dashboard.mp4", arm: "media/arm-pick.mp4", glove: "", droid: "", stats: "" },
   gallery: {
    turret: [
     { src: "media/turret-final.mp4", tall: true, label: "Final test", note: "Flying the drone from my phone while the turret tracks it." },
@@ -342,7 +344,11 @@ const SITE = {
     { src: "media/turret.jpg", tall: true, label: "The finished turret", note: "Next to my robot arm." }
    ],
    arc: [
-    { src: "media/arc-sim-first.mp4", wide: true, label: "First iteration, October 2026", note: "The first version of my Gazebo sim of the Sentry, driven by hand from the keyboard, with a simulated Odin1 lidar scan in RViz on the right. It later grew into ArcSim, which runs the team's real navigation and aiming code against a simulated arena and opponent." }
+    { src: "media/arc-duel-full.mp4", wide: true, label: "Final version, December 2026", note: "ArcSim running a full Sentry duel. The dashboard sets the robot's strategy, while Gazebo, RViz and the robot's own camera show it tracking the opponent." },
+    { src: "media/arc-sim-v05.mp4", wide: true, label: "First iteration, September 2026", note: "My first Gazebo sim of the Sentry, driven from the keyboard around the arena while RViz builds the lidar scan of the walls." },
+    { src: "media/arc-sim-first.mp4", wide: true, label: "Keyboard drive, October 2026", note: "A later build of the sim, still driven by hand, with the lidar scan in RViz on the right." },
+    { src: "media/arc-dashboard.mp4", wide: true, label: "The ArcSim dashboard", note: "Pick a scenario and who drives, then run a duel and change the robot's behavior rules while it plays." },
+    { src: "media/arc-nav-costmap.mp4", tall: true, label: "Navigation map", note: "The map the robot plans its path on, with the walls and the margin it keeps from them." }
    ],
    arm: [
     { src: "media/arm-pick.mp4", tall: true, label: "Picking up the block", note: "The arm closes on a block and lifts it." },
@@ -542,7 +548,8 @@ const dTop = id => {
 const dRest = id => {
  const r = gal(id).slice(1);
  if (!r.length) return '';
- return `<section class="gal"><h4>The process</h4><div class="grid3">${r.map((g, i) => `<figure class="${g.wide ? 'wide' : ''}"><div class="gbox">${galItem(g)}</div><figcaption><b><i>${String(i + 1).padStart(2, '0')}</i>${g.label}</b>${g.note || ''}</figcaption></figure>`).join('')}</div></section>`;
+ const two = r.filter(g => g.wide).length * 2 > r.length;
+ return `<section class="gal"><h4>The process</h4><div class="grid3${two ? ' two' : ''}">${r.map((g, i) => `<figure class="${g.wide ? 'wide' : ''}"><div class="gbox">${galItem(g)}</div><figcaption><b><i>${String(i + 1).padStart(2, '0')}</i>${g.label}</b>${g.note || ''}</figcaption></figure>`).join('')}</div></section>`;
 };
 const open = id => {
  const i = P.findIndex(p => p.id === id); if (i < 0) return false;
