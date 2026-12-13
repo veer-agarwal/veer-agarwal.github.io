@@ -644,8 +644,18 @@ const step = dt => {
  const show = { mx: seen.x, my: seen.y, gx: goal.p / k, gy: -goal.t / k };
  if (!disp || Math.hypot(disp.mx - show.mx, disp.my - show.my) > 400) disp = { ...show, ax: head.p / k, ay: -head.t / k };
  const ea = 1 - Math.exp(-dt / .03);
- const eg = 1 - Math.exp(-dt / .06);                                  // the lead mark rides on the velocity estimate: ease it a bit more
- disp.mx += (show.mx - disp.mx) * ea; disp.my += (show.my - disp.my) * ea; disp.gx += (show.gx - disp.gx) * eg; disp.gy += (show.gy - disp.gy) * eg;
+ disp.mx += (show.mx - disp.mx) * ea; disp.my += (show.my - disp.my) * ea;
+ // the lead mark, drawn for looks: where the drone is now plus a heavily smoothed velocity times a smoothed lead,
+ // then a critically damped spring on top, so it glides instead of twitching with every camera frame
+ if (!disp.sv) disp.sv = { vx: 0, vy: 0, l: leadS, px: kp.at(clock) / k, py: -kt.at(clock) / k, gvx: 0, gvy: 0 };
+ const S = disp.sv, ev = 1 - Math.exp(-dt / .08), ep = 1 - Math.exp(-dt / .02);
+ S.vx += (kp.x[1] / k - S.vx) * ev; S.vy += (-kt.x[1] / k - S.vy) * ev; S.l += ((predict ? leadS : 0) - S.l) * ev;
+ S.px += (kp.at(clock) / k - S.px) * ep; S.py += (-kt.at(clock) / k - S.py) * ep;
+ const wx = S.px + S.vx * S.l, wy = S.py + S.vy * S.l, WN = 28;
+ for (let n = Math.ceil(dt * 240), h = dt / n, i = 0; i < n; i++) {
+  S.gvx += (WN * WN * (wx - disp.gx) + 2 * WN * (S.vx - S.gvx)) * h; S.gvy += (WN * WN * (wy - disp.gy) + 2 * WN * (S.vy - S.gvy)) * h;
+  disp.gx += S.gvx * h; disp.gy += S.gvy * h;
+ }
  // servo in position mode: accelerates at most SERVO_A, tops out at SERVO_V and brakes to stop on the goal, so no jolts
  for (const a of ['p', 't']) {
   const e = goal[a] - head[a], vd = Math.sign(e) * Math.min(SERVO_V, Math.sqrt(1.6 * SERVO_A * Math.abs(e)), Math.abs(e) / .02);
