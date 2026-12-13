@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Veer Agarwal, robotics</title>
-<meta name="claude:search" content="A personal robotics engineering portfolio website. The opening screen is a full-screen black camera view where a drawn pan-tilt turret tracks the visitor's cursor with a targeting display: search, track, lock and fire states, angle tapes and a laser line. Below it are filterable project cards that open into case studies, an experience list, skills and contact links. Black and white with cyan and orange accents, clean and minimal. Also called a portfolio site, personal homepage or project showcase.">
+<meta name="claude:search" content="A personal robotics engineering portfolio website. The opening screen is a full-screen black camera view where a drawn pan-tilt turret tracks the visitor's cursor with a targeting display: search, track, lock and fire states, angle tapes and a laser line. Below it are filterable project cards that open into case studies, an experience list, skills and contact links. Black and white with violet and gold accents, clean and minimal. Also called a portfolio site, personal homepage or project showcase.">
 <meta name="description" content="Veer Agarwal: Electrical and Computer Engineering at NYU Tandon. Robotics projects in perception, controls and simulation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 :root{
  --bg:#000;--bg2:#0a0a0a;--card:#0d0d0d;--line:#1c1c1c;--line2:#2a2a2a;
  --ink:#f4f4f4;--mute:#8c8c8c;--dim:#555;
- --cyan:#5ee6ff;--orange:#ffa23a;
+ --vio:#9b5cf6;--gold:#f2c14e;
  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
@@ -25,19 +25,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-:focus-visible{outline:1.5px solid var(--cyan);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:1.5px solid var(--vio);outline-offset:3px;border-radius:4px}
 
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 nav.solid{background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
-.brand i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--vio);box-shadow:0 0 12px var(--vio)}
 .nl{display:flex;gap:4px;align-items:center}
 .nl a{padding:8px 12px;border-radius:999px;color:var(--mute);font-size:14px;transition:color .2s}
 .nl a:hover,.nl a.on{color:var(--ink)}
 .nl .ic{padding:8px;display:inline-flex}
-.nl .ic:hover{color:var(--cyan)}
+.nl .ic:hover{color:var(--vio)}
 @media (max-width:720px){.nl a.tx{display:none}}
 
 /* hero */
@@ -60,7 +60,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hint p{color:var(--mute);font-size:13px;line-height:1.55;margin-bottom:12px}
 .hint p b{color:var(--ink);font-weight:500}
 .hint a{color:var(--ink);border-bottom:1px solid var(--line2);cursor:pointer}
-.hint a:hover{border-color:var(--cyan)}
+.hint a:hover{border-color:var(--vio)}
 .tg{display:flex;gap:8px}
 .tg button{font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:7px 10px;border:1px solid var(--line2);border-radius:6px;color:var(--mute);cursor:pointer;background:rgba(0,0,0,.5)}
 .tg button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
@@ -101,7 +101,7 @@ h2{font-size:clamp(34px,4.6vw,56px);font-weight:600;letter-spacing:-.035em;line-
 .card p{color:var(--mute);font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:8px}
 .tags span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#a8a8a8}
-.tags .ico{width:13px;height:13px;color:var(--cyan)}
+.tags .ico{width:13px;height:13px;color:var(--vio)}
 .more{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);margin-top:6px}
 .more .ico{width:14px;height:14px;transition:transform .2s}
 .card:hover .more .ico{transform:translate(2px,-2px)}
@@ -114,26 +114,26 @@ h2{font-size:clamp(34px,4.6vw,56px);font-weight:600;letter-spacing:-.035em;line-
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:8px 0 4px}
 .stats b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
 .stats span{font-size:12px;color:var(--mute);line-height:1.4;display:block}
-.pill{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--orange);color:var(--orange);background:#000}
+.pill{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);background:#000}
 
 /* experience */
 .xp{border-top:1px solid var(--line)}
 .xp article{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--line)}
 .xp .when{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.04em;display:flex;align-items:flex-start;gap:10px;padding-top:4px}
 .xp .when i{width:7px;height:7px;border-radius:50%;background:var(--line2);margin-top:5px;flex:none}
-.xp .now .when i{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.xp .now .when i{background:var(--vio);box-shadow:0 0 10px var(--vio)}
 .xp h3{font-size:20px;font-weight:600;letter-spacing:-.015em}
 .xp .role{color:var(--mute);font-size:14px;margin:2px 0 10px}
 .xp p{color:#bdbdbd;max-width:680px}
 .xp a{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;border-bottom:1px solid var(--line2)}
-.xp a:hover{border-color:var(--cyan)}
+.xp a:hover{border-color:var(--vio)}
 @media (max-width:720px){.xp article{grid-template-columns:1fr;gap:8px}}
 
 /* skills */
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .sk div{background:var(--bg);padding:26px}
 .sk h3{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin-bottom:10px}
-.sk h3 .ico{color:var(--cyan)}
+.sk h3 .ico{color:var(--vio)}
 .sk p{color:var(--mute);font-size:14px}
 
 /* about */
@@ -144,7 +144,7 @@ h2{font-size:clamp(34px,4.6vw,56px);font-weight:600;letter-spacing:-.035em;line-
 .facts{display:flex;flex-direction:column}
 .facts div{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
 .facts div:first-child{border-top:1px solid var(--line)}
-.facts .ico{width:20px;height:20px;color:var(--cyan);margin-top:2px}
+.facts .ico{width:20px;height:20px;color:var(--vio);margin-top:2px}
 .facts b{display:block;font-weight:600}
 .facts span{color:var(--mute);font-size:14px}
 @media (max-width:860px){.ab{grid-template-columns:1fr;gap:40px}}
@@ -157,7 +157,7 @@ footer .who b{color:var(--ink);font-weight:500}
 .fl{display:flex;gap:8px;flex-wrap:wrap}
 .fl a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;font-size:13px;color:#cfcfcf;transition:all .2s}
 .fl a:hover{border-color:var(--ink);color:var(--ink)}
-.fl .ico{color:var(--cyan);width:15px;height:15px}
+.fl .ico{color:var(--vio);width:15px;height:15px}
 .fl a[hidden]{display:none}
 
 /* dialog */
@@ -180,7 +180,7 @@ dialog li b{color:var(--ink);font-weight:600;font-size:14px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
 @media (max-width:640px){.row2{grid-template-columns:1fr}}
 .box{border:1px solid var(--line);border-radius:14px;padding:18px}
-.box h4{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);font-weight:500;margin-bottom:8px}
+.box h4{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--vio);font-weight:500;margin-bottom:8px}
 .box p{color:#c4c4c4;font-size:15px}
 .tools{color:var(--mute);font-size:14px;margin-bottom:22px}
 .tools b{color:var(--ink);font-weight:500}
@@ -425,7 +425,7 @@ const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[n
 const SKI = ["Simulation","Perception","Embedded","Software","Fab"];
 
 /* ---------- line drawings shown until a photo or video is added ---------- */
-const W_ = '#e9e9e9', G_ = '#2a2a2a', M_ = '#6a6a6a', C_ = '#5ee6ff', O_ = '#ffa23a';
+const W_ = '#e9e9e9', G_ = '#2a2a2a', M_ = '#6a6a6a', C_ = '#9b5cf6', O_ = '#f2c14e';
 const grid = `<g stroke="#121212">${[...Array(11)].map((_,i)=>`<line x1="${i*40}" y1="0" x2="${i*40}" y2="250"/>`).join('')}${[...Array(7)].map((_,i)=>`<line x1="0" y1="${i*40+5}" x2="400" y2="${i*40+5}"/>`).join('')}</g>`;
 const ART = {
  turret:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${G_}"><circle cx="272" cy="86" r="58"/><circle cx="272" cy="86" r="30"/></g><path d="M272 66 L292 86 L272 106 L252 86Z" fill="none" stroke="${C_}" stroke-width="1.5"/><g transform="translate(272 86)" stroke="${W_}" stroke-width="2.2"><line x1="-11" y1="-6" x2="11" y2="6"/><line x1="-11" y1="6" x2="11" y2="-6"/></g><line x1="164" y1="160" x2="268" y2="90" stroke="${O_}" stroke-width="1.8"/><g fill="none" stroke="${W_}" stroke-width="1.6"><path d="M92 232 H178"/><path d="M104 232 V214 H166 V232"/><path d="M118 214 L124 188 H146 L152 214"/><g transform="translate(135 182) rotate(-34)"><rect x="-20" y="-12" width="40" height="24" rx="5"/><rect x="20" y="-4" width="26" height="8" rx="2"/><circle cx="-6" cy="0" r="5" stroke="${C_}"/></g></g></svg>`,
@@ -674,7 +674,7 @@ const step = dt => {
 };
 
 /* drawing */
-const C = { w: '#f2f2f2', m: '#6a6a6a', d: '#2b2b2b', f: '#141414', c: '#5ee6ff', o: '#ffa23a' };
+const C = { w: '#f2f2f2', m: '#6a6a6a', d: '#2b2b2b', f: '#141414', c: '#9b5cf6', o: '#f2c14e' };
 const col = () => state === 'FIRE' ? C.o : state === 'LOCK' ? C.c : C.w;
 const mono = (s, x, y, size, color, align = 'left') => { cx.font = `500 ${size}px "JetBrains Mono", ui-monospace, monospace`; cx.fillStyle = color; cx.textAlign = align; cx.fillText(s, x, y); };
 const drawDrone = (x, y) => {                   // a small quadcopter with prop guards, like the Tello
@@ -736,16 +736,16 @@ const frame = err => {
  // turret
  const pv = piv(), ang = Math.atan2(aim.y - pv.y, aim.x - pv.x);
  const tip = { x: pv.x + Math.cos(ang) * 58, y: pv.y + Math.sin(ang) * 58 };
- cx.save(); cx.strokeStyle = 'rgba(255,162,58,.16)'; cx.lineWidth = 1;          // laser: always on, very dim
+ cx.save(); cx.strokeStyle = 'rgba(242,193,78,.16)'; cx.lineWidth = 1;          // laser: always on, very dim
  cx.beginPath(); cx.moveTo(tip.x, tip.y); cx.lineTo(aim.x, aim.y); cx.stroke();
- cx.fillStyle = 'rgba(255,162,58,.45)'; cx.beginPath(); cx.arc(aim.x, aim.y, 1.8, 0, 7); cx.fill(); cx.restore();
+ cx.fillStyle = 'rgba(242,193,78,.45)'; cx.beginPath(); cx.arc(aim.x, aim.y, 1.8, 0, 7); cx.fill(); cx.restore();
  for (const d of darts) {                                                           // darts in flight
   const u = 1 / DART_V, tx = d.x - d.vx * u * 26, ty = d.y - d.vy * u * 26;
-  const g = cx.createLinearGradient(tx, ty, d.x, d.y); g.addColorStop(0, 'rgba(255,162,58,0)'); g.addColorStop(1, C.o);
+  const g = cx.createLinearGradient(tx, ty, d.x, d.y); g.addColorStop(0, 'rgba(242,193,78,0)'); g.addColorStop(1, C.o);
   cx.strokeStyle = g; cx.lineWidth = 2.2; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(d.x, d.y); cx.stroke(); cx.lineCap = 'butt';
  }
  for (const b of bursts) {                                                          // impacts
-  const f = b.age / .35; cx.strokeStyle = b.hit ? `rgba(255,162,58,${1 - f})` : `rgba(140,140,140,${.6 * (1 - f)})`;
+  const f = b.age / .35; cx.strokeStyle = b.hit ? `rgba(242,193,78,${1 - f})` : `rgba(140,140,140,${.6 * (1 - f)})`;
   cx.lineWidth = 1.4; cx.beginPath(); cx.arc(b.x, b.y, 4 + f * (b.hit ? 22 : 10), 0, 7); cx.stroke();
  }
  cx.strokeStyle = C.w; cx.lineWidth = 1.5; cx.lineJoin = 'round';
