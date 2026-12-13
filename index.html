@@ -108,14 +108,23 @@ h2{font-size:clamp(34px,4.6vw,56px);font-weight:600;letter-spacing:-.035em;line-
 .more .ico{width:14px;height:14px;transition:transform .2s}
 .card:hover .more .ico{transform:translate(2px,-2px)}
 .grid .card.rv.in{position:relative;transition:opacity .8s ease,transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .35s}
-.card .art>.hv{opacity:0;transition:opacity .35s,transform .6s;background:#000}
 .card .art>.pill{inset:14px auto auto 14px;width:auto;height:auto;z-index:2}
-.card.play .art>.hv{opacity:1}
 @media (hover:hover){
- .grid .card.rv.in:hover,.grid .card.rv.in:focus-visible{transform:scale(1.06);z-index:3;border-color:var(--vio);box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 0 1px rgba(155,92,246,.35),0 0 60px rgba(155,92,246,.18)}
- .grid .card:hover .art>svg{transform:scale(1.04)}
- .grid .card.featured.rv.in:hover,.grid .card.featured.rv.in:focus-visible{transform:scale(1.03)}
+ .grid .card.rv.in:hover,.grid .card.rv.in:focus-visible{transform:translateY(-3px);border-color:var(--vio);box-shadow:0 0 0 1px rgba(155,92,246,.35),0 0 50px rgba(155,92,246,.14)}
 }
+/* hover pop-out: a larger copy of the card, shaped to its video */
+.peek{position:fixed;z-index:60;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--vio);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;opacity:0;transform-origin:0 0;box-shadow:0 40px 120px rgba(0,0,0,.85),0 0 0 1px rgba(155,92,246,.35),0 0 80px rgba(155,92,246,.2);transition:opacity .2s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
+.peek.on{opacity:1}
+.peek.row{flex-direction:row}
+.peek .pm{position:relative;flex:0 0 auto;background:#000;overflow:hidden}
+.peek .pm>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.peek .pm>iframe{position:absolute;left:50%;top:0;width:390px;height:780px;border:0;pointer-events:none;transform-origin:50% 0;background:#111114}
+.peek .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;min-width:0;border-top:1px solid var(--line)}
+.peek.row .pb{border-top:0;border-left:1px solid var(--line);justify-content:center;padding:24px}
+.peek .when{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+.peek h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.peek p{color:var(--mute);font-size:15px}
+.peek .more{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);margin-top:4px}
 .card.featured{grid-column:span 2;flex-direction:row}
 .card.featured .art{flex:1.25;aspect-ratio:auto;min-height:340px;border-bottom:0;border-right:1px solid var(--line)}
 .card.featured .body{flex:1;padding:30px}
@@ -229,6 +238,7 @@ dialog li b{color:var(--ink);font-weight:600;font-size:14px}
  .rv{opacity:1;transform:none;transition:none}
  .card,.card .art>*{transition:none}
  .grid .card.rv.in:hover,.grid .card.rv.in:focus-visible{transform:none}
+ .peek{transition:opacity .2s}
  .hero{cursor:auto}
 }
 </style>
@@ -346,13 +356,15 @@ const SITE = {
   email2: "veer.agarwal@nyu.edu",
   resume: "Resume_Veer_Agarwal.pdf",
   media: { turret: "media/turret-hud.mp4", arc: "media/arc-dashboard.mp4", arm: "media/arm-pick.mp4", glove: "media/glove-mouse-test.mp4", droid: "", stats: "" },
+  /* width / height of each hover video, so the pop-out fits it without cropping */
+  aspect: { turret: 16/9, arc: 16/9, arm: 9/16, glove: 9/16, stats: 390/780 },
   gallery: {
    turret: [
     { src: "media/turret-final.mp4", tall: true, label: "Final test", note: "Flying the drone from my phone while the turret tracks it." },
     { src: "media/turret-first-test.mp4", tall: true, label: "First tracking test", note: "An early build with only the camera on the pan-tilt, following something I move by hand." },
     { src: "media/turret-hud.mp4", wide: true, label: "Tracking through its own camera", note: "The turret searches, then locks on and holds the drone, with firing on safe and no laser yet." },
     { src: "media/turret-mech.mp4", tall: true, label: "Range test", note: "Panning and tilting the blaster through its full range." },
-    { src: "media/turret-run.mp4", tall: true, label: "Tracking run", note: "The HUD on my monitor, then the drone takes off and flies around the room." },
+    { src: "media/turret-run.mp4", tall: true, label: "Tracking run", note: "The drone takes off from the bed and flies around the room." },
     { src: "media/turret.jpg", tall: true, label: "The finished turret", note: "Next to my robot arm." }
    ],
    arc: [
@@ -418,7 +430,7 @@ const P = [
    tools:"ESP32, MPU-6050 IMU, capacitive touch sensors, C++, Arduino IDE, BLE",
    learned:"The importance of filtering and tuning noisy sensor data so the controls respond reliably.",
    next:"" },
- { id:"droid", title:"Autonomous D-O droid", when:"With a friend, in progress", wip:true,
+ { id:"droid", title:"Autonomous D-O droid", when:"Personal project, in progress", wip:true,
    tags:["Embedded","Perception"],
    short:"A self-driving, voice-responsive version of the open-source D-O v2 droid, with a custom control board.",
    stats:[],
@@ -534,20 +546,17 @@ chips.innerHTML = FILTERS.map(f => `<button data-f="${f}" aria-pressed="${f===fi
 const card = p => {
  const feat = p.featured && filter === 'All';
  return `<button class="card${feat ? ' featured' : ''} rv" data-id="${p.id}" aria-label="Open ${p.title}">
-  <div class="art">${ART[p.id]}${hoverVid(p.id)}${p.wip ? '<span class="pill">In progress</span>' : ''}</div>
+  <div class="art">${ART[p.id]}${p.wip ? '<span class="pill">In progress</span>' : ''}</div>
   <div class="body">
    <span class="when">${p.when}</span>
    <h3>${p.title}</h3>
    <p>${p.short}</p>
    ${feat ? `<div class="stats">${p.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}
    <div class="tags">${p.tags.map(t=>`<span>${ico(t)}${t}</span>`).join('')}</div>
-   <span class="more">Read the case study ${ico('arrow')}</span>
+   <span class="more">Read more ${ico('arrow')}</span>
   </div>
  </button>`;
 };
-const hoverVid = id => { const src = SITE.media[id]; return src && isVid(src) ? `<video class="hv" data-src="${src}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''; };
-const cardOn = c => { const v = c.querySelector('video.hv'); if (!v) return; if (!v.src) v.src = v.dataset.src; v.onplaying = () => { if (c.matches(':hover') || c === document.activeElement) c.classList.add('play'); }; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-const cardOff = c => { c.classList.remove('play'); const v = c.querySelector('video.hv'); if (v && v.src) { v.pause(); try { v.currentTime = 0; } catch (e) {} } };
 const render = () => {
  const g = $('#grid');
  g.innerHTML = P.filter(p => filter === 'All' || p.tags.includes(filter)).map(card).join('');
@@ -556,11 +565,73 @@ const render = () => {
  chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter));
 };
 chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; render(); });
-if (matchMedia('(hover: hover)').matches) {
- $('#grid').addEventListener('mouseover', e => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) cardOn(c); });
- $('#grid').addEventListener('mouseout', e => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) cardOff(c); });
- $('#grid').addEventListener('focusin', e => { const c = e.target.closest('.card'); if (c) cardOn(c); });
- $('#grid').addEventListener('focusout', e => { const c = e.target.closest('.card'); if (c) cardOff(c); });
+/* hover pop-out: 50% larger than the card, shaped to the video's aspect ratio (mouse only; phones keep the icon) */
+let peekEl = null, peekCard = null, peekTimer = 0, statsFrame = null;
+const peekSrc = id => id === 'stats' ? 'stats' : (SITE.media[id] && isVid(SITE.media[id]) ? SITE.media[id] : '');
+const closePeek = () => {
+ clearTimeout(peekTimer); peekTimer = 0;
+ if (!peekEl) return;
+ const el = peekEl, v = el.querySelector('video'); peekEl = null; peekCard = null;
+ if (v) v.pause();
+ el.classList.remove('on');
+ setTimeout(() => el.remove(), 220);
+};
+const openPeek = c => {
+ const id = c.dataset.id, p = P.find(x => x.id === id), src = peekSrc(id);
+ if (!p || !src || !c.isConnected) return;
+ closePeek();
+ const r = c.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, m = 12, k = 1.5;
+ const a = (SITE.aspect && SITE.aspect[id]) || 16 / 9, row = a < 1;
+ const el = document.createElement('div');
+ el.className = 'peek' + (row ? ' row' : ''); el.dataset.id = id; el.setAttribute('aria-hidden', 'true');
+ el.innerHTML = `<div class="pm"></div><div class="pb"><span class="when">${p.when}</span><h3>${p.title}</h3><p>${p.short}</p><span class="more">Read more ${ico('arrow')}</span></div>`;
+ const pm = el.querySelector('.pm');
+ if (src === 'stats') {
+  statsFrame = statsFrame || Object.assign(document.createElement('iframe'), { src: 'stats-demo/index.html', title: 'Stats app home screen', tabIndex: -1 });
+  pm.appendChild(statsFrame);
+ } else {
+  const v = Object.assign(document.createElement('video'), { src, muted: true, loop: true, playsInline: true, autoplay: true });
+  v.setAttribute('muted', ''); pm.appendChild(v);
+  const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+ }
+ document.body.appendChild(el);
+ let W, H;
+ if (row) {
+  const mh = Math.min(r.height * k, vh - 2 * m), mw = mh * a;
+  const tw = Math.max(260, Math.min(360, r.width * k - mw));
+  W = Math.min(mw + tw, vw - 2 * m);
+  pm.style.cssText = `width:${mw}px;height:${mh}px`; el.style.width = W + 'px'; H = mh;
+ } else {
+  W = Math.min(r.width * k, vw - 2 * m);
+  pm.style.cssText = `width:${W}px;height:${W / a}px`; el.style.width = W + 'px';
+  H = el.offsetHeight;
+  if (H > vh - 2 * m) { const s2 = (vh - 2 * m - (H - W / a)) / (W / a); W *= s2; pm.style.cssText = `width:${W}px;height:${W / a}px`; el.style.width = W + 'px'; H = el.offsetHeight; }
+ }
+ if (statsFrame && src === 'stats') { const sc = parseFloat(pm.style.height) / 780; statsFrame.style.transform = `translateX(-50%) scale(${sc})`; }
+ const L = Math.max(m, Math.min(vw - W - m, r.left + r.width / 2 - W / 2));
+ const T = Math.max(m, Math.min(vh - H - m, r.top + r.height / 2 - H / 2));
+ el.style.left = L + 'px'; el.style.top = T + 'px';
+ if (!still) el.style.transform = `translate(${r.left - L}px,${r.top - T}px) scale(${r.width / W},${r.height / H})`;
+ el.getBoundingClientRect();
+ el.classList.add('on'); el.style.transform = 'none';
+ peekEl = el; peekCard = c;
+ el.addEventListener('click', () => { location.hash = id; closePeek(); });
+};
+const inside = (x, y, b) => b && x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+ $('#grid').addEventListener('mouseover', e => {
+  const c = e.target.closest('.card'); if (!c || c === peekCard || c.contains(e.relatedTarget)) return;
+  clearTimeout(peekTimer); peekTimer = setTimeout(() => openPeek(c), 160);
+ });
+ $('#grid').addEventListener('mouseout', e => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget) && !peekEl) { clearTimeout(peekTimer); peekTimer = 0; } });
+ document.addEventListener('mousemove', e => {
+  if (!peekEl) return;
+  if (!inside(e.clientX, e.clientY, peekEl.getBoundingClientRect()) && !inside(e.clientX, e.clientY, peekCard && peekCard.getBoundingClientRect())) closePeek();
+ });
+ addEventListener('scroll', closePeek, { passive: true });
+ addEventListener('resize', closePeek);
+ addEventListener('hashchange', closePeek);
+ document.addEventListener('keydown', e => { if (e.key === 'Escape') closePeek(); });
 }
 $('#grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) location.hash = c.dataset.id; });
 
@@ -617,7 +688,7 @@ window.addEventListener('hashchange', route);
 $('#tl').innerHTML = EXP.map(x => `
  <article class="${x.now ? 'now' : ''}">
   <div class="when"><i></i>${x.when}</div>
-  <div><h3>${x.title}</h3><p class="role">${x.sub}</p><p>${x.text}</p>${x.link ? `<a href="#${x.link}">Read the case study ${ico('arrow')}</a>` : ''}</div>
+  <div><h3>${x.title}</h3><p class="role">${x.sub}</p><p>${x.text}</p>${x.link ? `<a href="#${x.link}">Read more ${ico('arrow')}</a>` : ''}</div>
  </article>`).join('');
 $('#sk').innerHTML = SK.map(([h,t], i) => `<div><h3>${ico(SKI[i])}${h}</h3><p>${t}</p></div>`).join('');
 $('#facts').innerHTML = FACTS.map(([i,h,t]) => `<div>${ico(i)}<p><b>${h}</b><span>${t}</span></p></div>`).join('');
