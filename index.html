@@ -309,6 +309,7 @@ dialog li b{color:var(--ink);font-weight:600;font-size:14px}
   <span class="who"><b>Veer Agarwal</b> · NYU Tandon ECE 2029</span>
   <div class="fl">
    <a id="f-mail" href="#" hidden></a>
+   <a id="f-mail2" href="#" hidden></a>
    <a id="f-li" href="#" hidden></a>
    <a id="f-gh" href="#" hidden></a>
    <a id="f-cv" href="#" hidden></a>
@@ -331,8 +332,9 @@ dialog li b{color:var(--ink);font-weight:600;font-size:14px}
 const SITE = {
   linkedin: "https://www.linkedin.com/in/veeragarwal/",
   github: "https://github.com/veer-agarwal",
-  email: "",
-  resume: "",
+  email: "veer.agarwal@gmail.com",
+  email2: "veer.agarwal@nyu.edu",
+  resume: "Resume_Veer_Agarwal.pdf",
   media: { turret: "media/turret-hud.mp4", arc: "media/arc-dashboard.mp4", arm: "media/arm-pick.mp4", glove: "media/glove-mouse-test.mp4", droid: "", stats: "" },
   gallery: {
    turret: [
@@ -507,6 +509,7 @@ const setLink = (sel, url, html) => { const a = $(sel); if (!url) return; a.href
 setLink('#n-gh', SITE.github, ico('github')); setLink('#n-li', SITE.linkedin, ico('linkedin'));
 setLink('#h-cv', SITE.resume, ico('file') + 'Resume'); setLink('#h-gh', SITE.github, ico('github') + 'GitHub'); setLink('#h-li', SITE.linkedin, ico('linkedin') + 'LinkedIn');
 if (SITE.email) setLink('#f-mail', 'mailto:' + SITE.email, ico('mail') + SITE.email);
+if (SITE.email2) setLink('#f-mail2', 'mailto:' + SITE.email2, ico('mail') + SITE.email2);
 setLink('#f-li', SITE.linkedin, ico('linkedin') + 'LinkedIn'); setLink('#f-gh', SITE.github, ico('github') + 'GitHub'); setLink('#f-cv', SITE.resume, ico('file') + 'Resume');
 $('#f-top').innerHTML = ico('up') + 'Back to top';
 if (SITE.code.turret) { $('#codelink').href = SITE.code.turret; $('#codeline').hidden = false; }
