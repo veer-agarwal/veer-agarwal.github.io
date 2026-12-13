@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veer Agarwal, robotics</title>
+<meta name="claude:search" content="A personal robotics engineering portfolio website. The opening screen is a full-screen black camera view where a drawn pan-tilt turret tracks the visitor's cursor with a targeting display: search, track, lock and fire states, angle tapes and a laser line. Below it are filterable project cards that open into case studies, an experience list, skills and contact links. Black and white with cyan and orange accents, clean and minimal. Also called a portfolio site, personal homepage or project showcase.">
+<meta name="description" content="Veer Agarwal: Electrical and Computer Engineering at NYU Tandon. Robotics projects in perception, controls and simulation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#000;--bg2:#0a0a0a;--card:#0d0d0d;--line:#1c1c1c;--line2:#2a2a2a;
+ --ink:#f4f4f4;--mute:#8c8c8c;--dim:#555;
+ --cyan:#5ee6ff;--orange:#ffa23a;
+ --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:1.5px solid var(--cyan);outline-offset:3px;border-radius:4px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.nl{display:flex;gap:4px;align-items:center}
+.nl a{padding:8px 12px;border-radius:999px;color:var(--mute);font-size:14px;transition:color .2s}
+.nl a:hover,.nl a.on{color:var(--ink)}
+.nl .ic{padding:8px;display:inline-flex}
+.nl .ic:hover{color:var(--cyan)}
+@media (max-width:720px){.nl a.tx{display:none}}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;cursor:none;touch-action:pan-y}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .over{position:absolute;inset:0;pointer-events:none;will-change:opacity,transform}
+.intro{position:absolute;left:max(24px,calc((100% - 1180px)/2));bottom:clamp(40px,9vh,96px);max-width:560px}
+.intro .mono{color:var(--mute);display:block;line-height:1.7}
+.intro h1{font-size:clamp(48px,8.4vw,112px);line-height:.92;font-weight:600;letter-spacing:-.045em;margin:18px 0 18px}
+.intro p{font-size:clamp(17px,1.6vw,20px);color:#cfcfcf;max-width:460px;font-weight:300}
+.intro p b{color:var(--ink);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);font-size:14px;font-weight:500;color:var(--ink);background:rgba(0,0,0,.4);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:#000;border-color:var(--ink)}
+.btn.main:hover{background:#fff}
+.btn .ico{width:15px;height:15px}
+.btn[hidden]{display:none}
+.hint{position:absolute;right:max(24px,calc((100% - 1180px)/2));bottom:clamp(40px,9vh,96px);width:280px;pointer-events:auto;text-align:left}
+.hint p{color:var(--mute);font-size:13px;line-height:1.55;margin-bottom:12px}
+.hint p b{color:var(--ink);font-weight:500}
+.hint a{color:var(--ink);border-bottom:1px solid var(--line2);cursor:pointer}
+.hint a:hover{border-color:var(--cyan)}
+.tg{display:flex;gap:8px}
+.tg button{font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:7px 10px;border:1px solid var(--line2);border-radius:6px;color:var(--mute);cursor:pointer;background:rgba(0,0,0,.5)}
+.tg button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll span{width:1px;height:34px;background:linear-gradient(var(--dim),transparent)}
+@media (max-width:900px){
+ .intro{top:196px;bottom:auto;right:24px}
+ .hint{left:24px;right:24px;width:auto;bottom:28px}
+ .hint p{display:none}
+ .scroll{display:none}
+}
+
+/* sections */
+section{padding:clamp(88px,12vw,150px) 0;border-top:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.sh .mono{color:var(--mute);display:block;margin-bottom:14px}
+h2{font-size:clamp(34px,4.6vw,56px);font-weight:600;letter-spacing:-.035em;line-height:1}
+.sub{color:var(--mute);max-width:520px;margin-top:14px}
+
+/* filters */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);color:var(--mute);transition:all .2s}
+.chips button:hover{color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.card{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s;cursor:pointer}
+.card:hover{border-color:#3a3a3a;transform:translateY(-3px)}
+.card .art{position:relative;aspect-ratio:16/10;background:#050505;border-bottom:1px solid var(--line);overflow:hidden}
+.card .art>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .art>svg,.card:hover .art>img,.card:hover .art>video{transform:scale(1.04)}
+.card .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .when{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+.card h3{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.card p{color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:8px}
+.tags span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#a8a8a8}
+.tags .ico{width:13px;height:13px;color:var(--cyan)}
+.more{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);margin-top:6px}
+.more .ico{width:14px;height:14px;transition:transform .2s}
+.card:hover .more .ico{transform:translate(2px,-2px)}
+.card.featured{grid-column:span 2;flex-direction:row}
+.card.featured .art{flex:1.25;aspect-ratio:auto;min-height:340px;border-bottom:0;border-right:1px solid var(--line)}
+.card.featured .body{flex:1;padding:30px}
+.card.featured h3{font-size:26px}
+@media (max-width:980px){.card.featured{flex-direction:column}.card.featured .art{min-height:0;aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:640px){.card.featured{grid-column:auto}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:8px 0 4px}
+.stats b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.stats span{font-size:12px;color:var(--mute);line-height:1.4;display:block}
+.pill{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--orange);color:var(--orange);background:#000}
+
+/* experience */
+.xp{border-top:1px solid var(--line)}
+.xp article{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--line)}
+.xp .when{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.04em;display:flex;align-items:flex-start;gap:10px;padding-top:4px}
+.xp .when i{width:7px;height:7px;border-radius:50%;background:var(--line2);margin-top:5px;flex:none}
+.xp .now .when i{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.xp h3{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.xp .role{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.xp p{color:#bdbdbd;max-width:680px}
+.xp a{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;border-bottom:1px solid var(--line2)}
+.xp a:hover{border-color:var(--cyan)}
+@media (max-width:720px){.xp article{grid-template-columns:1fr;gap:8px}}
+
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sk div{background:var(--bg);padding:26px}
+.sk h3{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin-bottom:10px}
+.sk h3 .ico{color:var(--cyan)}
+.sk p{color:var(--mute);font-size:14px}
+
+/* about */
+.ab{display:grid;grid-template-columns:1.2fr 1fr;gap:64px}
+.ab .big{font-size:clamp(22px,2.3vw,28px);line-height:1.4;font-weight:300;letter-spacing:-.01em;color:#d8d8d8}
+.ab .big b{color:var(--ink);font-weight:500}
+.ab .more2{color:var(--mute);margin-top:20px}
+.facts{display:flex;flex-direction:column}
+.facts div{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.facts div:first-child{border-top:1px solid var(--line)}
+.facts .ico{width:20px;height:20px;color:var(--cyan);margin-top:2px}
+.facts b{display:block;font-weight:600}
+.facts span{color:var(--mute);font-size:14px}
+@media (max-width:860px){.ab{grid-template-columns:1fr;gap:40px}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 48px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .who{color:var(--mute);font-size:14px}
+footer .who b{color:var(--ink);font-weight:500}
+.fl{display:flex;gap:8px;flex-wrap:wrap}
+.fl a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;font-size:13px;color:#cfcfcf;transition:all .2s}
+.fl a:hover{border-color:var(--ink);color:var(--ink)}
+.fl .ico{color:var(--cyan);width:15px;height:15px}
+.fl a[hidden]{display:none}
+
+/* dialog */
+dialog{margin:auto;width:min(920px,100% - 24px);max-height:min(92vh,980px);background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:20px;padding:0;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
+dialog .media{aspect-ratio:16/8;background:#050505;border-bottom:1px solid var(--line);position:relative}
+dialog .media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+dialog .in{padding:32px clamp(20px,4vw,44px) 40px}
+dialog .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+dialog .when{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+dialog h3{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
+dialog .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;flex:none}
+dialog .x:hover{border-color:var(--ink)}
+dialog .lead{color:#cfcfcf;font-size:18px;margin:18px 0 8px;font-weight:300}
+dialog .stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:22px 0 8px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+dialog ul{list-style:none;margin:24px 0}
+dialog li{padding:14px 0;border-bottom:1px solid var(--line);color:#c4c4c4;display:grid;grid-template-columns:150px 1fr;gap:16px}
+dialog li b{color:var(--ink);font-weight:600;font-size:14px}
+@media (max-width:640px){dialog li{grid-template-columns:1fr;gap:4px}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+@media (max-width:640px){.row2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h4{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);font-weight:500;margin-bottom:8px}
+.box p{color:#c4c4c4;font-size:15px}
+.tools{color:var(--mute);font-size:14px;margin-bottom:22px}
+.tools b{color:var(--ink);font-weight:500}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.pager a{font-size:14px;color:var(--mute)}
+.pager a:hover{color:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .rv{opacity:1;transform:none;transition:none}
+ .card,.card .art>*{transition:none}
+ .hero{cursor:auto}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="#top"><i></i>Veer Agarwal</a>
+  <div class="nl" id="navlinks">
+   <a class="tx" href="#work">Work</a>
+   <a class="tx" href="#experience">Experience</a>
+   <a class="tx" href="#skills">Skills</a>
+   <a class="tx" href="#about">About</a>
+   <a class="ic" id="n-gh" href="#" hidden aria-label="GitHub"></a>
+   <a class="ic" id="n-li" href="#" hidden aria-label="LinkedIn"></a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <canvas id="hud" aria-label="Interactive demo: a pan-tilt turret tracks your cursor using the tracking code from my real turret" role="img"></canvas>
+ <div class="over" id="over">
+  <div class="intro">
+   <span class="mono">NYU Tandon School of Engineering · 2029<br>Electrical and Computer Engineering major · Robotics minor</span>
+   <h1>Veer<br>Agarwal</h1>
+   <p>Perception, controls and simulation for real hardware. Right now: <b>NYU's RoboMaster team</b> and a <b>counter-drone turret</b>.</p>
+   <div class="btns">
+    <a class="btn main" href="#work">View work</a>
+    <a class="btn" id="h-cv" href="#" hidden></a>
+    <a class="btn" id="h-gh" href="#" hidden></a>
+    <a class="btn" id="h-li" href="#" hidden></a>
+   </div>
+  </div>
+  <div class="hint">
+   <p><b>Move your cursor.</b> The turret runs the same Kalman filter, jump gate, 30 ms lead and fire rule as the tracking code on my real turret, with the real servos' speed and acceleration limits. Once it locks on, it fires darts at 7 a second, predicting where the drone will be when they arrive. Turn prediction off to see it fall behind.</p>
+   <p id="codeline" hidden><a id="codelink" href="#" target="_blank" rel="noopener">See the turret code</a></p>
+   <div class="tg">
+    <button id="t-pred" aria-pressed="true">Predict on</button>
+   </div>
+  </div>
+  <div class="scroll mono" aria-hidden="true">Scroll<span></span></div>
+ </div>
+</header>
+
+<main>
+<section id="work">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><span class="mono">01 / Work</span><h2>Selected projects</h2><p class="sub">Open a project for the full write-up, video and what I learned.</p></div>
+   <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section id="experience">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="mono">02 / Experience</span><h2>Where I work</h2></div></div>
+  <div class="xp rv" id="tl"></div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="mono">03 / Skills</span><h2>Tools I use</h2></div></div>
+  <div class="sk rv" id="sk"></div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="mono">04 / About</span><h2>About me</h2></div></div>
+  <div class="ab rv">
+   <div>
+    <p class="big">I'm a sophomore in <b>Electrical and Computer Engineering</b> at NYU Tandon, with minors in Robotics and Computer Science. Most of my free time goes into building things at my desk and in the NYU makerspace.</p>
+    <p class="more2">I'm looking for a summer 2027 robotics or hardware engineering internship, full time from June to August, and I'm willing to obtain a security clearance.</p>
+   </div>
+   <div class="facts" id="facts"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span class="who"><b>Veer Agarwal</b> · NYU Tandon ECE 2029</span>
+  <div class="fl">
+   <a id="f-mail" href="#" hidden></a>
+   <a id="f-li" href="#" hidden></a>
+   <a id="f-gh" href="#" hidden></a>
+   <a id="f-cv" href="#" hidden></a>
+   <a href="#top" id="f-top"></a>
+  </div>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="d-title"></dialog>
+
+<script>
+{
+/* ===== Edit these to fill in your site =====
+   Links: paste full addresses, or leave "" to hide a button.
+   Media: put files in the media folder, then write their paths here,
+   for example "media/turret.mp4" or "media/arc.jpg". Leave "" to show the drawing. */
+const SITE = {
+  linkedin: "https://www.linkedin.com/in/veeragarwal/",
+  github: "https://github.com/veer-agarwal",
+  email: "",
+  resume: "",
+  media: { turret: "", arc: "", arm: "", glove: "", droid: "", stats: "" },
+  code: { turret: "https://github.com/veer-agarwal/robotarm", arc: "", arm: "https://github.com/veer-agarwal/robotarm", glove: "", droid: "", stats: "" }
+};
+
+const P = [
+ { id:"turret", featured:true, title:"Counter-drone tracking turret", when:"Personal project, October 2026 to now",
+   tags:["Perception","Controls","Embedded","Machine learning"],
+   short:"A two-axis pan-tilt turret that detects, tracks and locks onto a small indoor drone in real time.",
+   stats:[["0.1°","median aim error in simulation at 90°/s"],["&gt;95%","detection on a held-out flight"],["11 ms","detection time per frame"],["3,500","frames recorded and labeled"]],
+   bullets:[
+    ["Hardware","designed and 3D-printed the pan-tilt, with serial-bus servos, a 120 fps global-shutter camera with a 130° fisheye lens, and an ESP32 laser designator with firmware safety interlocks (comms-loss cutoff, max on-time)."],
+    ["Detection","trained a YOLO11n drone detector on 3,500 frames I recorded, labeled with a model-assisted tool I built that sends only uncertain frames to a person."],
+    ["Tracking","a calibrated fisheye model maps pixels to bearings, and per-axis Kalman filters with gating reject false detections and lead the target to offset the measured 22 ms camera latency."],
+    ["Control","a search, track, lock and fire state machine with range-scaled lock tolerances and an operator arm and safe control."]],
+   tools:"Python, YOLO11n (Ultralytics), OpenCV, Kalman filtering, ESP32, serial-bus servos, global-shutter camera, Fusion 360, 3D printing",
+   learned:"Latency is a design input. Measuring the camera delay and leading the target mattered as much as the detector itself.",
+   next:"Have the drone fly to a target on its own from its onboard camera, with my robot arm as its launch pad." },
+ { id:"arc", title:"RoboMaster controls and simulation", when:"ARC Robotics, Team Ultraviolet, September 2026 to now",
+   tags:["Controls","Simulation"],
+   short:"Controls subteam member and Simulation team co-lead on NYU's RoboMaster team.",
+   stats:[["4 to 5°","gimbal lag traced to firmware slew limiting"]],
+   bullets:[
+    ["Test harness","built a ROS 2 harness that runs the team's vision aiming pipeline (tracker, predictor, ballistic solver) against simulated moving targets, using a gimbal model ported from the STM32 firmware control loop."],
+    ["Debugging","traced a 4 to 5° gimbal tracking lag to firmware slew limiting and smoothing. A latency sweep showed the solver's delay-compensation setting is a likely source of misses, now under review with the controls lead."],
+    ["Simulation to hardware","modeled the Sentry robot in Gazebo (URDF drivetrain, gimbal joint limits, collisions) and deployed it on an NVIDIA Jetson AGX Orin as a multi-arch Docker image with an automated smoke test."]],
+   tools:"ROS 2, Gazebo, URDF, Python, STM32 firmware, NVIDIA Jetson AGX Orin, Docker",
+   learned:"A lag that looks like a vision problem can live in the firmware, so I test each layer on its own before blaming one.",
+   next:"" },
+ { id:"arm", title:"Robot arm with imitation learning", when:"Personal project, October 2026 to now",
+   tags:["Machine learning","Controls"],
+   short:"A 3D-printed six-servo arm that learned to pick up a block on its own from 33 demonstrations.",
+   stats:[["33","demonstrations"],["6","servos, plus a wrist camera"]],
+   bullets:[
+    ["Build","assembled and calibrated a 3D-printed six-servo SO-101 arm with a wrist camera, running Hugging Face's LeRobot."],
+    ["Teleoperation","wrote Xbox controller teleoperation and a demonstration recorder."],
+    ["Learning","trained an ACT policy on 33 demonstrations so the arm picks up a block by itself."]],
+   tools:"LeRobot, ACT, PyTorch, CUDA, Python, 3D printing",
+   learned:"A learned policy is only as good as the calibration and the demonstrations behind it.",
+   next:"A voice-driven desk assistant with an overhead camera and object detection that hands me tools." },
+ { id:"glove", title:"Gesture-control glove", when:"Introduction to Engineering and Design, NYU, fall 2025",
+   tags:["Embedded"],
+   short:"A wearable glove that works as a computer mouse over Bluetooth.",
+   stats:[],
+   bullets:[
+    ["Hardware","an ESP32 with an MPU-6050 IMU and capacitive touch sensors on a glove."],
+    ["Firmware","C++ firmware that turns hand motion and touches into mouse input and sends it to a computer over Bluetooth Low Energy."]],
+   tools:"ESP32, MPU-6050 IMU, capacitive touch sensors, C++, Arduino IDE, BLE",
+   learned:"Turning noisy motion data into input that feels intentional takes as much tuning as wiring.",
+   next:"" },
+ { id:"droid", title:"Autonomous D-O droid", when:"With a friend, in progress", wip:true,
+   tags:["Embedded","Perception"],
+   short:"A self-driving, voice-responsive version of the open-source D-O v2 droid, with a custom control board.",
+   stats:[],
+   bullets:[
+    ["Brain","a Raspberry Pi 5 running the droid, with a USB camera and a microphone board for on-board vision and voice commands."],
+    ["Custom PCB","a control board I'm designing in KiCad for power regulation, motor drive and an RC receiver for manual override."],
+    ["Status","parts are in, the Pi is set up, and the 3D printing is split between the two of us."]],
+   tools:"Raspberry Pi 5, KiCad, Python, gearmotors and motor driver, servos, 3D printing",
+   learned:"Designing a PCB from scratch, and fitting compute, power and sensors into a small printed body.",
+   next:"Bring up the custom board and get the droid driving under its own control." },
+ { id:"stats", title:"Volleyball stats web app", when:"For NYU men's volleyball, fall 2026",
+   tags:["Software"],
+   short:"A phone web app my team's manager uses to log live serve and pass stats during games and practices.",
+   stats:[],
+   bullets:[
+    ["What it does","the manager taps in serve and pass grades by player, with substitutions, and the numbers land in the coaches' Google Sheets live."],
+    ["How","a static web app on GitHub Pages that writes to Google Sheets through an Apps Script endpoint."]],
+   tools:"JavaScript, HTML and CSS, Google Apps Script, Google Sheets, GitHub Pages",
+   learned:"Building for one real user on a sideline is different from building for yourself: every tap has to count.",
+   next:"" }
+];
+
+const EXP = [
+ { now:true, when:"September 2026 to now", title:"ARC Robotics, Team Ultraviolet (RoboMaster)", sub:"Controls subteam member and Simulation team co-lead, NYU Vertically Integrated Project",
+   text:"ROS 2 test harness for the vision aiming pipeline, gimbal lag debugging in STM32 firmware, and a Gazebo model of the Sentry robot deployed to a Jetson AGX Orin.", link:"arc" },
+ { now:true, when:"September 2026 to now", title:"Torch HPC", sub:"NYU Vertically Integrated Project",
+   text:"Supporting administration of NYU's Torch supercomputer (Linux cluster, SLURM) and learning parallel computing workflows." },
+ { when:"Fall 2026", title:"Research assistant, Akamai Technologies", sub:"Remote",
+   text:"Studied how cloud and edge infrastructure can support robots, using a ROS 2 and Gazebo simulation." }
+];
+
+const SK = [
+ ["Robotics and simulation","ROS 2, Gazebo, URDF, LeRobot, NVIDIA Jetson, Docker"],
+ ["Perception and ML","PyTorch, CUDA, YOLO (Ultralytics), OpenCV, imitation learning, Kalman filtering, sensor calibration"],
+ ["Embedded and hardware","ESP32, STM32, Arduino, Raspberry Pi, serial-bus servos, IMUs, soldering, oscilloscope, KiCad, Altium"],
+ ["Software","Python, C++, JavaScript, Linux, Git, SLURM"],
+ ["Design and fabrication","Fusion 360, SolidWorks, 3D printing (Bambu, Ender)"]
+];
+
+
+const FACTS = [
+ ["trophy","NCAA Division III volleyball","Varsity at NYU, balancing practice, lifts and travel with an engineering course load."],
+ ["award","Eagle Scout","Planned and led a book drive that collected over 2,000 books for a local public library."],
+ ["users","Two research teams at NYU","ARC Robotics (RoboMaster) and Torch HPC, both Vertically Integrated Projects."]
+];
+
+/* ---------- small icons ---------- */
+const IC = {
+ github:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+ linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+ mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+ arrow:'<path d="M7 17 17 7M8 7h9v9"/>',
+ up:'<path d="m18 15-6-6-6 6"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ Perception:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+ Controls:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+ Simulation:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+ Embedded:'<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+ "Machine learning":'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/>',
+ Software:'<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+ Fab:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>',
+ trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+ award:'<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'
+};
+const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
+const SKI = ["Simulation","Perception","Embedded","Software","Fab"];
+
+/* ---------- line drawings shown until a photo or video is added ---------- */
+const W_ = '#e9e9e9', G_ = '#2a2a2a', M_ = '#6a6a6a', C_ = '#5ee6ff', O_ = '#ffa23a';
+const grid = `<g stroke="#121212">${[...Array(11)].map((_,i)=>`<line x1="${i*40}" y1="0" x2="${i*40}" y2="250"/>`).join('')}${[...Array(7)].map((_,i)=>`<line x1="0" y1="${i*40+5}" x2="400" y2="${i*40+5}"/>`).join('')}</g>`;
+const ART = {
+ turret:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${G_}"><circle cx="272" cy="86" r="58"/><circle cx="272" cy="86" r="30"/></g><path d="M272 66 L292 86 L272 106 L252 86Z" fill="none" stroke="${C_}" stroke-width="1.5"/><g transform="translate(272 86)" stroke="${W_}" stroke-width="2.2"><line x1="-11" y1="-6" x2="11" y2="6"/><line x1="-11" y1="6" x2="11" y2="-6"/></g><line x1="164" y1="160" x2="268" y2="90" stroke="${O_}" stroke-width="1.8"/><g fill="none" stroke="${W_}" stroke-width="1.6"><path d="M92 232 H178"/><path d="M104 232 V214 H166 V232"/><path d="M118 214 L124 188 H146 L152 214"/><g transform="translate(135 182) rotate(-34)"><rect x="-20" y="-12" width="40" height="24" rx="5"/><rect x="20" y="-4" width="26" height="8" rx="2"/><circle cx="-6" cy="0" r="5" stroke="${C_}"/></g></g></svg>`,
+ arc:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${W_}" stroke-width="1.6"><rect x="104" y="148" width="192" height="44" rx="8"/>${[118,170,230,282].map(x=>`<circle cx="${x}" cy="198" r="16"/><circle cx="${x}" cy="198" r="5" stroke="${M_}"/>`).join('')}<rect x="182" y="114" width="36" height="34" rx="4"/><g transform="translate(200 104)"><rect x="-32" y="-16" width="64" height="32" rx="7"/><rect x="32" y="-5" width="58" height="10" rx="2"/><circle cx="-12" cy="0" r="7" stroke="${C_}"/></g></g><g stroke="${M_}" stroke-dasharray="3 5"><line x1="290" y1="104" x2="370" y2="70"/></g><circle cx="372" cy="69" r="4" fill="${C_}"/><text x="40" y="44" fill="${M_}" font-size="11" font-family="JetBrains Mono, monospace" letter-spacing="1">GAZEBO · ROS 2</text></svg>`,
+ arm:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<line x1="40" y1="222" x2="360" y2="222" stroke="${G_}"/><g fill="none" stroke="${W_}" stroke-width="1.6" stroke-linejoin="round"><path d="M110 222 V200 H170 V222"/><path d="M128 200 L140 112 L156 112 L162 200"/><circle cx="148" cy="106" r="13"/><path d="M158 98 L246 120 L242 136 L152 116"/><circle cx="250" cy="130" r="10"/><path d="M254 138 L270 172 L258 176 L244 142"/><path d="M258 176 L254 196 M270 172 L280 192"/><rect x="261" y="152" width="12" height="9" rx="2" stroke="${C_}"/></g><rect x="252" y="196" width="34" height="24" rx="3" fill="none" stroke="${O_}" stroke-width="1.6"/></svg>`,
+ glove:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${G_}" stroke-dasharray="3 6"><path d="M300 70 q36 24 26 62"/><path d="M318 48 q56 34 40 96"/></g><path d="M150 236 L150 156 Q140 146 140 126 L140 76 Q140 64 152 64 Q164 64 164 76 L164 116 L168 116 L168 56 Q168 44 180 44 Q192 44 192 56 L192 112 L196 112 L196 52 Q196 40 208 40 Q220 40 220 52 L220 114 L224 114 L224 66 Q224 54 236 54 Q248 54 248 66 L248 144 Q248 154 262 134 L276 116 Q286 104 296 112 Q304 120 296 132 L262 190 Q246 214 240 236" fill="none" stroke="${W_}" stroke-width="1.6"/>${[[152,72],[180,52],[208,48],[236,62]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${C_}"/>`).join('')}<rect x="174" y="152" width="52" height="36" rx="5" fill="none" stroke="${W_}" stroke-width="1.4"/><rect x="184" y="162" width="14" height="8" fill="none" stroke="${C_}"/></svg>`,
+ droid:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${W_}" stroke-width="1.6"><circle cx="230" cy="168" r="58"/><circle cx="230" cy="168" r="40" stroke="${M_}"/><path d="M230 110 Q262 86 262 62"/><path d="M226 62 L302 44 L306 82 Z"/><circle cx="270" cy="64" r="7" stroke="${C_}"/></g><circle cx="230" cy="168" r="12" fill="none" stroke="${O_}" stroke-width="1.6"/><g fill="none" stroke="${M_}" stroke-width="1.3"><rect x="48" y="58" width="92" height="66" rx="5"/>${[74,88,102].map(y=>`<path d="M58 ${y} H86 V${y+6} H128"/>`).join('')}<rect x="98" y="66" width="20" height="14" stroke="${C_}"/></g><text x="94" y="144" fill="${M_}" font-size="11" text-anchor="middle" font-family="JetBrains Mono, monospace" letter-spacing="1">CUSTOM PCB</text></svg>`,
+ stats:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<rect x="150" y="22" width="100" height="208" rx="16" fill="#050505" stroke="${W_}" stroke-width="1.6"/><rect x="162" y="46" width="76" height="16" rx="3" fill="none" stroke="${C_}"/>${[0,1,2,3,4].map(i=>`<rect x="162" y="${74+i*26}" width="${[56,76,36,66,46][i]}" height="12" rx="3" fill="${i==1?O_:'#1d1d1d'}"/>`).join('')}<polyline points="280,196 304,180 328,186 352,160" fill="none" stroke="${M_}" stroke-width="1.6"/><circle cx="352" cy="160" r="3.5" fill="${C_}"/></svg>`
+};
+
+const $ = s => document.querySelector(s);
+const media = (id, ctrls) => {
+ const src = SITE.media[id];
+ if (!src) return ART[id];
+ return /\.(mp4|webm|mov)$/i.test(src)
+  ? `<video src="${src}" ${ctrls?'controls':''} muted loop playsinline autoplay preload="metadata" data-art="${id}"></video>`
+  : `<img src="${src}" alt="" loading="lazy" data-art="${id}">`;
+};
+const fixMedia = root => root.querySelectorAll('[data-art]').forEach(el => el.addEventListener('error', () => { el.outerHTML = ART[el.dataset.art]; }, { once:true }));
+
+/* ---------- links ---------- */
+const setLink = (sel, url, html) => { const a = $(sel); if (!url) return; a.href = url; a.hidden = false; if (html) a.innerHTML = html; if (!url.startsWith('#') && !url.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; } };
+setLink('#n-gh', SITE.github, ico('github')); setLink('#n-li', SITE.linkedin, ico('linkedin'));
+setLink('#h-cv', SITE.resume, ico('file') + 'Resume'); setLink('#h-gh', SITE.github, ico('github') + 'GitHub'); setLink('#h-li', SITE.linkedin, ico('linkedin') + 'LinkedIn');
+if (SITE.email) setLink('#f-mail', 'mailto:' + SITE.email, ico('mail') + SITE.email);
+setLink('#f-li', SITE.linkedin, ico('linkedin') + 'LinkedIn'); setLink('#f-gh', SITE.github, ico('github') + 'GitHub'); setLink('#f-cv', SITE.resume, ico('file') + 'Resume');
+$('#f-top').innerHTML = ico('up') + 'Back to top';
+if (SITE.code.turret) { $('#codelink').href = SITE.code.turret; $('#codeline').hidden = false; }
+
+/* ---------- projects ---------- */
+const FILTERS = ["All","Perception","Controls","Simulation","Embedded","Machine learning","Software"];
+let filter = "All";
+const chips = $('#chips');
+chips.innerHTML = FILTERS.map(f => `<button data-f="${f}" aria-pressed="${f===filter}">${f}</button>`).join('');
+const card = p => {
+ const feat = p.featured && filter === 'All';
+ return `<button class="card${feat ? ' featured' : ''} rv" data-id="${p.id}" aria-label="Open ${p.title}">
+  <div class="art">${media(p.id)}${p.wip ? '<span class="pill">In progress</span>' : ''}</div>
+  <div class="body">
+   <span class="when">${p.when}</span>
+   <h3>${p.title}</h3>
+   <p>${p.short}</p>
+   ${feat ? `<div class="stats">${p.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}
+   <div class="tags">${p.tags.map(t=>`<span>${ico(t)}${t}</span>`).join('')}</div>
+   <span class="more">Read the case study ${ico('arrow')}</span>
+  </div>
+ </button>`;
+};
+const render = () => {
+ const g = $('#grid');
+ g.innerHTML = P.filter(p => filter === 'All' || p.tags.includes(filter)).map(card).join('');
+ fixMedia(g);
+ g.querySelectorAll('.rv').forEach(el => reveal ? reveal.observe(el) : el.classList.add('in'));
+ chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter));
+};
+chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; render(); });
+$('#grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) location.hash = c.dataset.id; });
+
+/* ---------- case study dialog ---------- */
+const dlg = $('#dlg');
+const open = id => {
+ const i = P.findIndex(p => p.id === id); if (i < 0) return false;
+ const p = P[i], prev = P[(i + P.length - 1) % P.length], nx = P[(i + 1) % P.length];
+ dlg.innerHTML = `
+  <div class="media">${media(p.id, true)}</div>
+  <div class="in">
+   <div class="top"><div><span class="when">${p.when}</span><h3 id="d-title">${p.title}</h3></div><button class="x" id="d-x" aria-label="Close">${ico('x')}</button></div>
+   <p class="lead">${p.short}</p>
+   ${p.stats.length ? `<div class="stats">${p.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}
+   <ul>${p.bullets.map(([h,t])=>`<li><b>${h}</b><span>${t.charAt(0).toUpperCase() + t.slice(1)}</span></li>`).join('')}</ul>
+   <div class="row2">
+    <div class="box"><h4>What I learned</h4><p>${p.learned}</p></div>
+    ${p.next ? `<div class="box"><h4>Next</h4><p>${p.next}</p></div>` : ''}
+   </div>
+   <p class="tools"><b>Tools:</b> ${p.tools}</p>
+   ${SITE.code[p.id] ? `<a class="btn" href="${SITE.code[p.id]}" target="_blank" rel="noopener">${ico('github')}See the code</a>` : ''}
+   <div class="pager"><a href="#${prev.id}">← ${prev.title}</a><a href="#${nx.id}">${nx.title} →</a></div>
+  </div>`;
+ fixMedia(dlg);
+ $('#d-x').addEventListener('click', close);
+ if (!dlg.open) { try { dlg.showModal(); } catch (_) { dlg.setAttribute('open', ''); } }
+ dlg.scrollTop = 0;
+ return true;
+};
+const close = () => {
+ if (dlg.open) dlg.close();
+ if (P.some(p => '#' + p.id === location.hash)) { try { history.replaceState(null, '', location.pathname + location.search + '#work'); } catch (_) { location.hash = 'work'; } }
+};
+dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+const route = () => { const id = location.hash.slice(1); if (!open(id) && dlg.open) dlg.close(); };
+window.addEventListener('hashchange', route);
+
+/* ---------- experience, skills, about ---------- */
+$('#tl').innerHTML = EXP.map(x => `
+ <article class="${x.now ? 'now' : ''}">
+  <div class="when"><i></i>${x.when}</div>
+  <div><h3>${x.title}</h3><p class="role">${x.sub}</p><p>${x.text}</p>${x.link ? `<a href="#${x.link}">Read the case study ${ico('arrow')}</a>` : ''}</div>
+ </article>`).join('');
+$('#sk').innerHTML = SK.map(([h,t], i) => `<div><h3>${ico(SKI[i])}${h}</h3><p>${t}</p></div>`).join('');
+$('#facts').innerHTML = FACTS.map(([i,h,t]) => `<div>${ico(i)}<p><b>${h}</b><span>${t}</span></p></div>`).join('');
+
+/* ---------- reveal on scroll, nav ---------- */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reveal = (!still && 'IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+document.querySelectorAll('.rv').forEach(el => reveal ? reveal.observe(el) : el.classList.add('in'));
+render();
+route();
+const navA = [...document.querySelectorAll('#navlinks a.tx')];
+const navObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+navA.forEach(a => { const s = document.getElementById(a.getAttribute('href').slice(1)); if (s) navObs.observe(s); });
+
+/* ---------- the turret demo ----------
+   Ported from my turret code (github.com/veer-agarwal/robotarm):
+   KF1 and the 30 ms lead come from turret_predict.py, the SEARCH / TRACK / LOCK / FIRE rule from turret_hud.py.
+   The screen stands in for the camera picture, and your cursor is the drone. */
+class KF1 {                                   // constant-velocity Kalman filter for one angle (q, r as in turret_predict.py)
+ constructor(x0, q = 2e6, r = 0.25) { this.x = [x0, 0]; this.P = [[1, 0], [0, 400]]; this.q = q; this.r = r; this.t = null; }
+ predictTo(t) {
+  if (this.t === null) { this.t = t; return; }
+  const dt = Math.max(0, t - this.t); this.t = t;
+  const [p, v] = this.x, P = this.P, q = this.q;
+  this.x = [p + v * dt, v];
+  const a = P[0][0] + dt * (P[1][0] + P[0][1]) + dt * dt * P[1][1] + q * dt ** 4 / 4;
+  const b = P[0][1] + dt * P[1][1] + q * dt ** 3 / 2, c = P[1][0] + dt * P[1][1] + q * dt ** 3 / 2, d = P[1][1] + q * dt * dt;
+  this.P = [[a, b], [c, d]];
+ }
+ correct(z) {
+  const P = this.P, S = P[0][0] + this.r, k0 = P[0][0] / S, k1 = P[1][0] / S, y = z - this.x[0];
+  this.x = [this.x[0] + k0 * y, this.x[1] + k1 * y];
+  this.P = [[P[0][0] - k0 * P[0][0], P[0][1] - k0 * P[0][1]], [P[1][0] - k1 * P[0][0], P[1][1] - k1 * P[0][1]]];
+ }
+ at(t) { return this.x[0] + this.x[1] * (t - this.t); }
+}
+const LEAD = 0.03, LATENCY = 0.04;             // aim 30 ms ahead; the picture is ~40 ms old when it arrives
+const LOCK_K = 1.2, FIRE_K = 0.6, HOLD_MS = 150, STEADY_N = 6;
+const STATES = ["SEARCH", "TRACK", "LOCK", "FIRE"];
+const CAM_HZ = 60, GATE = 8.0, COAST_DAMP = 0.75, GIVE_UP = 30, RUNAWAY = 300; // turret_predict.py / turret_track.py
+const SERVO_A = 2232, SERVO_V = 220;           // servo ACC 254 and SPEED 2500 in deg/s^2 and deg/s (Feetech, 4096 steps/rev)
+const DRONE_WN = 5.5, DRONE_ACC = 3500;        // on its own (no cursor) the drone flies smoothly back to its loop
+
+const hero = $('#top'), cv = $('#hud'), cx = cv.getContext('2d'), over = $('#over'), nav = $('#nav');
+let W = 0, H = 0, dpr = 1, k = 0.08;           // k = degrees per pixel (120 degree picture across the screen)
+const resize = () => {
+ dpr = Math.min(2, window.devicePixelRatio || 1); W = hero.clientWidth; H = hero.clientHeight;
+ cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); k = 120 / Math.max(W, 900);
+};
+resize(); addEventListener('resize', () => { resize(); kp = null; goal = null; if (still) frame(0); });
+
+let predict = true, armed = true, leadMs = 30, lastCap = -1, misses = 0, wasFollowing = false, sv = { p: 0, t: 0 }, fireT = 0, shots = 0, hits = 0, prevX = null, vxs = 0, spin = 0, lastMove = -1e9, clock = 0, last = 0, seenN = 0, lockSince = null, holdMs = 0, state = 'SEARCH';
+const tgt = { x: 0, y: 0 }, vel = { x: 0, y: 0 }, mouse = { x: 0, y: 0 }, hist = [];
+let darts = [], bursts = [];
+const RATE = 7, DART_V = 7000;                 // darts per second (the real blaster), dart speed in px/s
+const LEAD_FADE = [4, 10];                     // deg/s: no lead below 4, full lead above 10 (turret_track.py)
+let kp = null, kt = null, head = null, goal = null, aimFl = 0, meas = { x: 0, y: 0 };
+const piv = () => W > 900 ? { x: W * 0.6, y: H - 64 } : { x: W * 0.74, y: H - 110 };
+const autoPos = t => ({ x: W * (W > 900 ? .6 : .5) + W * .22 * Math.sin(t * .7) + W * .05 * Math.sin(t * 1.9), y: H * .42 + H * .16 * Math.sin(t * 1.15 + .8) });
+const p0 = autoPos(0); tgt.x = p0.x; tgt.y = p0.y;
+
+hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; lastMove = clock; if (still) frame(0); });
+hero.addEventListener('pointerdown', e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; lastMove = clock; });
+hero.addEventListener('pointerleave', () => { lastMove = -1e9; });
+const tPred = $('#t-pred');
+const setPred = v => { predict = v; tPred.setAttribute('aria-pressed', v); tPred.textContent = v ? 'Predict on' : 'Predict off'; };
+tPred.addEventListener('click', () => setPred(!predict));
+addEventListener('keydown', e => { if (scrollY > H * .5 || e.target.closest('input,textarea,dialog')) return; if (e.key === 'p' || e.key === 'P') setPred(!predict); });
+
+const step = dt => {
+ clock += dt;
+ const following = clock - lastMove < 2.5;
+ if (following && !wasFollowing && Math.hypot(mouse.x - tgt.x, mouse.y - tgt.y) > 60) kp = null;   // new target picked up
+ wasFollowing = following;
+ if (following) {                                                    // the drone is your cursor
+  const nvx = (mouse.x - tgt.x) / Math.max(dt, .001), nvy = (mouse.y - tgt.y) / Math.max(dt, .001);
+  vel.x += (nvx - vel.x) * Math.min(1, dt * 12); vel.y += (nvy - vel.y) * Math.min(1, dt * 12);
+  tgt.x = mouse.x; tgt.y = mouse.y;
+ } else {
+ const want = autoPos(clock);
+ let ax = DRONE_WN * DRONE_WN * (want.x - tgt.x) - 2 * DRONE_WN * vel.x, ay = DRONE_WN * DRONE_WN * (want.y - tgt.y) - 2 * DRONE_WN * vel.y;
+ const am = Math.hypot(ax, ay); if (am > DRONE_ACC) { ax *= DRONE_ACC / am; ay *= DRONE_ACC / am; }
+ vel.x += ax * dt; vel.y += ay * dt; tgt.x += vel.x * dt; tgt.y += vel.y * dt;
+ }
+ hist.push({ t: clock, x: tgt.x, y: tgt.y });                        // the camera sees this LATENCY later
+ // camera frames at CAM_HZ; each one runs the same update as Predictive.update: predict, gate, correct, then a new goal
+ while (hist.length && hist[0].t <= clock - LATENCY) {
+  const m = hist.shift(); if (m.t - lastCap < 1 / CAM_HZ - 1e-6) continue; lastCap = m.t; meas = m;
+  const mp = m.x * k, mt = -m.y * k;                                  // pixel -> (pan, tilt) degrees
+  if (!kp) { kp = new KF1(mp); kt = new KF1(mt); misses = 0; seenN = 0; if (!head) { head = { p: mp, t: mt }; sv = { p: 0, t: 0 }; } }
+  kp.predictTo(m.t); kt.predictTo(m.t);
+  if (seenN >= STEADY_N && Math.hypot(mp - kp.x[0], mt - kt.x[0]) > GATE) {       // a jump the drone can't make: reject it
+   misses++; kp.x[1] *= COAST_DAMP; kt.x[1] *= COAST_DAMP;
+   if (misses > GIVE_UP) kp = null;                                   // lost it: pick it up again next frame
+   continue;
+  }
+  misses = 0; kp.correct(mp); kt.correct(mt); seenN++;
+  // darts also lead by their flight time, faded out on a slow target (turret_track.py)
+  const pv0 = piv(), flight = Math.hypot(m.x - pv0.x, m.y - pv0.y) / DART_V;
+  const rate = Math.hypot(kp.x[1], kt.x[1]), w = Math.min(1, Math.max(0, (rate - LEAD_FADE[0]) / (LEAD_FADE[1] - LEAD_FADE[0])));
+  const lead = (LEAD + flight) * w; leadMs = predict ? Math.round(lead * 1000) : 0; aimFl = flight * w;
+  if (!predict) goal = { p: mp, t: mt };
+  else if (Math.max(Math.abs(kp.x[1]), Math.abs(kt.x[1])) <= RUNAWAY) goal = { p: kp.at(clock + lead), t: kt.at(clock + lead) };
+ }
+ if (!head || !goal || !kp) return 99;
+ // servo in position mode: accelerates at most SERVO_A, tops out at SERVO_V and brakes to stop on the goal, so no jolts
+ for (const a of ['p', 't']) {
+  const e = goal[a] - head[a], vd = Math.sign(e) * Math.min(SERVO_V, Math.sqrt(1.6 * SERVO_A * Math.abs(e)), Math.abs(e) / .02);
+  sv[a] += Math.max(-SERVO_A * dt, Math.min(SERVO_A * dt, vd - sv[a])); head[a] += sv[a] * dt;
+ }
+ // fire rule (turret_hud.py FireControl)
+ // aim error: where the muzzle points vs where the drone will be when a dart gets there
+ const mpP = predict ? kp.at(clock + aimFl) : tgt.x * k, mpT = predict ? kt.at(clock + aimFl) : -tgt.y * k;
+ const err = Math.hypot(head.p - mpP, head.t - mpT);
+ const half = 24 * k, lockDeg = Math.max(.3, LOCK_K * half), fireDeg = Math.max(.15, FIRE_K * half);
+ if (err > lockDeg) { lockSince = null; holdMs = 0; state = 'TRACK'; }
+ else {
+  if (lockSince === null) lockSince = clock;
+  holdMs = 1000 * (clock - lockSince);
+  const ready = holdMs >= HOLD_MS && err <= fireDeg && seenN >= STEADY_N;
+  state = ready && armed ? 'FIRE' : 'LOCK';
+ }
+ // the blaster: 7 darts a second while in FIRE, aimed where the turret points
+ const pv = piv(), aimX = head.p / k, aimY = -head.t / k, ang = Math.atan2(aimY - pv.y, aimX - pv.x);
+ if (state === 'FIRE') {
+  fireT += dt;
+  while (fireT >= 1 / RATE) {
+   fireT -= 1 / RATE; shots++;
+   const sx = pv.x + Math.cos(ang) * 58, sy = pv.y + Math.sin(ang) * 58, dist = Math.hypot(aimX - sx, aimY - sy);
+   darts.push({ x: sx, y: sy, vx: Math.cos(ang) * DART_V, vy: Math.sin(ang) * DART_V, left: dist / DART_V });
+  }
+ } else fireT = 1 / RATE;                       // first dart goes the moment it can fire
+ for (const d of darts) {
+  d.x += d.vx * dt; d.y += d.vy * dt; d.left -= dt;
+  if (d.left <= 0) {
+   d.done = true; d.x += d.vx * d.left; d.y += d.vy * d.left;          // land exactly where it arrives
+   const hit = Math.hypot(d.x - tgt.x, d.y - tgt.y) < 26;
+   if (hit) hits++;
+   bursts.push({ x: d.x, y: d.y, age: 0, hit });
+  }
+ }
+ darts = darts.filter(d => !d.done);
+ for (const b of bursts) b.age += dt;
+ bursts = bursts.filter(b => b.age < .35);
+ vxs = vel.x;
+ spin += dt * 60;
+ return err;
+};
+
+/* drawing */
+const C = { w: '#f2f2f2', m: '#6a6a6a', d: '#2b2b2b', f: '#141414', c: '#5ee6ff', o: '#ffa23a' };
+const col = () => state === 'FIRE' ? C.o : state === 'LOCK' ? C.c : C.w;
+const mono = (s, x, y, size, color, align = 'left') => { cx.font = `500 ${size}px "JetBrains Mono", ui-monospace, monospace`; cx.fillStyle = color; cx.textAlign = align; cx.fillText(s, x, y); };
+const drawDrone = (x, y) => {                   // a small quadcopter with prop guards, like the Tello
+ const roll = Math.max(-.35, Math.min(.35, vxs * .0005));
+ cx.save(); cx.translate(x, y); cx.rotate(roll);
+ const arms = [[-19, -15], [19, -15], [-19, 15], [19, 15]];
+ cx.strokeStyle = C.w; cx.lineWidth = 2.2; cx.lineCap = 'round';
+ cx.beginPath(); for (const [a, b] of arms) { cx.moveTo(a * .35, b * .35); cx.lineTo(a, b); } cx.stroke();
+ arms.forEach(([a, b], i) => {
+  cx.fillStyle = 'rgba(255,255,255,.07)'; cx.beginPath(); cx.arc(a, b, 11, 0, 7); cx.fill();
+  cx.strokeStyle = C.w; cx.lineWidth = 1.4; cx.beginPath(); cx.arc(a, b, 12.5, 0, 7); cx.stroke();
+  const r = (i % 2 ? -1 : 1) * spin + i;
+  cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.lineWidth = 1.6; cx.beginPath();
+  cx.moveTo(a + Math.cos(r) * 10, b + Math.sin(r) * 10); cx.lineTo(a - Math.cos(r) * 10, b - Math.sin(r) * 10); cx.stroke();
+  cx.fillStyle = C.w; cx.beginPath(); cx.arc(a, b, 2, 0, 7); cx.fill();
+ });
+ cx.fillStyle = '#000'; cx.strokeStyle = C.w; cx.lineWidth = 1.6;
+ cx.beginPath(); cx.roundRect ? cx.roundRect(-10, -13, 20, 26, 6) : cx.rect(-10, -13, 20, 26); cx.fill(); cx.stroke();
+ cx.fillStyle = C.c; cx.beginPath(); cx.arc(0, -9, 2.6, 0, 7); cx.fill();
+ cx.fillStyle = state === 'FIRE' ? C.o : C.m; cx.beginPath(); cx.arc(0, 6, 1.6, 0, 7); cx.fill();
+ cx.restore(); cx.lineCap = 'butt';
+};
+const frame = err => {
+ cx.clearRect(0, 0, W, H);
+ const cxp = W / 2, cyp = H / 2, R = Math.hypot(W, H) / 2;
+ // faint camera field: range rings and centre lines
+ cx.strokeStyle = C.f; cx.lineWidth = 1;
+ for (const f of [.22, .44, .66, .88]) { cx.beginPath(); cx.ellipse(cxp, cyp, R * f, R * f * .62, 0, 0, 7); cx.stroke(); }
+ cx.beginPath(); cx.moveTo(0, cyp); cx.lineTo(W, cyp); cx.moveTo(cxp, 0); cx.lineTo(cxp, H); cx.stroke();
+ if (!head) return;
+ const aim = { x: head.p / k, y: -head.t / k }, sc = col();
+ // pan tape (top)
+ const ty = 92; cx.strokeStyle = C.d; cx.beginPath(); cx.moveTo(W * .2, ty); cx.lineTo(W * .8, ty); cx.stroke();
+ const span = W * .3, base = head.p;
+ for (let d = Math.ceil((base - span * k) / 5) * 5; d <= base + span * k; d += 5) {
+  const x = W / 2 + (d - base) / k; if (x < W * .2 || x > W * .8) continue;
+  const big = d % 10 === 0; cx.strokeStyle = big ? C.m : C.d; cx.beginPath(); cx.moveTo(x, ty); cx.lineTo(x, ty + (big ? 8 : 4)); cx.stroke();
+  if (big) mono(`${d > 0 ? '+' : ''}${d}`, x, ty + 22, 10, C.m, 'center');
+ }
+ cx.fillStyle = C.w; cx.beginPath(); cx.moveTo(W / 2, ty - 1); cx.lineTo(W / 2 - 5, ty - 9); cx.lineTo(W / 2 + 5, ty - 9); cx.fill();
+ mono(`PAN ${head.p >= 0 ? '+' : ''}${head.p.toFixed(1)}°`, W * .2, ty - 10, 10, C.m);
+ mono(`TILT ${head.t >= 0 ? '+' : ''}${head.t.toFixed(1)}°`, W * .8, ty - 10, 10, C.m, 'right');
+ // state ladder + hold bar
+ const sw = 76, sx = W / 2 - sw * 2, sy = 128, idx = STATES.indexOf(state);
+ STATES.forEach((s, i) => {
+  const x = sx + i * sw, here = i === idx;
+  cx.strokeStyle = here ? sc : C.d; cx.strokeRect(x + .5, sy + .5, sw - 4, 22);
+  if (here) { cx.fillStyle = sc; cx.fillRect(x + .5, sy + .5, sw - 4, 22); }
+  mono(s, x + (sw - 4) / 2, sy + 15, 10, here ? '#000' : (i < idx ? C.w : C.m), 'center');
+ });
+ const frac = (state === 'LOCK' || state === 'FIRE') ? Math.min(1, holdMs / HOLD_MS) : 0;
+ cx.fillStyle = C.d; cx.fillRect(sx, sy + 28, sw * 4 - 4, 2); cx.fillStyle = C.c; cx.fillRect(sx, sy + 28, (sw * 4 - 4) * frac, 2);
+ mono(`ERR ${err.toFixed(2)}°   LEAD ${predict ? leadMs : 0} MS   LATENCY ${LATENCY * 1000} MS   ${RATE} DARTS/S   HITS ${hits}/${shots}`, W / 2, sy + 50, 10, C.m, 'center');
+ // where the camera last saw it (diamond) and the lead mark
+ cx.strokeStyle = sc; cx.lineWidth = 1.4; cx.beginPath();
+ cx.moveTo(meas.x, meas.y - 34); cx.lineTo(meas.x + 34, meas.y); cx.lineTo(meas.x, meas.y + 34); cx.lineTo(meas.x - 34, meas.y); cx.closePath(); cx.stroke();
+ if (predict && goal) { const gx = goal.p / k, gy = -goal.t / k; cx.strokeStyle = C.m; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(gx - 5, gy); cx.lineTo(gx + 5, gy); cx.moveTo(gx, gy - 5); cx.lineTo(gx, gy + 5); cx.stroke(); }
+ drawDrone(tgt.x, tgt.y);
+ // turret
+ const pv = piv(), ang = Math.atan2(aim.y - pv.y, aim.x - pv.x);
+ const tip = { x: pv.x + Math.cos(ang) * 58, y: pv.y + Math.sin(ang) * 58 };
+ cx.save(); cx.strokeStyle = 'rgba(255,162,58,.16)'; cx.lineWidth = 1;          // laser: always on, very dim
+ cx.beginPath(); cx.moveTo(tip.x, tip.y); cx.lineTo(aim.x, aim.y); cx.stroke();
+ cx.fillStyle = 'rgba(255,162,58,.45)'; cx.beginPath(); cx.arc(aim.x, aim.y, 1.8, 0, 7); cx.fill(); cx.restore();
+ for (const d of darts) {                                                           // darts in flight
+  const u = 1 / DART_V, tx = d.x - d.vx * u * 26, ty = d.y - d.vy * u * 26;
+  const g = cx.createLinearGradient(tx, ty, d.x, d.y); g.addColorStop(0, 'rgba(255,162,58,0)'); g.addColorStop(1, C.o);
+  cx.strokeStyle = g; cx.lineWidth = 2.2; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(d.x, d.y); cx.stroke(); cx.lineCap = 'butt';
+ }
+ for (const b of bursts) {                                                          // impacts
+  const f = b.age / .35; cx.strokeStyle = b.hit ? `rgba(255,162,58,${1 - f})` : `rgba(140,140,140,${.6 * (1 - f)})`;
+  cx.lineWidth = 1.4; cx.beginPath(); cx.arc(b.x, b.y, 4 + f * (b.hit ? 22 : 10), 0, 7); cx.stroke();
+ }
+ cx.strokeStyle = C.w; cx.lineWidth = 1.5; cx.lineJoin = 'round';
+ cx.beginPath(); cx.moveTo(pv.x - 70, H - 8); cx.lineTo(pv.x + 70, H - 8); cx.stroke();
+ cx.beginPath(); cx.moveTo(pv.x - 48, H - 8); cx.lineTo(pv.x - 48, pv.y + 34); cx.lineTo(pv.x + 48, pv.y + 34); cx.lineTo(pv.x + 48, H - 8); cx.stroke();
+ cx.beginPath(); cx.moveTo(pv.x - 30, pv.y + 34); cx.lineTo(pv.x - 18, pv.y + 2); cx.lineTo(pv.x + 18, pv.y + 2); cx.lineTo(pv.x + 30, pv.y + 34); cx.stroke();
+ cx.save(); cx.translate(pv.x, pv.y); cx.rotate(ang);
+ cx.fillStyle = '#000'; cx.beginPath(); cx.roundRect ? cx.roundRect(-24, -15, 48, 30, 6) : cx.rect(-24, -15, 48, 30); cx.fill(); cx.stroke();
+ cx.beginPath(); cx.roundRect ? cx.roundRect(24, -5, 34, 10, 2) : cx.rect(24, -5, 34, 10); cx.stroke();
+ cx.strokeStyle = sc; cx.beginPath(); cx.arc(-8, 0, 6, 0, 7); cx.stroke();
+ cx.restore();
+ cx.fillStyle = sc; cx.beginPath(); cx.arc(pv.x, pv.y, 2.5, 0, 7); cx.fill();
+ // aim reticle
+ cx.strokeStyle = sc; cx.lineWidth = 1.3; cx.beginPath(); cx.arc(aim.x, aim.y, 20, 0, 7);
+ for (const [a, b, c2, d] of [[-32, 0, -24, 0], [24, 0, 32, 0], [0, -32, 0, -24], [0, 24, 0, 32]]) { cx.moveTo(aim.x + a, aim.y + b); cx.lineTo(aim.x + c2, aim.y + d); }
+ cx.stroke();
+};
+
+let running = false;
+const loop = now => {
+ const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
+ const err = step(dt); frame(err);
+ if (scrollY < H) requestAnimationFrame(loop); else { running = false; last = 0; }
+};
+const onScroll = () => {
+ const y = scrollY, f = Math.min(1, y / (H * .7));
+ over.style.opacity = 1 - f; over.style.transform = `translateY(${-y * .15}px)`;
+ cv.style.opacity = 1 - Math.min(1, y / H) * .85;
+ nav.classList.toggle('solid', y > H - 90);
+ if (!still && y < H && !running) { running = true; requestAnimationFrame(loop); }
+};
+addEventListener('scroll', onScroll, { passive: true });
+if (still) {                                    // reduced motion: one still frame, locked on
+ for (let i = 0; i < 40; i++) step(1 / 60);
+ frame(0);
+} else { running = true; requestAnimationFrame(loop); }
+onScroll();
+}
+</script>
+</body>
+</html>
