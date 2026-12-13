@@ -172,6 +172,20 @@ dialog .media.demo>*{position:relative;inset:auto}
 .phone{width:min(320px,100%);height:min(640px,72vh);border:1.5px solid var(--line2);border-radius:38px;padding:10px;background:#000;box-shadow:0 0 0 6px #0b0b0b,0 30px 80px rgba(155,92,246,.12)}
 .phone iframe{width:100%;height:100%;border:0;border-radius:28px;background:#111114;display:block}
 dialog .media.demo p{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute);margin:0;text-align:center}
+dialog .media.tall{aspect-ratio:auto;height:min(68vh,640px)}
+dialog .media .tag,.gal .tag{position:absolute;inset:auto auto 14px 14px;width:auto;height:auto;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:rgba(0,0,0,.72);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;pointer-events:none}
+dialog .cap{padding:12px clamp(20px,4vw,44px);border-bottom:1px solid var(--line);color:var(--mute);font-size:14px}
+dialog .gal{margin:30px 0 8px}
+dialog .gal h4{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--vio);font-weight:500;margin-bottom:14px}
+.gal .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.gal figure.wide{grid-column:span 2}
+.gal .gbox{position:relative;height:340px;background:#050505;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gal .gbox>video,.gal .gbox>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gal figcaption{font-size:13.5px;color:var(--mute);line-height:1.45}
+.gal figcaption b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:2px}
+.gal figcaption i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dim);margin-right:6px}
+@media (max-width:640px){.gal .grid3{grid-template-columns:1fr}.gal figure.wide{grid-column:auto}.gal .gbox{height:auto;aspect-ratio:9/12}.gal figure.wide .box{aspect-ratio:16/9}dialog .media.tall{height:min(64vh,560px)}}
 dialog .in{padding:32px clamp(20px,4vw,44px) 40px}
 dialog .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 dialog .when{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
@@ -308,14 +322,34 @@ dialog li b{color:var(--ink);font-weight:600;font-size:14px}
 /* ===== Edit these to fill in your site =====
    Links: paste full addresses, or leave "" to hide a button.
    Media: put files in the media folder, then write their paths here,
-   for example "media/turret.mp4" or "media/arc.jpg". Leave "" to show the drawing. */
+   for example "media/turret.mp4" or "media/arc.jpg". Leave "" to show the drawing.
+   A video can have a still of the same name (media/turret-hud.jpg) to show while it loads.
+   Gallery: the first item sits at the top of the project page, the rest below it in order.
+   Add tall:true for an upright phone video, wide:true for a sideways one. */
 const SITE = {
   linkedin: "https://www.linkedin.com/in/veeragarwal/",
   github: "https://github.com/veer-agarwal",
   email: "",
   resume: "",
-  media: { turret: "", arc: "", arm: "", glove: "", droid: "", stats: "" },
-  code: { turret: "https://github.com/veer-agarwal/robotarm", arc: "", arm: "https://github.com/veer-agarwal/robotarm", glove: "", droid: "", stats: "https://github.com/veer-agarwal/volleyballstats" }
+  media: { turret: "media/turret-hud.mp4", arc: "media/arc-sim-first.mp4", arm: "media/arm-pick.mp4", glove: "", droid: "", stats: "" },
+  gallery: {
+   turret: [
+    { src: "media/turret-final.mp4", tall: true, label: "Final test", note: "Flying the drone from my phone while the turret tracks it." },
+    { src: "media/turret-first-test.mp4", tall: true, label: "First tracking test", note: "An early build with only the camera on the pan-tilt, following something I move by hand." },
+    { src: "media/turret-hud.mp4", wide: true, label: "Tracking through its own camera", note: "The turret searches, then locks on and holds the drone, with firing on safe and no laser yet." },
+    { src: "media/turret-mech.mp4", tall: true, label: "Range test", note: "Panning and tilting the blaster through its full range." },
+    { src: "media/turret-run.mp4", tall: true, label: "Tracking run", note: "The HUD on my monitor, then the drone takes off and flies around the room." },
+    { src: "media/turret.jpg", tall: true, label: "The finished turret", note: "Next to my robot arm." }
+   ],
+   arc: [
+    { src: "media/arc-sim-first.mp4", wide: true, label: "First iteration, October 2026", note: "The first version of my Gazebo sim of the Sentry, driven by hand from the keyboard, with a simulated Odin1 lidar scan in RViz on the right. It later grew into ArcSim, which runs the team's real navigation and aiming code against a simulated arena and opponent." }
+   ],
+   arm: [
+    { src: "media/arm-pick.mp4", tall: true, label: "Picking up the block", note: "The arm closes on a block and lifts it." },
+    { src: "media/arm-range.mp4", tall: true, label: "Range of motion test", note: "An earlier build, clamped over my bed, swinging through its full range." }
+   ]
+  },
+  code: { turret: "https://github.com/veer-agarwal/turret", arc: "", arm: "https://github.com/veer-agarwal/robotarm", glove: "", droid: "", stats: "https://github.com/veer-agarwal/volleyballstats" }
 };
 
 const P = [
@@ -450,10 +484,14 @@ const media = (id, ctrls) => {
  const src = SITE.media[id];
  if (!src) return ART[id];
  return /\.(mp4|webm|mov)$/i.test(src)
-  ? `<video src="${src}" ${ctrls?'controls':''} muted loop playsinline autoplay preload="metadata" data-art="${id}"></video>`
+  ? `<video src="${src}" poster="${src.replace(/\.\w+$/, '.jpg')}" ${ctrls?'controls':''} muted loop playsinline autoplay preload="metadata" data-art="${id}"></video>`
   : `<img src="${src}" alt="" loading="lazy" data-art="${id}">`;
 };
-const fixMedia = root => root.querySelectorAll('[data-art]').forEach(el => el.addEventListener('error', () => { el.outerHTML = ART[el.dataset.art]; }, { once:true }));
+const isVid = src => /\.(mp4|webm|mov)$/i.test(src);
+const galItem = (g, auto) => isVid(g.src)
+ ? `<video src="${g.src}" poster="${g.src.replace(/\.\w+$/, '.jpg')}" controls muted playsinline ${auto ? 'autoplay loop preload="metadata"' : 'preload="none"'} data-gal></video>`
+ : `<img src="${g.src}" alt="${g.label}" loading="lazy" data-gal>`;
+const fixMedia = root => { root.querySelectorAll('[data-art]').forEach(el => el.addEventListener('error', () => { el.outerHTML = ART[el.dataset.art]; }, { once:true })); root.querySelectorAll('[data-gal]').forEach(el => el.addEventListener('error', () => { const f = el.closest('figure'); if (f) f.remove(); }, { once:true })); };
 
 /* ---------- links ---------- */
 const setLink = (sel, url, html) => { const a = $(sel); if (!url) return; a.href = url; a.hidden = false; if (html) a.innerHTML = html; if (!url.startsWith('#') && !url.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; } };
@@ -495,16 +533,28 @@ $('#grid').addEventListener('click', e => { const c = e.target.closest('.card');
 
 /* ---------- case study dialog ---------- */
 const dlg = $('#dlg');
+const gal = id => (SITE.gallery && SITE.gallery[id]) || [];
+const dTop = id => {
+ const g = gal(id)[0];
+ if (!g) return `<div class="media">${media(id, true)}</div>`;
+ return `<div class="media${g.tall ? ' tall' : ''}">${galItem(g, true)}<span class="tag">${g.label}</span></div>${g.note ? `<p class="cap">${g.note}</p>` : ''}`;
+};
+const dRest = id => {
+ const r = gal(id).slice(1);
+ if (!r.length) return '';
+ return `<section class="gal"><h4>The process</h4><div class="grid3">${r.map((g, i) => `<figure class="${g.wide ? 'wide' : ''}"><div class="gbox">${galItem(g)}</div><figcaption><b><i>${String(i + 1).padStart(2, '0')}</i>${g.label}</b>${g.note || ''}</figcaption></figure>`).join('')}</div></section>`;
+};
 const open = id => {
  const i = P.findIndex(p => p.id === id); if (i < 0) return false;
  const p = P[i], prev = P[(i + P.length - 1) % P.length], nx = P[(i + 1) % P.length];
  dlg.innerHTML = `
-  ${p.id === 'stats' ? `<div class="media demo"><div class="phone"><iframe src="stats-demo/index.html" title="Live demo of the volleyball stats app" loading="lazy"></iframe></div><p>LIVE DEMO · TAP A PLAYER, THEN A GRADE · NOTHING IS SENT ANYWHERE</p></div>` : `<div class="media">${media(p.id, true)}</div>`}
+  ${p.id === 'stats' ? `<div class="media demo"><div class="phone"><iframe src="stats-demo/index.html" title="Live demo of the volleyball stats app" loading="lazy"></iframe></div><p>LIVE DEMO · TAP A PLAYER, THEN A GRADE · NOTHING IS SENT ANYWHERE</p></div>` : dTop(p.id)}
   <div class="in">
    <div class="top"><div><span class="when">${p.when}</span><h3 id="d-title">${p.title}</h3></div><button class="x" id="d-x" aria-label="Close">${ico('x')}</button></div>
    <p class="lead">${p.short}</p>
    ${p.stats.length ? `<div class="stats">${p.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}
    <ul>${p.bullets.map(([h,t])=>`<li><b>${h}</b><span>${t.charAt(0).toUpperCase() + t.slice(1)}</span></li>`).join('')}</ul>
+   ${dRest(p.id)}
    <div class="row2">
     <div class="box"><h4>What I learned</h4><p>${p.learned}</p></div>
     ${p.next ? `<div class="box"><h4>Next</h4><p>${p.next}</p></div>` : ''}
@@ -520,6 +570,7 @@ const open = id => {
  return true;
 };
 const close = () => {
+ dlg.querySelectorAll('video').forEach(v => v.pause());
  if (dlg.open) dlg.close();
  if (P.some(p => '#' + p.id === location.hash)) { try { history.replaceState(null, '', location.pathname + location.search + '#work'); } catch (_) { location.hash = 'work'; } }
 };
