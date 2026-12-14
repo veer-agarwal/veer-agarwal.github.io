@@ -209,7 +209,7 @@ dialog::backdrop{background:rgba(30,30,30,.45)}
 .gb{position:relative;height:300px;background:#111;border:1px solid var(--hair)}
 .gb>video,.gb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .gb.paper{background:#fff}.gb>a{position:absolute;inset:0;cursor:zoom-in}.gb>a>img{width:100%;height:100%;object-fit:contain}
-.dls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.dls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.dls.x{margin:12px 0 0}
 .gal .g.two{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .two figure.wide{grid-column:auto}.gal .two .gb{height:auto;aspect-ratio:16/10}
 .notes2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:30px 0 20px}
 .notes2>div{border-left:3px solid var(--acc);background:#f7f5fd;padding:14px 16px}
@@ -399,7 +399,7 @@ const P = [
    short: "A wearable glove that works as a computer mouse over Bluetooth.",
    stats: [["About $54", "parts cost per glove"], ["$2,899", "a pair of MiMu gloves, for comparison"], ["5", "mouse functions from hand tilt and four fingertip pads"]],
    bullets: [
-    ["My role", "Circuitry Lead on a four-person team. I designed and built the circuit: an ESP32 on a breadboard wired to an MPR121 capacitive touch controller, an MPU-6050 IMU, a Bluetooth module and a step-down regulator from a 9 V battery, on a shared ground and I2C bus. I also wrote most of the glove's code."],
+    ["My role", "Circuitry Lead on a four-person team. I designed and built the circuit: an ESP32 on a breadboard wired to an MPR121 capacitive touch controller, an MPU-6050 IMU, a Bluetooth module and a step-down regulator from a 9 V battery, on a shared ground and I2C bus. I also wrote most of the firmware in the Arduino IDE, where I learned Bluetooth Low Energy and used the BleMouse library to make the ESP32 show up as a Bluetooth mouse, turning hand tilt and the touch pads into cursor moves, clicks and scrolls."],
     ["Hardware", "An ESP32 with an MPU-6050 IMU and capacitive touch sensors on a glove, under a 3D-printed Fusion 360 casing on the back of the hand."],
     ["Controls", "Tilting the hand moves the cursor. The thumb taps a pad on each fingertip: index for left click, middle (held while tilting the wrist) to scroll up or down, ring for right click, and pinky for the options button (middle click). An LED blinks until Bluetooth pairs, then stays on."],
     ["Firmware", "C++ firmware that turns hand motion and touches into mouse input and sends it to a computer over Bluetooth Low Energy."],
@@ -451,7 +451,8 @@ const EXP = [
  { now: true, when: "September 2026 to now", title: "ARC Robotics, Team Ultraviolet (RoboMaster)", sub: "Controls subteam member and Simulation team co-lead, NYU Vertically Integrated Project",
    text: "ROS 2 test harness for the vision aiming pipeline, gimbal lag debugging in STM32 firmware, and a Gazebo model of the Sentry robot deployed to a Jetson AGX Orin.", link: "arc" },
  { now: true, when: "September 2026 to now", title: "Torch HPC", sub: "NYU Vertically Integrated Project",
-   text: "Supporting administration of NYU's Torch supercomputer (Linux cluster, SLURM) and learning parallel computing workflows." },
+   text: "Supporting administration of NYU's Torch supercomputer (Linux cluster, SLURM) and learning parallel computing workflows.",
+   file: { href: "downloads/Torch-HPC-VIP-Cloud-Bursting-Final-Presentation.pdf", label: "View my team's final presentation" } },
  { when: "Fall 2026", title: "Research assistant, Akamai Technologies", sub: "Remote",
    text: "Studied how cloud and edge infrastructure can support robots, using a ROS 2 and Gazebo simulation." },
  { when: "Summer 2026", title: "Engineering intern, Frontier Metals", sub: "Clifton, NJ",
@@ -1115,7 +1116,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 render();
 
 /* experience, skills */
-$('#xp tbody').innerHTML = EXP.map(x => `<tr><td>${x.when}${x.now ? '<br><span class="now">Current</span>' : ''}</td><td><b>${x.title}</b><span class="r">${x.sub}</span></td><td>${x.text}${x.link ? `<br><a href="#${x.link}">Read the RoboMaster write-up →</a>` : ''}</td></tr>`).join('');
+$('#xp tbody').innerHTML = EXP.map(x => `<tr><td>${x.when}${x.now ? '<br><span class="now">Current</span>' : ''}</td><td><b>${x.title}</b><span class="r">${x.sub}</span></td><td>${x.text}${x.link ? `<br><a href="#${x.link}">Read the RoboMaster write-up →</a>` : ''}${x.file ? `<div class="dls x"><a class="btn" href="${x.file.href}" target="_blank" rel="noopener">${ico('file')}${x.file.label}</a></div>` : ''}</td></tr>`).join('');
 $('#sk tbody').innerHTML = SK.map(([a, t, i]) => `<tr><td><span class="ai">${ico(i)}${a}</span></td><td>${t}</td></tr>`).join('');
 
 /* about */
