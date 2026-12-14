@@ -399,7 +399,7 @@ const P = [
    short: "A wearable glove that works as a computer mouse over Bluetooth.",
    stats: [["About $54", "parts cost per glove"], ["$2,899", "a pair of MiMu gloves, for comparison"], ["5", "mouse functions from hand tilt and four fingertip pads"]],
    bullets: [
-    ["My role", "Circuitry Lead on a four-person team, with Fernando Cardoso (project manager), Ivan Cholakov (design and CAD) and Monica Rosales Hernandez (code). I designed and built the circuit: an ESP32 on a breadboard wired to an MPR121 capacitive touch controller, an MPU-6050 IMU, a Bluetooth module and a step-down regulator from a 9 V battery, on a shared ground and I2C bus."],
+    ["My role", "Circuitry Lead on a four-person team. I designed and built the circuit: an ESP32 on a breadboard wired to an MPR121 capacitive touch controller, an MPU-6050 IMU, a Bluetooth module and a step-down regulator from a 9 V battery, on a shared ground and I2C bus. I also wrote most of the glove's code."],
     ["Hardware", "An ESP32 with an MPU-6050 IMU and capacitive touch sensors on a glove, under a 3D-printed Fusion 360 casing on the back of the hand."],
     ["Controls", "Tilting the hand moves the cursor. The thumb taps a pad on each fingertip: index for left click, middle (held while tilting the wrist) to scroll up or down, ring for right click, and pinky for the options button (middle click). An LED blinks until Bluetooth pairs, then stays on."],
     ["Firmware", "C++ firmware that turns hand motion and touches into mouse input and sends it to a computer over Bluetooth Low Energy."],
