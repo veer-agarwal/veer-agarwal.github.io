@@ -4,714 +4,585 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Veer Agarwal Engineering Portfolio</title>
-<meta name="claude:search" content="A personal robotics engineering portfolio website. The opening screen is a full-screen black camera view where a drawn pan-tilt turret tracks the visitor's cursor with a targeting display: search, track, lock and fire states, angle tapes and a laser line. Below it are filterable project cards that open into case studies, an experience list, skills and contact links. Black and white with violet accents and red for firing, clean and minimal. Also called a portfolio site, personal homepage or project showcase.">
 <meta name="description" content="Veer Agarwal: Electrical and Computer Engineering at NYU Tandon. Robotics projects in perception, controls and simulation.">
+<meta name="claude:search" content="A clean, white portfolio page for a robotics engineering student with a datasheet feel: a document header line, a large bold name with a short description, mono buttons and a facts row, and a tall framed figure where a pan-tilt turret tracks a drone that follows your cursor. Projects are technical drawings that open into video previews, with experience and skills in hairline tables.">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
- --bg:#000;--bg2:#0a0a0a;--card:#0d0d0d;--line:#1c1c1c;--line2:#2a2a2a;
- --ink:#f4f4f4;--mute:#8c8c8c;--dim:#555;
- --vio:#9b5cf6;--red:#ff4545;
- --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
- --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+ color-scheme:light;
+ --desk:#fff;--paper:#fff;--ink:#141414;--ink2:#3d3d3d;--mute:#6b6b6b;--hair:#e1e1e1;
+ --band:#46268f;--acc:#6d3fe0;--fire:#e5372b;
+ --sans:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--desk)}
+body{background:var(--desk);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body:has(dialog[open]){overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-:focus-visible{outline:1.5px solid var(--vio);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%}
+.ico{width:16px;height:16px;flex:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mono{font-family:var(--mono)}
 
-/* nav */
-nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
-.brand i{width:8px;height:8px;border-radius:50%;background:var(--vio);box-shadow:0 0 12px var(--vio)}
-.nl{display:flex;gap:4px;align-items:center}
-.nl a{padding:8px 12px;border-radius:999px;color:var(--mute);font-size:14px;transition:color .2s}
-.nl a:hover,.nl a.on{color:var(--ink)}
-.nl .ic{padding:8px;display:inline-flex}
-.nl .ic:hover{color:var(--vio)}
-@media (max-width:720px){.nl a.tx{display:none}}
+/* top bar */
+#nav{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--hair)}
+.nv{width:min(1600px,100% - 48px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.wrap{width:min(1600px,100% - 48px);margin-inline:auto}
+.brand{font:500 16px var(--mono);white-space:nowrap}.brand b{font-weight:700}.brand i{font-style:normal;color:var(--acc);margin:0 6px}
+.nl{display:flex;align-items:center;gap:clamp(10px,2.4vw,28px)}
+.nl a{font-size:16px;color:var(--ink2)}
+.nl a i{font:400 12px var(--mono);font-style:normal;color:var(--mute);margin-right:6px}
+.nl a:hover,.nl a.on{color:var(--acc)}
+.nl .ic{display:inline-flex;color:var(--ink2)}
+@media(max-width:720px){.nl a i,.nl .ic{display:none}.nl a{font-size:14px}}
+@media(max-width:440px){.brand{font-size:14px}.brand i{margin:0 3px}.nl{gap:10px}.nl a{font-size:13px}}
 
-/* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;cursor:none;touch-action:pan-y}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero .over{position:absolute;inset:0;pointer-events:none;will-change:opacity,transform}
-.intro{position:absolute;left:max(24px,calc((100% - 1180px)/2));bottom:clamp(40px,9vh,96px);max-width:560px}
-.intro .mono{color:var(--mute);display:block;line-height:1.7}
-.intro h1{font-size:clamp(48px,8.4vw,112px);line-height:.92;font-weight:600;letter-spacing:-.045em;margin:18px 0 18px}
-.intro p{font-size:clamp(17px,1.6vw,20px);color:#cfcfcf;max-width:460px;font-weight:300}
-.intro p b{color:var(--ink);font-weight:500}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;pointer-events:auto}
-.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);font-size:14px;font-weight:500;color:var(--ink);background:rgba(0,0,0,.4);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
-.btn:hover{border-color:var(--ink)}
-.btn.main{background:var(--ink);color:#000;border-color:var(--ink)}
-.btn.main:hover{background:#fff}
-.btn .ico{width:15px;height:15px}
-.btn[hidden]{display:none}
-.hint{position:absolute;right:max(24px,calc((100% - 1180px)/2));bottom:clamp(40px,9vh,96px);width:280px;pointer-events:auto;text-align:left}
-.hint p{color:var(--mute);font-size:13px;line-height:1.55;margin-bottom:12px}
-.hint p b{color:var(--ink);font-weight:500}
-.hint a{color:var(--ink);border-bottom:1px solid var(--line2);cursor:pointer}
-.hint a:hover{border-color:var(--vio)}
-.tg{display:flex;gap:8px}
-.tg button{font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:7px 10px;border:1px solid var(--line2);border-radius:6px;color:var(--mute);cursor:pointer;background:rgba(0,0,0,.5)}
-.tg button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
-.hint p.keys{margin:10px 0 0;font-size:12px}
-.hint kbd{font-family:var(--mono);font-size:10.5px;color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:1px 5px}
-.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px}
-.scroll span{width:1px;height:34px;background:linear-gradient(var(--dim),transparent)}
-@media (max-width:900px){
- .intro{top:196px;bottom:auto;right:24px}
- .hint{left:24px;right:24px;width:auto;bottom:28px}
- .hint p{display:none}
- .scroll{display:none}
-}
+/* sheets */
+.sheet{width:min(1600px,100% - 48px);margin:0 auto;background:none;padding:clamp(64px,8vw,120px) 0;border-top:1px solid var(--hair)}
+.sheet .pf{display:none}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:28px 0 44px;border-top:1px solid var(--hair);font:400 13px var(--mono);color:var(--mute)}
+.foot a:hover{color:var(--acc)}
+.pf{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:64px;padding-top:12px;border-top:1px solid var(--hair);font:400 12px var(--mono);color:var(--mute)}
+.pf a:hover{color:var(--acc)}
+.sh{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:28px}
+.sh .no{font:700 15px var(--mono);color:var(--acc)}
+.sh h2{font:700 clamp(26px,3vw,34px)/1.1 var(--sans);letter-spacing:-.01em}
+.sub{color:var(--ink2);margin:-8px 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--ink);font:600 14px var(--sans);transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.pri{background:var(--band);border-color:var(--band);color:#fff}
+.btn.pri:hover{background:var(--acc);border-color:var(--acc)}
+.more{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--sans);color:var(--acc)}
+.more .ico{width:14px;height:14px}
 
-/* sections */
-section{padding:clamp(88px,12vw,150px) 0;border-top:1px solid var(--line)}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
-.sh .mono{color:var(--mute);display:block;margin-bottom:14px}
-h2{font-size:clamp(34px,4.6vw,56px);font-weight:600;letter-spacing:-.035em;line-height:1}
-.sub{color:var(--mute);max-width:520px;margin-top:14px}
-
-/* filters */
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);color:var(--mute);transition:all .2s}
-.chips button:hover{color:var(--ink)}
-.chips button[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}
-
-/* cards */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.grid{grid-template-columns:1fr}}
-.card{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s;cursor:pointer}
-.card:hover{border-color:#3a3a3a;transform:translateY(-3px)}
-.card .art{position:relative;aspect-ratio:16/10;background:#050505;border-bottom:1px solid var(--line);overflow:hidden}
-.card .art>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.card:hover .art>svg,.card:hover .art>img,.card:hover .art>video{transform:scale(1.04)}
-.card .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card .when{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
-.card h3{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
-.card p{color:var(--mute);font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:8px}
-.tags span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#a8a8a8}
-.tags .ico{width:13px;height:13px;color:var(--vio)}
-.more{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);margin-top:6px}
-.more .ico{width:14px;height:14px;transition:transform .2s}
-.card:hover .more .ico{transform:translate(2px,-2px)}
-.grid .card.rv.in{position:relative;transition:opacity .8s ease,transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .35s}
-.card .art>.pill{inset:14px auto auto 14px;width:auto;height:auto;z-index:2}
-@media (hover:hover){
- .grid .card.rv.in:hover,.grid .card.rv.in:focus-visible{transform:translateY(-3px);border-color:var(--vio);box-shadow:0 0 0 1px rgba(155,92,246,.35),0 0 50px rgba(155,92,246,.14)}
-}
-/* hover pop-out: a larger copy of the card, shaped to its video */
-.peek{position:fixed;z-index:60;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--vio);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;opacity:0;transform-origin:0 0;box-shadow:0 40px 120px rgba(0,0,0,.85),0 0 0 1px rgba(155,92,246,.35),0 0 80px rgba(155,92,246,.2);transition:opacity .2s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
+/* hero: text column left, the demo as a tall framed figure right */
+#top{min-height:calc(100svh - 64px);display:flex;align-items:center;padding:clamp(28px,5vh,64px) 0}
+.hgrid{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,6vw,110px);align-items:center}
+.meta{display:flex;flex-wrap:wrap;gap:6px 28px;font:400 14px var(--mono);color:var(--mute);padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.meta b{color:var(--ink);font-weight:700}
+#top h1{font:800 clamp(54px,7vw,124px)/1 var(--sans);letter-spacing:-.04em;margin:clamp(24px,4vh,44px) 0 clamp(14px,2.4vh,24px)}
+.tag{font:500 clamp(21px,2vw,31px)/1.4 var(--sans);letter-spacing:-.012em;max-width:640px}
+.edu{font-size:clamp(16px,1.25vw,19px);color:var(--ink2);margin-top:clamp(16px,3vh,30px);max-width:700px}
+.edu b{color:var(--ink);font-weight:600}
+#top .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(20px,3.4vh,36px)}
+#top .btn{font:500 16px var(--mono);min-height:52px;padding:0 22px}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(26px,4.4vh,48px);padding-top:clamp(16px,2.6vh,24px);border-top:1px solid var(--hair)}
+.facts3 dt{font:400 13.5px var(--mono);color:var(--mute)}
+.facts3 dd{font:500 17px/1.45 var(--sans);margin-top:4px}
+.hf{margin:0;width:min(580px,40vw)}
+/* tall 4:5 when the screen allows; on short screens the frame gets shorter instead of narrower */
+.frame{position:relative;width:100%;aspect-ratio:4/5;max-height:calc(100svh - 64px - 2 * clamp(28px,5vh,64px) - 170px);min-height:320px;background:#f6f4fe;border:1px solid #cdc8e2}
+.frame::before,.frame::after{content:"";position:absolute;width:22px;height:22px;pointer-events:none;z-index:2}
+.frame::before{left:-1px;top:-1px;border-left:3px solid var(--acc);border-top:3px solid var(--acc)}
+.frame::after{right:-1px;bottom:-1px;border-right:3px solid var(--acc);border-bottom:3px solid var(--acc)}
+.stagebox{position:absolute;inset:0;touch-action:pan-y}
+.stagebox::after{content:"";position:absolute;inset:18px;border:1px dashed #d9d4ef;pointer-events:none}
+.stagebox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stagebox[data-fly=manual]{cursor:none}
+.hf figcaption{margin-top:14px;font-size:15px;line-height:1.5;color:var(--ink2)}
+.hf figcaption b{font:700 15px var(--mono);color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:36px;font:400 14px var(--sans)}
+.chk::before{content:"";width:15px;height:15px;border:1.5px solid var(--ink);flex:none}
+.chk[aria-pressed=true]::before{background:var(--band) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--band)}
+.chk kbd{font:700 10.5px var(--mono);border:1px solid var(--hair);padding:0 4px;color:var(--mute)}
+.ro1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:2px;font:400 12.5px var(--mono);color:var(--mute)}
+.ro1 b{color:var(--ink);font-weight:500}
+.states{display:inline-flex;gap:8px}
+.states i{font-style:normal;color:#b5b5b5}
+.states i.on{color:var(--ink);font-weight:700}
+.states i[data-s=LOCK].on{color:var(--acc)}
+.states i[data-s=FIRE].on{color:var(--fire)}
+.hf .code{margin-left:auto;font:500 13px var(--mono);color:var(--acc);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:980px){#top{min-height:0}.hgrid{grid-template-columns:minmax(0,1fr)}.hf{width:100%}.frame{aspect-ratio:4/4.3;max-height:78svh}}
+@media(max-width:640px){.facts3{grid-template-columns:minmax(0,1fr)}.meta{gap:4px 18px}}
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:36px;font-size:15px}
+.filters button{padding:4px 0;color:var(--ink2);border-bottom:2px solid transparent}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--acc)}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 48px}
+.pj{display:flex;flex-direction:column;gap:12px}
+.pm{position:relative;aspect-ratio:16/10;background:#f3f3f1;border:1px solid var(--hair);overflow:hidden}
+.pm{background:#fff}
+.pm>img,.pm>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pm{cursor:zoom-in}
+.pm:hover{border-color:var(--ink)}
+/* hover pop-out, sized to the video (the live site's behavior) */
+.peek{position:fixed;z-index:60;display:flex;flex-direction:column;background:#fff;border:1px solid var(--ink);overflow:hidden;cursor:pointer;text-align:left;opacity:0;transform-origin:0 0;box-shadow:0 30px 80px rgba(0,0,0,.25);transition:opacity .2s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
 .peek.on{opacity:1}
 .peek.row{flex-direction:row}
-.peek .pm{position:relative;flex:0 0 auto;background:#000;overflow:hidden}
-.peek .pm>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.peek .pm>iframe{position:absolute;left:50%;top:0;width:390px;height:780px;border:0;pointer-events:none;transform-origin:50% 0;background:#111114}
-.peek .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;min-width:0;border-top:1px solid var(--line)}
-.peek.row .pb{border-top:0;border-left:1px solid var(--line);justify-content:center;padding:24px}
-.peek .when{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
-.peek h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
-.peek p{color:var(--mute);font-size:15px}
-.peek .more{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);margin-top:4px}
-.card.featured{grid-column:span 2;flex-direction:row}
-.card.featured .art{flex:1.25;aspect-ratio:auto;min-height:340px;border-bottom:0;border-right:1px solid var(--line)}
-.card.featured .body{flex:1;padding:30px}
-.card.featured h3{font-size:26px}
-@media (max-width:980px){.card.featured{flex-direction:column}.card.featured .art{min-height:0;aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}}
-@media (max-width:640px){.card.featured{grid-column:auto}}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:8px 0 4px}
-.stats b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
-.stats span{font-size:12px;color:var(--mute);line-height:1.4;display:block}
-.pill{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--vio);color:var(--vio);background:#000}
+.peek .pv{position:relative;flex:0 0 auto;background:#111;overflow:hidden}
+.peek .pv>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.peek .pv>iframe{position:absolute;left:50%;top:0;width:390px;height:780px;border:0;pointer-events:none;transform-origin:50% 0;background:#111114}
+.peek .pb{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border-top:1px solid var(--ink)}
+.peek.row .pb{border-top:0;border-left:1px solid var(--ink);justify-content:center;padding:24px}
+.peek .w{font:400 12.5px var(--mono);color:var(--mute)}
+.peek h3{font:700 22px/1.25 var(--sans)}
+.peek p{font-size:15px;color:var(--ink2)}
+.pj figcaption{margin-top:8px;font-size:13px;color:var(--mute)}
+.pj figcaption b{color:var(--ink2)}
+.wip{position:absolute;left:10px;top:10px;z-index:2;font:700 11px var(--mono);background:var(--band);color:#fff;padding:3px 7px}
+.pj .w{font:400 12.5px var(--mono);color:var(--mute)}
+.pj h3{font:700 22px/1.25 var(--sans);margin-top:2px}
+.pj:hover h3{color:var(--acc)}
+.pj p.s{color:var(--ink2);font-size:15.5px}
+.pj .tg{font:400 12.5px var(--mono);color:var(--acc)}
+.pj.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 40px;align-items:start;padding-bottom:56px;border-bottom:1px solid var(--hair)}
+.pj.feat figure{grid-row:1/4}
+.pj.feat h3{font-size:28px}
+.pj .txt{display:flex;flex-direction:column;gap:8px}
+@media(max-width:760px){.plist{grid-template-columns:minmax(0,1fr)}.pj.feat{grid-template-columns:minmax(0,1fr)}.pj.feat figure{grid-row:auto}}
 
-/* experience */
-.xp{border-top:1px solid var(--line)}
-.xp article{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--line)}
-.xp .when{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.04em;display:flex;align-items:flex-start;gap:10px;padding-top:4px}
-.xp .when i{width:7px;height:7px;border-radius:50%;background:var(--line2);margin-top:5px;flex:none}
-.xp .now .when i{background:var(--vio);box-shadow:0 0 10px var(--vio)}
-.xp h3{font-size:20px;font-weight:600;letter-spacing:-.015em}
-.xp .role{color:var(--mute);font-size:14px;margin:2px 0 10px}
-.xp p{color:#bdbdbd;max-width:680px}
-.xp a{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;border-bottom:1px solid var(--line2)}
-.xp a:hover{border-color:var(--vio)}
-@media (max-width:720px){.xp article{grid-template-columns:1fr;gap:8px}}
-
-/* skills */
-.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.sk div{background:var(--bg);padding:26px}
-.sk h3{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin-bottom:10px}
-.sk h3 .ico{color:var(--vio)}
-.sk p{color:var(--mute);font-size:14px}
+/* tables: horizontal rules only */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+caption{caption-side:top;text-align:left;font:400 12.5px var(--mono);color:var(--mute);padding-bottom:8px}
+caption b{color:var(--ink);font-family:var(--sans)}
+th{text-align:left;font-weight:700;font-size:13px;padding:8px 14px 8px 0;border-bottom:1.5px solid var(--ink);vertical-align:bottom}
+td{padding:12px 14px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--ink2)}
+td.v{font:700 14px var(--mono);color:var(--ink);text-align:right;white-space:nowrap}
+th.v{text-align:right}
+td.u{font:400 13px var(--mono);color:var(--mute);white-space:nowrap}
+.ect{margin:6px 0 4px}
+.xp td:first-child{font:400 13px var(--mono);color:var(--mute);white-space:nowrap;width:190px}
+.xp td b{display:block;color:var(--ink);font-size:15.5px}
+.xp .r{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.xp .now{display:inline-block;margin-top:6px;font:700 11px var(--mono);color:#fff;background:var(--band);padding:1px 6px}
+.xp a{color:var(--acc);font-weight:600;font-size:14px;display:inline-block;margin-top:6px}
+.sk td:first-child{width:260px;color:var(--ink);font-weight:700}
+.sk .ai{display:inline-flex;align-items:center;gap:10px}
+.sk .ai .ico{color:var(--acc)}
+.gap{height:72px}
+@media(max-width:640px){
+ .stagebox{aspect-ratio:4/4.6}
+ .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--hair)}.stack td{border:0;padding:3px 0;width:auto!important;white-space:normal}
+ td.v{text-align:left}
+}
 
 /* about */
-.ab{display:grid;grid-template-columns:minmax(220px,300px) 1.2fr 1fr;gap:48px;align-items:start}
-.ab .me{margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0a0a0a}
-.ab .me img{display:block;width:100%;height:auto;aspect-ratio:720/1090;object-fit:cover}
-@media (max-width:980px){.ab{grid-template-columns:minmax(180px,260px) 1fr}.ab .facts{grid-column:1/-1}}
-@media (max-width:640px){.ab{grid-template-columns:1fr;gap:32px}.ab .me{max-width:300px}}
-.ab .big{font-size:clamp(22px,2.3vw,28px);line-height:1.4;font-weight:300;letter-spacing:-.01em;color:#d8d8d8}
-.ab .big b{color:var(--ink);font-weight:500}
-.ab .more2{color:var(--mute);margin-top:20px}
-.facts{display:flex;flex-direction:column}
-.facts div{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
-.facts div:first-child{border-top:1px solid var(--line)}
-.facts .ico{width:20px;height:20px;color:var(--vio);margin-top:2px}
-.facts b{display:block;font-weight:600}
-.facts span{color:var(--mute);font-size:14px}
+.ab{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:start}
+.ab figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border:1px solid var(--hair)}
+.ab figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.ab figcaption b{color:var(--ink2)}
+.big{font-size:clamp(19px,1.9vw,22px);line-height:1.6;color:var(--ink)}
+.notes{list-style:none;margin-top:30px;border-top:1.5px solid var(--ink)}
+.notes li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.notes li>span{font:700 14px var(--mono);color:var(--acc)}
+.notes b{display:block}
+.notes p{color:var(--ink2);font-size:15px}
+.contact{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 24px}
+.contact a{display:flex;align-items:center;gap:10px;font-size:15px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.contact a .ico{color:var(--acc)}
+.contact a:hover{color:var(--acc)}
+@media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}.ab figure{max-width:280px}}
 
-
-/* footer */
-footer{border-top:1px solid var(--line);padding:40px 0 48px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer .who{color:var(--mute);font-size:14px}
-footer .who b{color:var(--ink);font-weight:500}
-.fl{display:flex;gap:8px;flex-wrap:wrap}
-.fl a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;font-size:13px;color:#cfcfcf;transition:all .2s}
-.fl a:hover{border-color:var(--ink);color:var(--ink)}
-.fl .ico{color:var(--vio);width:15px;height:15px}
-.fl a[hidden]{display:none}
-
-/* dialog */
-dialog{margin:auto;width:min(920px,100% - 24px);max-height:min(92vh,980px);background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:20px;padding:0;overflow:auto}
-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
-dialog .media{aspect-ratio:16/8;background:#050505;border-bottom:1px solid var(--line);position:relative}
-dialog .media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-dialog .media.demo{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 16px 18px}
-dialog .media.demo>*{position:relative;inset:auto}
-dialog .media.demo>.phone{width:min(340px,100%);height:min(660px,74vh);flex:0 0 auto;border:1.5px solid var(--line2);border-radius:38px;padding:10px;background:#000;box-shadow:0 0 0 6px #0b0b0b,0 30px 80px rgba(155,92,246,.12)}
-.phone iframe{width:100%;height:100%;border:0;border-radius:28px;background:#111114;display:block}
-dialog .media.demo>p{width:auto;height:auto;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute);margin:0;text-align:center}
-dialog .media.tall{aspect-ratio:auto;height:min(68vh,640px)}
-dialog .media .tag,.gal .tag{position:absolute;inset:auto auto 14px 14px;width:auto;height:auto;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:rgba(0,0,0,.72);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;pointer-events:none}
-dialog .cap{padding:12px clamp(20px,4vw,44px);border-bottom:1px solid var(--line);color:var(--mute);font-size:14px}
-dialog .gal{margin:30px 0 8px}
-dialog .gal h4{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--vio);font-weight:500;margin-bottom:14px}
-.gal .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gal figure{margin:0;display:flex;flex-direction:column;gap:8px}
+/* write-up */
+dialog{width:min(1000px,100% - 24px);max-height:min(94vh,1100px);margin:auto;padding:0;border:0;background:#fff;color:var(--ink);overflow:auto;box-shadow:0 30px 100px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(30,30,30,.45)}
+.d-band{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;background:var(--band);color:#fff;padding:22px clamp(20px,4vw,48px) 18px}
+.d-band .w{font:400 12.5px var(--mono);opacity:.85}
+.d-band h2{font:700 clamp(22px,2.6vw,30px)/1.15 var(--sans);margin-top:4px}
+.d-x{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.6);color:#fff;font:600 13px var(--sans);flex:none}
+.d-x:hover{background:#fff;color:var(--band)}
+.d-in{padding:28px clamp(20px,4vw,48px) 40px}
+.lead{font-size:18px;color:var(--ink2);max-width:760px}
+.d-fig{margin:26px 0}
+.d-m{position:relative;aspect-ratio:16/9;background:#111;border:1px solid var(--hair)}
+.d-m.tall{aspect-ratio:auto;height:min(68vh,620px)}
+.d-m.art{background:#fff;aspect-ratio:16/10}
+.d-m>video,.d-m>img,.d-m>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.d-m.demo{aspect-ratio:auto;display:flex;justify-content:center;padding:26px 16px;background:#f3f3f1}
+.phone{width:min(330px,100%);height:min(650px,72vh);border-radius:38px;padding:10px;background:#141414}
+.phone iframe{width:100%;height:100%;border:0;border-radius:29px;background:#111114;display:block}
+.d-fig figcaption,.gal figcaption{margin-top:8px;font-size:13.5px;color:var(--mute)}
+.d-fig figcaption b,.gal figcaption b{color:var(--ink2)}
+.ss{font:700 16px var(--sans);margin:34px 0 12px;padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
+.desc{list-style:none}
+.desc li{padding:10px 0;border-bottom:1px solid var(--hair);color:var(--ink2)}
+.desc b{color:var(--ink)}
+.gal .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .gal figure.wide{grid-column:span 2}
-.gal .gbox{position:relative;height:340px;background:#050505;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.gal .gbox>video,.gal .gbox>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.gal figcaption{font-size:13.5px;color:var(--mute);line-height:1.45}
-.gal figcaption b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:2px}
-.gal figcaption i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dim);margin-right:6px}
-.gal .grid3.two{grid-template-columns:repeat(2,1fr)}
-.gal .two figure.wide{grid-column:auto}
-.gal .two .gbox{height:auto;aspect-ratio:16/10}
-@media (max-width:640px){.gal .grid3{grid-template-columns:1fr}.gal figure.wide{grid-column:auto}.gal .gbox{height:auto;aspect-ratio:9/12}.gal figure.wide .box{aspect-ratio:16/9}dialog .media.tall{height:min(64vh,560px)}}
-dialog .in{padding:32px clamp(20px,4vw,44px) 40px}
-dialog .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-dialog .when{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
-dialog h3{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
-dialog .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;flex:none}
-dialog .x:hover{border-color:var(--ink)}
-dialog .lead{color:#cfcfcf;font-size:18px;margin:18px 0 8px;font-weight:300}
-dialog .stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:22px 0 8px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-dialog ul{list-style:none;margin:24px 0}
-dialog li{padding:14px 0;border-bottom:1px solid var(--line);color:#c4c4c4;display:grid;grid-template-columns:150px 1fr;gap:16px}
-dialog li b{color:var(--ink);font-weight:600;font-size:14px}
-@media (max-width:640px){dialog li{grid-template-columns:1fr;gap:4px}}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
-@media (max-width:640px){.row2{grid-template-columns:1fr}}
-.box{border:1px solid var(--line);border-radius:14px;padding:18px}
-.box h4{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--vio);font-weight:500;margin-bottom:8px}
-.box p{color:#c4c4c4;font-size:15px}
-.tools{color:var(--mute);font-size:14px;margin-bottom:22px}
-.tools b{color:var(--ink);font-weight:500}
-.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
-.pager a{font-size:14px;color:var(--mute)}
-.pager a:hover{color:var(--ink)}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- .rv{opacity:1;transform:none;transition:none}
- .card,.card .art>*{transition:none}
- .grid .card.rv.in:hover,.grid .card.rv.in:focus-visible{transform:none}
- .peek{transition:opacity .2s}
- .hero{cursor:auto}
-}
+.gb{position:relative;height:300px;background:#111;border:1px solid var(--hair)}
+.gb>video,.gb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gal .g.two{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .two figure.wide{grid-column:auto}.gal .two .gb{height:auto;aspect-ratio:16/10}
+.notes2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:30px 0 20px}
+.notes2>div{border-left:3px solid var(--acc);background:#f7f5fd;padding:14px 16px}
+.notes2 h4{font:700 12.5px var(--mono);color:var(--acc);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.notes2 p{font-size:15px;color:var(--ink2)}
+.tools{font-size:14.5px;color:var(--ink2);margin-bottom:16px}
+.tools b{color:var(--ink)}
+.pgr{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:16px;border-top:1px solid var(--hair);font-size:14.5px}
+.pgr a{color:var(--acc)}
+@media(max-width:700px){.notes2{grid-template-columns:minmax(0,1fr)}.gal .g{grid-template-columns:minmax(0,1fr)}.gal figure.wide{grid-column:auto}.gb{height:auto;aspect-ratio:9/12}.gal figure.wide .gb{aspect-ratio:16/10}.d-m.tall{height:min(62vh,540px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stagebox[data-fly=manual]{cursor:auto}}
 </style>
 </head>
 <body>
 
-<nav id="nav" aria-label="Main">
- <div class="wrap">
-  <a class="brand" href="#top"><i></i>Veer Agarwal</a>
-  <div class="nl" id="navlinks">
-   <a class="tx" href="#work">Projects</a>
-   <a class="tx" href="#experience">Experience</a>
-   <a class="tx" href="#skills">Skills</a>
-   <a class="tx" href="#about">About</a>
-   <a class="ic" id="n-gh" href="#" hidden aria-label="GitHub"></a>
-   <a class="ic" id="n-li" href="#" hidden aria-label="LinkedIn"></a>
-  </div>
- </div>
-</nav>
-
-<header class="hero" id="top">
- <canvas id="hud" aria-label="Interactive demo: a pan-tilt turret tracks a drone using the tracking code from my real turret" role="img"></canvas>
- <div class="over" id="over">
-  <div class="intro">
-   <span class="mono">NYU Tandon School of Engineering · 2029<br>Electrical and Computer Engineering major<br>Robotics and Computer Science minors</span>
-   <h1>Veer<br>Agarwal</h1>
-   <div class="btns">
-    <a class="btn main" href="#work">View projects</a>
-    <a class="btn" id="h-cv" href="#" hidden></a>
-    <a class="btn" id="h-gh" href="#" hidden></a>
-    <a class="btn" id="h-li" href="#" hidden></a>
-   </div>
-  </div>
-  <div class="hint">
-   <p><b>Watch it track.</b> The turret runs the same tracking and fire code as my real one, with its real servo limits. Once locked on, it fires 7 darts a second at where the drone will be. Turn auto flight off to fly the drone with your cursor, or turn prediction off to see it fall behind.</p>
-   <p id="codeline" hidden><a id="codelink" href="#" target="_blank" rel="noopener">See the turret code</a></p>
-   <div class="tg">
-    <button id="t-pred" aria-pressed="true">Predict on</button>
-    <button id="t-fly" aria-pressed="true">Auto flight on</button>
-   </div>
-   <p class="keys">Press <kbd>T</kbd> to turn auto flight on or off.</p>
-  </div>
-  <div class="scroll mono" aria-hidden="true">Scroll<span></span></div>
+<header id="nav">
+ <div class="nv">
+  <a class="brand" href="#top" aria-label="Veer Agarwal, portfolio, back to top"><b>VA</b><i>/</i>portfolio</a>
+  <nav class="nl" id="nl" aria-label="Main"></nav>
  </div>
 </header>
 
 <main>
-<section id="work">
- <div class="wrap">
-  <div class="sh rv">
-   <div><span class="mono">01</span><h2>Projects</h2><p class="sub">Open a project for the full write-up, video and what I learned.</p></div>
-   <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+<section class="wrap" id="top">
+ <div class="hgrid">
+  <div>
+   <p class="meta"><span>Doc <b>VA-2029</b></span><span>Rev <b>3</b></span><span>Updated <b>Dec 2026</b></span></p>
+   <h1>Veer Agarwal</h1>
+   <p class="tag">ECE student at NYU Tandon building robots, embedded systems and perception.</p>
+   <p class="edu"><b>NYU Tandon School of Engineering, 2029.</b> Electrical and Computer Engineering major, Robotics and Computer Science minors.</p>
+   <div class="links" id="links"></div>
+   <dl class="facts3"><div><dt>Focus</dt><dd>Perception, controls, simulation</dd></div><div><dt>Teams</dt><dd>ARC Robotics, Torch HPC</dd></div><div><dt>Athletics</dt><dd>NCAA D-III volleyball</dd></div></dl>
   </div>
-  <div class="grid" id="grid"></div>
- </div>
-</section>
-
-<section id="experience">
- <div class="wrap">
-  <div class="sh rv"><div><span class="mono">02</span><h2>Experience</h2></div></div>
-  <div class="xp rv" id="tl"></div>
- </div>
-</section>
-
-<section id="skills">
- <div class="wrap">
-  <div class="sh rv"><div><span class="mono">03</span><h2>Skills</h2></div></div>
-  <div class="sk rv" id="sk"></div>
- </div>
-</section>
-
-<section id="about">
- <div class="wrap">
-  <div class="sh rv"><div><span class="mono">04</span><h2>About</h2></div></div>
-  <div class="ab rv">
-   <figure class="me"><img src="media/veer-media-day.jpg" alt="Veer Agarwal in his NYU volleyball uniform, number 15, holding a volleyball" width="720" height="1090" loading="lazy"></figure>
-   <div>
-    <p class="big">I'm a sophomore in <b>Electrical and Computer Engineering</b> at NYU Tandon, with minors in Robotics and Computer Science. Most of my free time goes into building things at my desk and in the NYU makerspace.</p>
+  <figure class="hf">
+   <div class="frame"><div class="stagebox" id="stage"><canvas id="cv" role="img" aria-label="Interactive demo: a pan-tilt turret tracks a drone that follows your cursor, using the tracking code from my real turret"></canvas></div></div>
+   <figcaption><b>Figure 1.</b> Live tracking demo. Move your cursor over the figure to fly the drone. It runs my turret's tracking and fire code with 22 ms of camera latency.</figcaption>
+   <div class="ctl" role="group" aria-label="Demo controls">
+    <button type="button" class="chk" id="k-fly" aria-pressed="false" aria-keyshortcuts="T">Auto flight <kbd>T</kbd></button>
+    <button type="button" class="chk" id="k-pred" aria-pressed="true" aria-keyshortcuts="P">Prediction <kbd>P</kbd></button>
+    <button type="button" class="chk" id="k-servo" aria-pressed="false" aria-keyshortcuts="S">Real servo <kbd>S</kbd></button>
    </div>
-   <div class="facts" id="facts"></div>
+   <p class="ro1"><span class="states" id="states"><i data-s="SEARCH">Search</i><i data-s="TRACK">Track</i><i data-s="LOCK">Lock</i><i data-s="FIRE">Fire</i></span><span>Error <b id="r-err">--</b></span><span>Lead <b id="r-lead">0 ms</b></span><span>Hits <b id="r-hits">0 of 0</b></span><a class="code" href="https://github.com/veer-agarwal/turret" target="_blank" rel="noopener">Turret code ↗</a></p>
+  </figure>
+ </div>
+</section>
+
+<section class="sheet" id="work">
+ <div class="sh"><span class="no">01</span><h2>Projects</h2></div>
+ <p class="sub">Open a project for the full write-up, video and what I learned.</p>
+ <div class="filters" id="fk" role="group" aria-label="Filter projects"></div>
+ <div class="plist" id="grid"></div>
+ <div class="pf"><span>Veer Agarwal · Engineering portfolio</span><span>Page 2</span></div>
+</section>
+
+<div class="sheet">
+ <section id="experience">
+  <div class="sh"><span class="no">02</span><h2>Experience</h2></div>
+  <table class="xp stack" id="xp"><caption><b>Table 2.</b> Revision history</caption><thead><tr><th>Date</th><th>Role</th><th>Description</th></tr></thead><tbody></tbody></table>
+ </section>
+ <div class="gap"></div>
+ <section id="skills">
+  <div class="sh"><span class="no">03</span><h2>Skills</h2></div>
+  <table class="sk stack" id="sk"><caption><b>Table 3.</b> Ordering information</caption><thead><tr><th>Area</th><th>Tools and parts</th></tr></thead><tbody></tbody></table>
+ </section>
+ <div class="pf"><span>Veer Agarwal · Engineering portfolio</span><span>Page 3</span></div>
+</div>
+
+<section class="sheet" id="about">
+ <div class="sh"><span class="no">04</span><h2>About</h2></div>
+ <div class="ab">
+  <figure><img src="media/veer-media-day.jpg" alt="Veer Agarwal in his NYU volleyball uniform, number 15, holding a volleyball" width="720" height="1090" loading="lazy"><figcaption><b>Figure 4.</b> Varsity volleyball at NYU.</figcaption></figure>
+  <div>
+   <p class="big">I'm a sophomore in Electrical and Computer Engineering at NYU Tandon, with minors in Robotics and Computer Science. Most of my free time goes into building things at my desk and in the NYU makerspace.</p>
+   <ol class="notes" id="facts"></ol>
+   <div class="contact" id="contact"></div>
   </div>
  </div>
+ <div class="pf"><span>Veer Agarwal · NYU Tandon ECE 2029</span><a href="#top">Back to top ↑</a></div>
 </section>
 </main>
-
-<footer>
- <div class="wrap">
-  <span class="who"><b>Veer Agarwal</b> · NYU Tandon ECE 2029</span>
-  <div class="fl">
-   <a id="f-mail" href="#" hidden></a>
-   <a id="f-mail2" href="#" hidden></a>
-   <a id="f-li" href="#" hidden></a>
-   <a id="f-gh" href="#" hidden></a>
-   <a id="f-cv" href="#" hidden></a>
-   <a href="#top" id="f-top"></a>
-  </div>
- </div>
-</footer>
+<footer class="foot wrap"><span>Veer Agarwal · NYU Tandon ECE 2029</span><a href="#top">Back to top ↑</a></footer>
 
 <dialog id="dlg" aria-labelledby="d-title"></dialog>
 
-<script>
-{
-/* ===== Edit these to fill in your site =====
-   Links: paste full addresses, or leave "" to hide a button.
-   Media: put files in the media folder, then write their paths here,
-   for example "media/turret.mp4" or "media/arc.jpg". Leave "" to show the drawing.
-   A video can have a still of the same name (media/turret-hud.jpg) to show while it loads.
-   Gallery: the first item sits at the top of the project page, the rest below it in order.
-   Add tall:true for an upright phone video, wide:true for a sideways one. */
+<script>/* ===================================================================
+   CONTENT AND SHARED CODE
+   Site content (links, projects, experience, skills, about), the
+   turret simulation behind Figure 1, and small helpers.
+   =================================================================== */
+
+/* ---------- content ---------- */
 const SITE = {
-  linkedin: "https://www.linkedin.com/in/veeragarwal/",
-  github: "https://github.com/veer-agarwal",
-  email: "veer.agarwal@gmail.com",
-  email2: "veer.agarwal@nyu.edu",
-  resume: "Resume_Veer_Agarwal.pdf",
-  media: { turret: "media/turret-hud.mp4", arc: "media/arc-dashboard.mp4", arm: "media/arm-pick.mp4", glove: "media/glove-mouse-test.mp4", droid: "", stats: "" },
-  /* width / height of each hover video, so the pop-out fits it without cropping */
-  aspect: { turret: 16/9, arc: 16/9, arm: 9/16, glove: 9/16, stats: 390/780 },
-  gallery: {
-   turret: [
+ name: "Veer Agarwal",
+ school: "NYU Tandon School of Engineering", year: "2029",
+ major: "Electrical and Computer Engineering major",
+ minors: "Robotics and Computer Science minors",
+ photo: "media/veer-media-day.jpg",
+ photoAlt: "Veer Agarwal in his NYU volleyball uniform, number 15, holding a volleyball",
+ linkedin: "https://www.linkedin.com/in/veeragarwal/",
+ github: "https://github.com/veer-agarwal",
+ email: "veer.agarwal@gmail.com",
+ email2: "veer.agarwal@nyu.edu",
+ resume: "Resume_Veer_Agarwal.pdf",
+ statsDemo: "stats-demo/index.html",
+ footer: "Veer Agarwal · NYU Tandon ECE 2029"
+};
+
+/* links, in display order. kind = icon name */
+const LINKS = [
+ { kind: "linkedin", label: "LinkedIn", href: SITE.linkedin },
+ { kind: "github", label: "GitHub", href: SITE.github },
+ { kind: "mail", label: SITE.email, href: "mailto:" + SITE.email },
+ { kind: "mail", label: SITE.email2, href: "mailto:" + SITE.email2, school: true },
+ { kind: "file", label: "Resume", href: SITE.resume }
+];
+
+const NAV = [
+ { id: "work", n: "01", label: "Projects" },
+ { id: "experience", n: "02", label: "Experience" },
+ { id: "skills", n: "03", label: "Skills" },
+ { id: "about", n: "04", label: "About" }
+];
+
+const FILTERS = ["All", "Perception", "Controls", "Simulation", "Embedded", "Machine learning", "Software"];
+
+/* Projects. video = card video (plays on hover), aspect = its width/height.
+   gallery[0] goes at the top of the write-up, the rest under "The process". */
+const P = [
+ { id: "turret", featured: true, title: "Counter-drone tracking turret", when: "Personal project, October 2026 to now",
+   tags: ["Perception", "Controls", "Embedded", "Machine learning"],
+   short: "A two-axis pan-tilt turret that detects, tracks and locks onto a small indoor drone in real time.",
+   stats: [["0.1°", "median aim error in simulation at 90°/s"], [">95%", "detection on a held-out flight"], ["11 ms", "detection time per frame"], ["3,500", "frames recorded and labeled"]],
+   bullets: [
+    ["Hardware", "Designed and 3D-printed the pan-tilt, with serial-bus servos, a 120 fps global-shutter camera with a 130° fisheye lens, and an ESP32 laser designator with firmware safety interlocks (comms-loss cutoff, max on-time)."],
+    ["Detection", "Trained a YOLO11n drone detector on 3,500 frames I recorded, labeled with a model-assisted tool I built that sends only uncertain frames to a person."],
+    ["Tracking", "A calibrated fisheye model maps pixels to bearings, and per-axis Kalman filters with gating reject false detections and lead the target to offset the measured 22 ms camera latency."],
+    ["Control", "A search, track, lock and fire state machine with range-scaled lock tolerances and an operator arm and safe control."]],
+   tools: "Python, YOLO11n (Ultralytics), OpenCV, Kalman filtering, ESP32, serial-bus servos, global-shutter camera, Fusion 360, 3D printing",
+   learned: "How to calibrate a fisheye camera so each pixel maps to a real bearing, and how to train a YOLO11n detector on a dataset I recorded and labeled myself. How to measure the camera's latency (22 ms) and offset it with per-axis Kalman filters that lead the target, which mattered for aim accuracy as much as the detector did.",
+   next: "Have the drone fly to a target on its own from its onboard camera, with my robot arm as its launch pad.",
+   code: "https://github.com/veer-agarwal/turret",
+   video: "media/turret-hud.mp4", aspect: 16 / 9,
+   gallery: [
     { src: "media/turret-final.mp4", tall: true, label: "Final test", note: "Flying the drone from my phone while the turret tracks it." },
     { src: "media/turret-first-test.mp4", tall: true, label: "First tracking test", note: "An early build with only the camera on the pan-tilt, following something I move by hand." },
     { src: "media/turret-hud.mp4", wide: true, label: "Tracking through its own camera", note: "The turret searches, then locks on and holds the drone, with firing on safe and no laser yet." },
     { src: "media/turret-mech.mp4", tall: true, label: "Range test", note: "Panning and tilting the blaster through its full range." },
     { src: "media/turret-run.mp4", tall: true, label: "Tracking run", note: "The drone takes off from the bed and flies around the room." },
-    { src: "media/turret.jpg", tall: true, label: "The finished turret", note: "Next to my robot arm." }
-   ],
-   arc: [
+    { src: "media/turret.jpg", tall: true, label: "The finished turret", note: "Next to my robot arm." }] },
+ { id: "arc", title: "RoboMaster controls and simulation", when: "ARC Robotics, Team Ultraviolet, September 2026 to now",
+   tags: ["Controls", "Simulation"],
+   short: "Controls subteam member and Simulation team co-lead on NYU's RoboMaster team.",
+   stats: [["4 to 5°", "gimbal lag traced to firmware slew limiting"]],
+   bullets: [
+    ["Test harness", "Built a ROS 2 harness that runs the team's vision aiming pipeline (tracker, predictor, ballistic solver) against simulated moving targets, using a gimbal model ported from the STM32 firmware control loop."],
+    ["Debugging", "Traced a 4 to 5° gimbal tracking lag to firmware slew limiting and smoothing. A latency sweep showed the solver's delay-compensation setting is a likely source of misses, now under review with the controls lead."],
+    ["Simulation to hardware", "Modeled the Sentry robot in Gazebo (URDF drivetrain, gimbal joint limits, collisions) and deployed it on an NVIDIA Jetson AGX Orin as a multi-arch Docker image with an automated smoke test."]],
+   tools: "ROS 2, Gazebo, URDF, Python, STM32 firmware, NVIDIA Jetson AGX Orin, Docker",
+   learned: "How to model a robot in URDF and simulate it in Gazebo, and how to run a ROS 2 aiming pipeline against simulated moving targets with a gimbal model ported from STM32 firmware. How to trace a tracking error by testing the vision, solver and firmware layers separately, and how to ship a ROS 2 stack to a Jetson AGX Orin as a multi-arch Docker image.",
+   next: "",
+   code: "https://github.com/veer-agarwal/ARCrobotics",
+   video: "media/arc-dashboard.mp4", aspect: 16 / 9,
+   gallery: [
     { src: "media/arc-duel-full.mp4", wide: true, label: "Final version, December 2026", note: "ArcSim running a full Sentry duel. The dashboard sets the robot's strategy, while Gazebo, RViz and the robot's own camera show it tracking the opponent." },
     { src: "media/arc-sim-v05.mp4", wide: true, label: "First iteration, September 2026", note: "My first Gazebo sim of the Sentry, driven from the keyboard around the arena while RViz builds the lidar scan of the walls." },
     { src: "media/arc-sim-first.mp4", wide: true, label: "Keyboard drive, October 2026", note: "A later build of the sim, still driven by hand, with the lidar scan in RViz on the right." },
     { src: "media/arc-dashboard.mp4", wide: true, label: "The ArcSim dashboard", note: "Pick a scenario and who drives, then run a duel and change the robot's behavior rules while it plays." },
-    { src: "media/arc-nav-costmap.mp4", tall: true, label: "Navigation map", note: "The map the robot plans its path on, with the walls and the margin it keeps from them." }
-   ],
-   glove: [
-    { src: "media/glove-mouse-test.mp4", tall: true, label: "Mouse test", note: "Using the glove on an online mouse test: moving the cursor, clicking and opening the right-click menu." }
-   ],
-   arm: [
+    { src: "media/arc-nav-costmap.mp4", tall: true, label: "Navigation map", note: "The map the robot plans its path on, with the walls and the margin it keeps from them." }] },
+ { id: "arm", title: "Robot arm with imitation learning", when: "Personal project, October 2026 to now",
+   tags: ["Machine learning", "Controls"],
+   short: "A 3D-printed six-servo arm that learned to pick up a block on its own from 33 demonstrations.",
+   stats: [["33", "demonstrations"], ["6", "servos, plus a wrist camera"]],
+   bullets: [
+    ["Build", "Assembled and calibrated a 3D-printed six-servo SO-101 arm with a wrist camera, running Hugging Face's LeRobot."],
+    ["Teleoperation", "Wrote Xbox controller teleoperation and a demonstration recorder."],
+    ["Learning", "Trained an ACT policy on 33 demonstrations so the arm picks up a block by itself."]],
+   tools: "LeRobot, ACT, PyTorch, CUDA, Python, 3D printing",
+   learned: "How to assemble and calibrate a six-servo arm, record teleoperated demonstrations with an Xbox controller, and train an ACT imitation-learning policy with LeRobot and PyTorch on a GPU. How much the calibration and the consistency of the demonstrations decide whether the policy can finish the task on its own.",
+   next: "A voice-driven desk assistant with an overhead camera and object detection that hands me tools.",
+   code: "https://github.com/veer-agarwal/robotarm",
+   video: "media/arm-pick.mp4", aspect: 9 / 16,
+   gallery: [
     { src: "media/arm-pick.mp4", tall: true, label: "Picking up the block", note: "The arm closes on a block and lifts it." },
-    { src: "media/arm-range.mp4", tall: true, label: "Range of motion test", note: "An earlier build, clamped over my bed, swinging through its full range." }
-   ]
-  },
-  code: { turret: "https://github.com/veer-agarwal/turret", arc: "https://github.com/veer-agarwal/ARCrobotics", arm: "https://github.com/veer-agarwal/robotarm", glove: "https://github.com/veer-agarwal/ESP32_hand_gesture_mouse", droid: "", stats: "https://github.com/veer-agarwal/volleyballstats" }
-};
-
-const P = [
- { id:"turret", featured:true, title:"Counter-drone tracking turret", when:"Personal project, October 2026 to now",
-   tags:["Perception","Controls","Embedded","Machine learning"],
-   short:"A two-axis pan-tilt turret that detects, tracks and locks onto a small indoor drone in real time.",
-   stats:[["0.1°","median aim error in simulation at 90°/s"],["&gt;95%","detection on a held-out flight"],["11 ms","detection time per frame"],["3,500","frames recorded and labeled"]],
-   bullets:[
-    ["Hardware","designed and 3D-printed the pan-tilt, with serial-bus servos, a 120 fps global-shutter camera with a 130° fisheye lens, and an ESP32 laser designator with firmware safety interlocks (comms-loss cutoff, max on-time)."],
-    ["Detection","trained a YOLO11n drone detector on 3,500 frames I recorded, labeled with a model-assisted tool I built that sends only uncertain frames to a person."],
-    ["Tracking","a calibrated fisheye model maps pixels to bearings, and per-axis Kalman filters with gating reject false detections and lead the target to offset the measured 22 ms camera latency."],
-    ["Control","a search, track, lock and fire state machine with range-scaled lock tolerances and an operator arm and safe control."]],
-   tools:"Python, YOLO11n (Ultralytics), OpenCV, Kalman filtering, ESP32, serial-bus servos, global-shutter camera, Fusion 360, 3D printing",
-   learned:"The importance of measuring system latency and compensating for it, which affected accuracy as much as the detector did.",
-   next:"Have the drone fly to a target on its own from its onboard camera, with my robot arm as its launch pad." },
- { id:"arc", title:"RoboMaster controls and simulation", when:"ARC Robotics, Team Ultraviolet, September 2026 to now",
-   tags:["Controls","Simulation"],
-   short:"Controls subteam member and Simulation team co-lead on NYU's RoboMaster team.",
-   stats:[["4 to 5°","gimbal lag traced to firmware slew limiting"]],
-   bullets:[
-    ["Test harness","built a ROS 2 harness that runs the team's vision aiming pipeline (tracker, predictor, ballistic solver) against simulated moving targets, using a gimbal model ported from the STM32 firmware control loop."],
-    ["Debugging","traced a 4 to 5° gimbal tracking lag to firmware slew limiting and smoothing. A latency sweep showed the solver's delay-compensation setting is a likely source of misses, now under review with the controls lead."],
-    ["Simulation to hardware","modeled the Sentry robot in Gazebo (URDF drivetrain, gimbal joint limits, collisions) and deployed it on an NVIDIA Jetson AGX Orin as a multi-arch Docker image with an automated smoke test."]],
-   tools:"ROS 2, Gazebo, URDF, Python, STM32 firmware, NVIDIA Jetson AGX Orin, Docker",
-   learned:"The importance of testing each layer of a system on its own, from vision to firmware, to find where an error actually comes from.",
-   next:"" },
- { id:"arm", title:"Robot arm with imitation learning", when:"Personal project, October 2026 to now",
-   tags:["Machine learning","Controls"],
-   short:"A 3D-printed six-servo arm that learned to pick up a block on its own from 33 demonstrations.",
-   stats:[["33","demonstrations"],["6","servos, plus a wrist camera"]],
-   bullets:[
-    ["Build","assembled and calibrated a 3D-printed six-servo SO-101 arm with a wrist camera, running Hugging Face's LeRobot."],
-    ["Teleoperation","wrote Xbox controller teleoperation and a demonstration recorder."],
-    ["Learning","trained an ACT policy on 33 demonstrations so the arm picks up a block by itself."]],
-   tools:"LeRobot, ACT, PyTorch, CUDA, Python, 3D printing",
-   learned:"The importance of careful calibration and consistent demonstrations when training a learned policy.",
-   next:"A voice-driven desk assistant with an overhead camera and object detection that hands me tools." },
- { id:"glove", title:"Gesture-control glove", when:"Introduction to Engineering and Design, NYU, fall 2025",
-   tags:["Embedded"],
-   short:"A wearable glove that works as a computer mouse over Bluetooth.",
-   stats:[],
-   bullets:[
-    ["Hardware","an ESP32 with an MPU-6050 IMU and capacitive touch sensors on a glove."],
-    ["Firmware","C++ firmware that turns hand motion and touches into mouse input and sends it to a computer over Bluetooth Low Energy."]],
-   tools:"ESP32, MPU-6050 IMU, capacitive touch sensors, C++, Arduino IDE, BLE",
-   learned:"The importance of filtering and tuning noisy sensor data so the controls respond reliably.",
-   next:"" },
- { id:"droid", title:"Autonomous D-O droid", when:"Personal project, in progress", wip:true,
-   tags:["Embedded","Perception"],
-   short:"A self-driving, voice-responsive version of the open-source D-O v2 droid, with a custom control board.",
-   stats:[],
-   bullets:[
-    ["Brain","a Raspberry Pi 5 running the droid, with a USB camera and a microphone board for on-board vision and voice commands."],
-    ["Custom PCB","a control board I'm designing in KiCad for power regulation, motor drive and an RC receiver for manual override."],
-    ["Status","parts are in, the Pi is set up, and the 3D printing is split between the two of us."]],
-   tools:"Raspberry Pi 5, KiCad, Python, gearmotors and motor driver, servos, 3D printing",
-   learned:"PCB design from schematic to layout, and packaging compute, power and sensors into a compact 3D-printed body.",
-   next:"Bring up the custom board and get the droid driving under its own control." },
- { id:"stats", title:"Volleyball stats web app", when:"For NYU men's volleyball, fall 2026",
-   tags:["Software"],
-   short:"A phone web app my team's manager uses to log live serve and pass stats during games and practices. Open it to try a live demo.",
-   stats:[],
-   bullets:[
-    ["What it does","the manager taps in serve and pass grades by player, with substitutions, and the numbers land in the coaches' Google Sheets live."],
-    ["How","a static web app on GitHub Pages that writes to Google Sheets through an Apps Script endpoint."]],
-   tools:"JavaScript, HTML and CSS, Google Apps Script, Google Sheets, GitHub Pages",
-   learned:"The importance of creating software that people rely on during live games, where it has to work consistently every time.",
-   next:"" }
+    { src: "media/arm-range.mp4", tall: true, label: "Range of motion test", note: "An earlier build, clamped over my bed, swinging through its full range." }] },
+ { id: "glove", title: "Gesture-control glove", when: "Introduction to Engineering and Design, NYU, fall 2025",
+   tags: ["Embedded"],
+   short: "A wearable glove that works as a computer mouse over Bluetooth.",
+   stats: [],
+   bullets: [
+    ["Hardware", "An ESP32 with an MPU-6050 IMU and capacitive touch sensors on a glove."],
+    ["Firmware", "C++ firmware that turns hand motion and touches into mouse input and sends it to a computer over Bluetooth Low Energy."]],
+   tools: "ESP32, MPU-6050 IMU, capacitive touch sensors, C++, Arduino IDE, BLE",
+   learned: "How to use a microcontroller with multiple sensors at once, reading an MPU-6050 IMU and capacitive touch sensors on an ESP32, turn those readings into mouse movement and clicks in C++ firmware, and transmit that data to a computer over Bluetooth Low Energy.",
+   next: "",
+   code: "https://github.com/veer-agarwal/ESP32_hand_gesture_mouse",
+   video: "media/glove-mouse-test.mp4", aspect: 9 / 16,
+   gallery: [
+    { src: "media/glove-mouse-test.mp4", tall: true, label: "Mouse test", note: "Using the glove on an online mouse test: moving the cursor, clicking and opening the right-click menu." }] },
+ { id: "droid", wip: true, title: "Autonomous D-O droid", when: "Personal project, in progress",
+   tags: ["Embedded", "Perception"],
+   short: "A self-driving, voice-responsive version of the open-source D-O v2 droid, with a custom control board.",
+   stats: [],
+   bullets: [
+    ["Brain", "A Raspberry Pi 5 running the droid, with a USB camera and a microphone board for on-board vision and voice commands."],
+    ["Custom PCB", "A control board I'm designing in KiCad for power regulation, motor drive and an RC receiver for manual override."],
+    ["Status", "Parts are in, the Pi is set up, and the 3D printing is split between the two of us."]],
+   tools: "Raspberry Pi 5, KiCad, Python, gearmotors and motor driver, servos, 3D printing",
+   learned: "How to design a PCB in KiCad from schematic to layout, with power regulation, motor drivers and an RC receiver input on one board, and how to fit a Raspberry Pi 5, camera, microphone, power and motors into a compact 3D-printed body.",
+   next: "Bring up the custom board and get the droid driving under its own control.",
+   code: "", video: "", aspect: 16 / 10, gallery: [] },
+ { id: "stats", demo: true, title: "Volleyball stats web app", when: "For NYU men's volleyball, fall 2026",
+   tags: ["Software"],
+   short: "A phone web app my team's manager uses to log live serve and pass stats during games and practices. Open it to try a live demo.",
+   stats: [],
+   bullets: [
+    ["What it does", "The manager taps in serve and pass grades by player, with substitutions, and the numbers land in the coaches' Google Sheets live."],
+    ["How", "A static web app on GitHub Pages that writes to Google Sheets through an Apps Script endpoint."]],
+   tools: "JavaScript, HTML and CSS, Google Apps Script, Google Sheets, GitHub Pages",
+   learned: "How to connect a static GitHub Pages app to Google Sheets through a Google Apps Script endpoint, and how to design a phone interface that one person can use to log serve and pass grades by player, with substitutions, during a live game. How to queue entries on the phone so nothing is lost if the gym Wi-Fi drops.",
+   next: "",
+   code: "https://github.com/veer-agarwal/volleyballstats",
+   video: "", aspect: 390 / 780, gallery: [] }
 ];
 
 const EXP = [
- { now:true, when:"September 2026 to now", title:"ARC Robotics, Team Ultraviolet (RoboMaster)", sub:"Controls subteam member and Simulation team co-lead, NYU Vertically Integrated Project",
-   text:"ROS 2 test harness for the vision aiming pipeline, gimbal lag debugging in STM32 firmware, and a Gazebo model of the Sentry robot deployed to a Jetson AGX Orin.", link:"arc" },
- { now:true, when:"September 2026 to now", title:"Torch HPC", sub:"NYU Vertically Integrated Project",
-   text:"Supporting administration of NYU's Torch supercomputer (Linux cluster, SLURM) and learning parallel computing workflows." },
- { when:"Fall 2026", title:"Research assistant, Akamai Technologies", sub:"Remote",
-   text:"Studied how cloud and edge infrastructure can support robots, using a ROS 2 and Gazebo simulation." },
- { when:"Summer 2026", title:"Engineering intern, Frontier Metals", sub:"Clifton, NJ",
-   text:"Helped build the scrapyard's operations web app from scratch (Flask, React, Supabase), read live weights from Optima and Rice Lake pallet scales over RS232-to-Ethernet, expanded the PoE camera system with FFmpeg HLS streaming, and scoped a Siemens mobile HMI upgrade for crane and granulator control." }
+ { now: true, when: "September 2026 to now", title: "ARC Robotics, Team Ultraviolet (RoboMaster)", sub: "Controls subteam member and Simulation team co-lead, NYU Vertically Integrated Project",
+   text: "ROS 2 test harness for the vision aiming pipeline, gimbal lag debugging in STM32 firmware, and a Gazebo model of the Sentry robot deployed to a Jetson AGX Orin.", link: "arc" },
+ { now: true, when: "September 2026 to now", title: "Torch HPC", sub: "NYU Vertically Integrated Project",
+   text: "Supporting administration of NYU's Torch supercomputer (Linux cluster, SLURM) and learning parallel computing workflows." },
+ { when: "Fall 2026", title: "Research assistant, Akamai Technologies", sub: "Remote",
+   text: "Studied how cloud and edge infrastructure can support robots, using a ROS 2 and Gazebo simulation." },
+ { when: "Summer 2026", title: "Engineering intern, Frontier Metals", sub: "Clifton, NJ",
+   text: "Helped build the scrapyard's operations web app from scratch (Flask, React, Supabase), read live weights from Optima and Rice Lake pallet scales over RS232-to-Ethernet, expanded the PoE camera system with FFmpeg HLS streaming, and scoped a Siemens mobile HMI upgrade for crane and granulator control." }
 ];
 
+/* [area, items, icon, short area name for icons or charts] */
 const SK = [
- ["Robotics and simulation","ROS 2, SLAM, Gazebo, URDF, LeRobot, NVIDIA Jetson, Docker"],
- ["Perception and ML","PyTorch, CUDA, YOLO (Ultralytics), OpenCV, imitation learning, Kalman filtering, sensor calibration"],
- ["Embedded and hardware","ESP32, STM32, Arduino, Raspberry Pi, serial-bus servos, IMUs, soldering, oscilloscope, KiCad, Altium"],
- ["Software","Python, C++, JavaScript, Linux, Git, SLURM"],
- ["Design and fabrication","Fusion 360, Onshape, 3D printing (Bambu, Ender), PCB Prototyping (LPKF)"]
+ ["Robotics and simulation", "ROS 2, SLAM, Gazebo, URDF, LeRobot, NVIDIA Jetson, Docker", "Simulation", "Simulation"],
+ ["Perception and ML", "PyTorch, CUDA, YOLO (Ultralytics), OpenCV, imitation learning, Kalman filtering, sensor calibration", "Perception", "Perception"],
+ ["Embedded and hardware", "ESP32, STM32, Arduino, Raspberry Pi, serial-bus servos, IMUs, soldering, oscilloscope, KiCad, Altium", "Embedded", "Embedded"],
+ ["Software", "Python, C++, JavaScript, Linux, Git, SLURM", "Software", "Software"],
+ ["Design and fabrication", "Fusion 360, Onshape, 3D printing (Bambu, Ender), PCB Prototyping (LPKF)", "Fab", "Fab"]
 ];
 
+const ABOUT = "I'm a sophomore in Electrical and Computer Engineering at NYU Tandon, with minors in Robotics and Computer Science. Most of my free time goes into building things at my desk and in the NYU makerspace.";
 
 const FACTS = [
- ["trophy","NCAA Division III volleyball","Varsity at NYU, balancing practice, lifts and travel with an engineering course load."],
- ["award","Eagle Scout","Planned and led a book drive that collected over 2,000 books for a local public library."],
- ["users","Two project teams at NYU","ARC Robotics (RoboMaster) and Torch HPC, both Vertically Integrated Projects."]
+ ["trophy", "NCAA Division III volleyball", "Varsity at NYU, balancing practice, lifts and travel with an engineering course load."],
+ ["award", "Eagle Scout", "Planned and led a book drive that collected over 2,000 books for a local public library."],
+ ["users", "Two project teams at NYU", "ARC Robotics (RoboMaster) and Torch HPC, both Vertically Integrated Projects."]
 ];
 
-/* ---------- small icons ---------- */
+/* words for the turret demo */
+const TURRET_COPY = {
+ title: "Watch it track.",
+ body: "The turret runs the same tracking and fire code as my real one, with its real servo limits. Once locked on, it fires 7 green and purple darts a second at where the drone will be. Turn auto flight off to fly the drone with your cursor, or turn prediction off to see it fall behind.",
+ keys: "Press T to turn auto flight on or off, or P for prediction.",
+ code: "See the turret code",
+ aria: "Interactive demo: a pan-tilt turret tracks a drone using the tracking code from my real turret"
+};
+
+/* ---------- icons (24px line icons) ---------- */
 const IC = {
- github:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
- linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
- mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
- file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
- arrow:'<path d="M7 17 17 7M8 7h9v9"/>',
- up:'<path d="m18 15-6-6-6 6"/>',
- x:'<path d="M18 6 6 18M6 6l12 12"/>',
- Perception:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
- Controls:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
- Simulation:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
- Embedded:'<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
- "Machine learning":'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/>',
- Software:'<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
- Fab:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>',
- trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
- award:'<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
- users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'
+ github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+ linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+ mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+ file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+ arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
+ up: '<path d="m18 15-6-6-6 6"/>',
+ x: '<path d="M18 6 6 18M6 6l12 12"/>',
+ left: '<path d="m15 18-6-6 6-6"/>',
+ right: '<path d="m9 18 6-6-6-6"/>',
+ play: '<path d="M7 4v16l13-8z"/>',
+ Perception: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+ Controls: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+ Simulation: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+ Embedded: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+ "Machine learning": '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/>',
+ Software: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+ Fab: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>',
+ trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+ award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+ users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'
 };
-const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
-const SKI = ["Simulation","Perception","Embedded","Software","Fab"];
+/* ico(name, cls, strokeWidth) -> inline svg, colored by currentColor */
+const ico = (n, cls = "ico", sw = 1.75) => `<svg class="${cls}" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ""}</svg>`;
 
-/* ---------- line drawings shown until a photo or video is added ---------- */
-const W_ = '#e9e9e9', G_ = '#2a2a2a', M_ = '#6a6a6a', C_ = '#9b5cf6', O_ = '#9b5cf6', R_ = '#ff4545';
-const grid = `<g stroke="#121212">${[...Array(11)].map((_,i)=>`<line x1="${i*40}" y1="0" x2="${i*40}" y2="250"/>`).join('')}${[...Array(7)].map((_,i)=>`<line x1="0" y1="${i*40+5}" x2="400" y2="${i*40+5}"/>`).join('')}</g>`;
-const ART = {
- turret:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${G_}"><circle cx="272" cy="86" r="58"/><circle cx="272" cy="86" r="30"/></g><path d="M272 66 L292 86 L272 106 L252 86Z" fill="none" stroke="${C_}" stroke-width="1.5"/><g transform="translate(272 86)" stroke="${W_}" stroke-width="2.2"><line x1="-11" y1="-6" x2="11" y2="6"/><line x1="-11" y1="6" x2="11" y2="-6"/></g><line x1="164" y1="160" x2="268" y2="90" stroke="${R_}" stroke-width="1.8"/><g fill="none" stroke="${W_}" stroke-width="1.6"><path d="M92 232 H178"/><path d="M104 232 V214 H166 V232"/><path d="M118 214 L124 188 H146 L152 214"/><g transform="translate(135 182) rotate(-34)"><rect x="-20" y="-12" width="40" height="24" rx="5"/><rect x="20" y="-4" width="26" height="8" rx="2"/><circle cx="-6" cy="0" r="5" stroke="${C_}"/></g></g></svg>`,
- arc:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${W_}" stroke-width="1.6"><rect x="104" y="148" width="192" height="44" rx="8"/>${[118,170,230,282].map(x=>`<circle cx="${x}" cy="198" r="16"/><circle cx="${x}" cy="198" r="5" stroke="${M_}"/>`).join('')}<rect x="182" y="114" width="36" height="34" rx="4"/><g transform="translate(200 104)"><rect x="-32" y="-16" width="64" height="32" rx="7"/><rect x="32" y="-5" width="58" height="10" rx="2"/><circle cx="-12" cy="0" r="7" stroke="${C_}"/></g></g><g stroke="${M_}" stroke-dasharray="3 5"><line x1="290" y1="104" x2="370" y2="70"/></g><circle cx="372" cy="69" r="4" fill="${C_}"/><text x="40" y="44" fill="${M_}" font-size="11" font-family="JetBrains Mono, monospace" letter-spacing="1">GAZEBO · ROS 2</text></svg>`,
- arm:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<line x1="40" y1="222" x2="360" y2="222" stroke="${G_}"/><g fill="none" stroke="${W_}" stroke-width="1.6" stroke-linejoin="round"><path d="M110 222 V200 H170 V222"/><path d="M128 200 L140 112 L156 112 L162 200"/><circle cx="148" cy="106" r="13"/><path d="M158 98 L246 120 L242 136 L152 116"/><circle cx="250" cy="130" r="10"/><path d="M254 138 L270 172 L258 176 L244 142"/><path d="M258 176 L254 196 M270 172 L280 192"/><rect x="261" y="152" width="12" height="9" rx="2" stroke="${C_}"/></g><rect x="252" y="196" width="34" height="24" rx="3" fill="none" stroke="${O_}" stroke-width="1.6"/></svg>`,
- glove:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${G_}" stroke-dasharray="3 6"><path d="M300 70 q36 24 26 62"/><path d="M318 48 q56 34 40 96"/></g><path d="M150 236 L150 156 Q140 146 140 126 L140 76 Q140 64 152 64 Q164 64 164 76 L164 116 L168 116 L168 56 Q168 44 180 44 Q192 44 192 56 L192 112 L196 112 L196 52 Q196 40 208 40 Q220 40 220 52 L220 114 L224 114 L224 66 Q224 54 236 54 Q248 54 248 66 L248 144 Q248 154 262 134 L276 116 Q286 104 296 112 Q304 120 296 132 L262 190 Q246 214 240 236" fill="none" stroke="${W_}" stroke-width="1.6"/>${[[152,72],[180,52],[208,48],[236,62]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${C_}"/>`).join('')}<rect x="174" y="152" width="52" height="36" rx="5" fill="none" stroke="${W_}" stroke-width="1.4"/><rect x="184" y="162" width="14" height="8" fill="none" stroke="${C_}"/></svg>`,
- droid:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<g fill="none" stroke="${W_}" stroke-width="1.6"><circle cx="230" cy="168" r="58"/><circle cx="230" cy="168" r="40" stroke="${M_}"/><path d="M230 110 Q262 86 262 62"/><path d="M226 62 L302 44 L306 82 Z"/><circle cx="270" cy="64" r="7" stroke="${C_}"/></g><circle cx="230" cy="168" r="12" fill="none" stroke="${O_}" stroke-width="1.6"/><g fill="none" stroke="${M_}" stroke-width="1.3"><rect x="48" y="58" width="92" height="66" rx="5"/>${[74,88,102].map(y=>`<path d="M58 ${y} H86 V${y+6} H128"/>`).join('')}<rect x="98" y="66" width="20" height="14" stroke="${C_}"/></g><text x="94" y="144" fill="${M_}" font-size="11" text-anchor="middle" font-family="JetBrains Mono, monospace" letter-spacing="1">CUSTOM PCB</text></svg>`,
- stats:`<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#050505"/>${grid}<rect x="150" y="22" width="100" height="208" rx="16" fill="#050505" stroke="${W_}" stroke-width="1.6"/><rect x="162" y="46" width="76" height="16" rx="3" fill="none" stroke="${C_}"/>${[0,1,2,3,4].map(i=>`<rect x="162" y="${74+i*26}" width="${[56,76,36,66,46][i]}" height="12" rx="3" fill="${i==1?O_:'#1d1d1d'}"/>`).join('')}<polyline points="280,196 304,180 328,186 352,160" fill="none" stroke="${M_}" stroke-width="1.6"/><circle cx="352" cy="160" r="3.5" fill="${C_}"/></svg>`
+/* ---------- media helpers ---------- */
+const isVid = s => /\.(mp4|webm|mov)$/i.test(s || "");
+const posterOf = s => (s || "").replace(/\.\w+$/, ".jpg");
+/* a gallery item as <video controls> or <img>. auto: autoplay + loop (for the top item) */
+const mediaTag = (g, { auto = false, cls = "" } = {}) => isVid(g.src)
+ ? `<video class="${cls}" src="${g.src}" poster="${posterOf(g.src)}" controls muted playsinline ${auto ? 'autoplay loop preload="metadata"' : 'preload="none"'}></video>`
+ : `<img class="${cls}" src="${g.src}" alt="${g.label}" loading="lazy">`;
+const projectById = id => P.find(p => p.id === id);
+const neighbors = p => { const i = P.indexOf(p); return { prev: P[(i + P.length - 1) % P.length], next: P[(i + 1) % P.length] }; };
+const filterProjects = tag => P.filter(p => tag === "All" || p.tags.includes(tag));
+
+/* Line drawings for projects without media (the droid), or as fallbacks.
+   art(id, palette) -> svg string, 400x250, fills its box (slice). */
+const art = (id, c = {}) => {
+ const bg = c.bg ?? "#050505", gl = c.grid ?? "#121212", W_ = c.ink ?? "#e9e9e9", G_ = c.line ?? "#2a2a2a", M_ = c.mute ?? "#6a6a6a",
+  C_ = c.acc ?? "#9b5cf6", O_ = c.acc2 ?? C_, R_ = c.fire ?? "#ff4545", F_ = c.font ?? "monospace", sw = c.sw ?? 1.6, chip = c.chip ?? "#1d1d1d";
+ const grid = gl ? `<g stroke="${gl}">${[...Array(11)].map((_, i) => `<line x1="${i * 40}" y1="0" x2="${i * 40}" y2="250"/>`).join("")}${[...Array(7)].map((_, i) => `<line x1="0" y1="${i * 40 + 5}" x2="400" y2="${i * 40 + 5}"/>`).join("")}</g>` : "";
+ const S = body => `<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%">${bg ? `<rect width="400" height="250" fill="${bg}"/>` : ""}${grid}${body}</svg>`;
+ const A = {
+  turret: `<g fill="none" stroke="${G_}"><circle cx="272" cy="86" r="58"/><circle cx="272" cy="86" r="30"/></g><path d="M272 66 L292 86 L272 106 L252 86Z" fill="none" stroke="${C_}" stroke-width="1.5"/><g transform="translate(272 86)" stroke="${W_}" stroke-width="2.2"><line x1="-11" y1="-6" x2="11" y2="6"/><line x1="-11" y1="6" x2="11" y2="-6"/></g><line x1="164" y1="160" x2="268" y2="90" stroke="${R_}" stroke-width="1.8"/><g fill="none" stroke="${W_}" stroke-width="${sw}"><path d="M92 232 H178"/><path d="M104 232 V214 H166 V232"/><path d="M118 214 L124 188 H146 L152 214"/><g transform="translate(135 182) rotate(-34)"><rect x="-20" y="-12" width="40" height="24" rx="5"/><rect x="20" y="-4" width="26" height="8" rx="2"/><circle cx="-6" cy="0" r="5" stroke="${C_}"/></g></g>`,
+  arc: `<g fill="none" stroke="${W_}" stroke-width="${sw}"><rect x="104" y="148" width="192" height="44" rx="8"/>${[118, 170, 230, 282].map(x => `<circle cx="${x}" cy="198" r="16"/><circle cx="${x}" cy="198" r="5" stroke="${M_}"/>`).join("")}<rect x="182" y="114" width="36" height="34" rx="4"/><g transform="translate(200 104)"><rect x="-32" y="-16" width="64" height="32" rx="7"/><rect x="32" y="-5" width="58" height="10" rx="2"/><circle cx="-12" cy="0" r="7" stroke="${C_}"/></g></g><g stroke="${M_}" stroke-dasharray="3 5"><line x1="290" y1="104" x2="370" y2="70"/></g><circle cx="372" cy="69" r="4" fill="${C_}"/><text x="40" y="44" fill="${M_}" font-size="11" font-family="${F_}" letter-spacing="1">GAZEBO · ROS 2</text>`,
+  arm: `<line x1="40" y1="222" x2="360" y2="222" stroke="${G_}"/><g fill="none" stroke="${W_}" stroke-width="${sw}" stroke-linejoin="round"><path d="M110 222 V200 H170 V222"/><path d="M128 200 L140 112 L156 112 L162 200"/><circle cx="148" cy="106" r="13"/><path d="M158 98 L246 120 L242 136 L152 116"/><circle cx="250" cy="130" r="10"/><path d="M254 138 L270 172 L258 176 L244 142"/><path d="M258 176 L254 196 M270 172 L280 192"/><rect x="261" y="152" width="12" height="9" rx="2" stroke="${C_}"/></g><rect x="252" y="196" width="34" height="24" rx="3" fill="none" stroke="${O_}" stroke-width="${sw}"/>`,
+  glove: `<g fill="none" stroke="${G_}" stroke-dasharray="3 6"><path d="M300 70 q36 24 26 62"/><path d="M318 48 q56 34 40 96"/></g><path d="M150 236 L150 156 Q140 146 140 126 L140 76 Q140 64 152 64 Q164 64 164 76 L164 116 L168 116 L168 56 Q168 44 180 44 Q192 44 192 56 L192 112 L196 112 L196 52 Q196 40 208 40 Q220 40 220 52 L220 114 L224 114 L224 66 Q224 54 236 54 Q248 54 248 66 L248 144 Q248 154 262 134 L276 116 Q286 104 296 112 Q304 120 296 132 L262 190 Q246 214 240 236" fill="none" stroke="${W_}" stroke-width="${sw}"/>${[[152, 72], [180, 52], [208, 48], [236, 62]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="${C_}"/>`).join("")}<rect x="174" y="152" width="52" height="36" rx="5" fill="none" stroke="${W_}" stroke-width="1.4"/><rect x="184" y="162" width="14" height="8" fill="none" stroke="${C_}"/>`,
+  droid: `<g fill="none" stroke="${W_}" stroke-width="${sw}"><circle cx="230" cy="168" r="58"/><circle cx="230" cy="168" r="40" stroke="${M_}"/><path d="M230 110 Q262 86 262 62"/><path d="M226 62 L302 44 L306 82 Z"/><circle cx="270" cy="64" r="7" stroke="${C_}"/></g><circle cx="230" cy="168" r="12" fill="none" stroke="${O_}" stroke-width="${sw}"/><g fill="none" stroke="${M_}" stroke-width="1.3"><rect x="48" y="58" width="92" height="66" rx="5"/>${[74, 88, 102].map(y => `<path d="M58 ${y} H86 V${y + 6} H128"/>`).join("")}<rect x="98" y="66" width="20" height="14" stroke="${C_}"/></g><text x="94" y="144" fill="${M_}" font-size="11" text-anchor="middle" font-family="${F_}" letter-spacing="1">CUSTOM PCB</text>`,
+  stats: `<rect x="150" y="22" width="100" height="208" rx="16" fill="${bg || "none"}" stroke="${W_}" stroke-width="${sw}"/><rect x="162" y="46" width="76" height="16" rx="3" fill="none" stroke="${C_}"/>${[0, 1, 2, 3, 4].map(i => `<rect x="162" y="${74 + i * 26}" width="${[56, 76, 36, 66, 46][i]}" height="12" rx="3" fill="${i == 1 ? O_ : chip}"/>`).join("")}<polyline points="280,196 304,180 328,186 352,160" fill="none" stroke="${M_}" stroke-width="${sw}"/><circle cx="352" cy="160" r="3.5" fill="${C_}"/>`
+ };
+ return A[id] ? S(A[id]) : "";
 };
 
-const $ = s => document.querySelector(s);
-const media = (id, ctrls) => {
- const src = SITE.media[id];
- if (!src) return ART[id];
- return /\.(mp4|webm|mov)$/i.test(src)
-  ? `<video src="${src}" poster="${src.replace(/\.\w+$/, '.jpg')}" ${ctrls?'controls':''} muted loop playsinline autoplay preload="metadata" data-art="${id}"></video>`
-  : `<img src="${src}" alt="" loading="lazy" data-art="${id}">`;
+/* ---------- hover to play ----------
+   Put data-hover="media/x.mp4" (or data-hover="stats") on a card. The video
+   (or the live stats app, scaled into a phone) is added to the card's
+   [data-hover-box] element (or the card itself), which must be position:relative.
+   While hovered the card has class .hv-on. Mouse only; phones keep the poster. */
+const hoverMedia = (root = document) => {
+ if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+ const on = el => {
+  const src = el.dataset.hover; if (!src) return;
+  const box = el.querySelector("[data-hover-box]") || el;
+  let m = box.querySelector(":scope > .hv");
+  if (!m) {
+   if (src === "stats") {
+    m = document.createElement("div"); m.className = "hv hv-phone";
+    const f = Object.assign(document.createElement("iframe"), { src: SITE.statsDemo, title: "Stats app", tabIndex: -1 });
+    f.setAttribute("aria-hidden", "true"); m.appendChild(f); box.appendChild(m);
+    f.style.transform = `translateX(-50%) scale(${box.clientHeight / 780})`;
+   } else {
+    m = Object.assign(document.createElement("video"), { src, muted: true, loop: true, playsInline: true, preload: "auto" });
+    m.setAttribute("muted", ""); m.className = "hv"; box.appendChild(m);
+   }
+  }
+  el.classList.add("hv-on");
+  if (m.tagName === "VIDEO") { const pr = m.play(); if (pr && pr.catch) pr.catch(() => {}); }
+ };
+ const off = el => { el.classList.remove("hv-on"); const v = el.querySelector("video.hv"); if (v) v.pause(); };
+ root.addEventListener("mouseover", e => { const el = e.target.closest("[data-hover]"); if (el && !el.contains(e.relatedTarget)) on(el); });
+ root.addEventListener("mouseout", e => { const el = e.target.closest("[data-hover]"); if (el && !el.contains(e.relatedTarget)) off(el); });
 };
-const isVid = src => /\.(mp4|webm|mov)$/i.test(src);
-const galItem = (g, auto) => isVid(g.src)
- ? `<video src="${g.src}" poster="${g.src.replace(/\.\w+$/, '.jpg')}" controls muted playsinline ${auto ? 'autoplay loop preload="metadata"' : 'preload="none"'} data-gal></video>`
- : `<img src="${g.src}" alt="${g.label}" loading="lazy" data-gal>`;
-const fixMedia = root => { root.querySelectorAll('[data-art]').forEach(el => el.addEventListener('error', () => { el.outerHTML = ART[el.dataset.art]; }, { once:true })); root.querySelectorAll('[data-gal]').forEach(el => el.addEventListener('error', () => { const f = el.closest('figure'); if (f) f.remove(); }, { once:true })); };
+document.head.insertAdjacentHTML("beforeend", `<style>
+:where(.hv){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none;z-index:1}
+:where(.hv-on .hv){opacity:1}
+:where(.hv-phone){background:#111114;overflow:hidden}
+:where(.hv-phone iframe){position:absolute;top:0;left:50%;width:390px;height:780px;border:0;transform-origin:50% 0;pointer-events:none}
+@media (prefers-reduced-motion: reduce){:where(.hv){transition:none}}
+</style>`);
 
-/* ---------- links ---------- */
-const setLink = (sel, url, html) => { const a = $(sel); if (!url) return; a.href = url; a.hidden = false; if (html) a.innerHTML = html; if (!url.startsWith('#') && !url.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; } };
-setLink('#n-gh', SITE.github, ico('github')); setLink('#n-li', SITE.linkedin, ico('linkedin'));
-setLink('#h-cv', SITE.resume, ico('file') + 'Resume'); setLink('#h-gh', SITE.github, ico('github') + 'GitHub'); setLink('#h-li', SITE.linkedin, ico('linkedin') + 'LinkedIn');
-if (SITE.email) setLink('#f-mail', 'mailto:' + SITE.email, ico('mail') + SITE.email);
-if (SITE.email2) setLink('#f-mail2', 'mailto:' + SITE.email2, ico('mail') + SITE.email2);
-setLink('#f-li', SITE.linkedin, ico('linkedin') + 'LinkedIn'); setLink('#f-gh', SITE.github, ico('github') + 'GitHub'); setLink('#f-cv', SITE.resume, ico('file') + 'Resume');
-$('#f-top').innerHTML = ico('up') + 'Back to top';
-if (SITE.code.turret) { $('#codelink').href = SITE.code.turret; $('#codeline').hidden = false; }
+/* ---------- project write-ups on #id ----------
+   projectRouter({ open(p, {prev, next}), close() }) opens the write-up when the
+   hash names a project (on load and on hashchange) and closes it otherwise.
+   Call the returned .close() from your close button / backdrop / Esc: it closes
+   and puts the hash back to #work without scrolling. */
+const projectRouter = ({ open, close }) => {
+ const go = () => { const p = projectById(decodeURIComponent(location.hash.slice(1))); if (p) open(p, neighbors(p)); else close(); };
+ addEventListener("hashchange", go);
+ go();
+ return { close() { close(); if (P.some(p => "#" + p.id === location.hash)) { try { history.replaceState(null, "", location.pathname + location.search + "#work"); } catch (_) {} } } };
+};
 
-/* ---------- projects ---------- */
-const FILTERS = ["All","Perception","Controls","Simulation","Embedded","Machine learning","Software"];
-let filter = "All";
-const chips = $('#chips');
-chips.innerHTML = FILTERS.map(f => `<button data-f="${f}" aria-pressed="${f===filter}">${f}</button>`).join('');
-const card = p => {
- const feat = p.featured && filter === 'All';
- return `<button class="card${feat ? ' featured' : ''} rv" data-id="${p.id}" aria-label="Open ${p.title}">
-  <div class="art">${ART[p.id]}${p.wip ? '<span class="pill">In progress</span>' : ''}</div>
-  <div class="body">
-   <span class="when">${p.when}</span>
-   <h3>${p.title}</h3>
-   <p>${p.short}</p>
-   ${feat ? `<div class="stats">${p.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}
-   <div class="tags">${p.tags.map(t=>`<span>${ico(t)}${t}</span>`).join('')}</div>
-   <span class="more">Read more ${ico('arrow')}</span>
-  </div>
- </button>`;
-};
-const render = () => {
- const g = $('#grid');
- g.innerHTML = P.filter(p => filter === 'All' || p.tags.includes(filter)).map(card).join('');
- fixMedia(g);
- g.querySelectorAll('.rv').forEach(el => reveal ? reveal.observe(el) : el.classList.add('in'));
- chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter));
-};
-chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; render(); });
-/* hover pop-out: 50% larger than the card, shaped to the video's aspect ratio (mouse only; phones keep the icon) */
-let peekEl = null, peekCard = null, peekTimer = 0, statsFrame = null;
-const peekSrc = id => id === 'stats' ? 'stats' : (SITE.media[id] && isVid(SITE.media[id]) ? SITE.media[id] : '');
-const closePeek = () => {
- clearTimeout(peekTimer); peekTimer = 0;
- if (!peekEl) return;
- const el = peekEl, v = el.querySelector('video'); peekEl = null; peekCard = null;
- if (v) v.pause();
- el.classList.remove('on');
- setTimeout(() => el.remove(), 220);
-};
-const openPeek = c => {
- const id = c.dataset.id, p = P.find(x => x.id === id), src = peekSrc(id);
- if (!p || !src || !c.isConnected) return;
- closePeek();
- const r = c.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, m = 12, k = 1.5;
- const a = (SITE.aspect && SITE.aspect[id]) || 16 / 9, row = a < 1;
- const el = document.createElement('div');
- el.className = 'peek' + (row ? ' row' : ''); el.dataset.id = id; el.setAttribute('aria-hidden', 'true');
- el.innerHTML = `<div class="pm"></div><div class="pb"><span class="when">${p.when}</span><h3>${p.title}</h3><p>${p.short}</p><span class="more">Read more ${ico('arrow')}</span></div>`;
- const pm = el.querySelector('.pm');
- if (src === 'stats') {
-  statsFrame = statsFrame || Object.assign(document.createElement('iframe'), { src: 'stats-demo/index.html', title: 'Stats app home screen', tabIndex: -1 });
-  pm.appendChild(statsFrame);
- } else {
-  const v = Object.assign(document.createElement('video'), { src, muted: true, loop: true, playsInline: true, autoplay: true });
-  v.setAttribute('muted', ''); pm.appendChild(v);
-  const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
- }
- document.body.appendChild(el);
- let W, H;
- if (row) {
-  const mh = Math.min(r.height * k, vh - 2 * m), mw = mh * a;
-  const tw = Math.max(260, Math.min(360, r.width * k - mw));
-  W = Math.min(mw + tw, vw - 2 * m);
-  pm.style.cssText = `width:${mw}px;height:${mh}px`; el.style.width = W + 'px'; H = mh;
- } else {
-  W = Math.min(r.width * k, vw - 2 * m);
-  pm.style.cssText = `width:${W}px;height:${W / a}px`; el.style.width = W + 'px';
-  H = el.offsetHeight;
-  if (H > vh - 2 * m) { const s2 = (vh - 2 * m - (H - W / a)) / (W / a); W *= s2; pm.style.cssText = `width:${W}px;height:${W / a}px`; el.style.width = W + 'px'; H = el.offsetHeight; }
- }
- if (statsFrame && src === 'stats') { const sc = parseFloat(pm.style.height) / 780; statsFrame.style.transform = `translateX(-50%) scale(${sc})`; }
- const L = Math.max(m, Math.min(vw - W - m, r.left + r.width / 2 - W / 2));
- const T = Math.max(m, Math.min(vh - H - m, r.top + r.height / 2 - H / 2));
- el.style.left = L + 'px'; el.style.top = T + 'px';
- if (!still) el.style.transform = `translate(${r.left - L}px,${r.top - T}px) scale(${r.width / W},${r.height / H})`;
- el.getBoundingClientRect();
- el.classList.add('on'); el.style.transform = 'none';
- peekEl = el; peekCard = c;
- el.addEventListener('click', () => { location.hash = id; closePeek(); });
-};
-const inside = (x, y, b) => b && x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
- $('#grid').addEventListener('mouseover', e => {
-  const c = e.target.closest('.card'); if (!c || c === peekCard || c.contains(e.relatedTarget)) return;
-  clearTimeout(peekTimer); peekTimer = setTimeout(() => openPeek(c), 160);
- });
- $('#grid').addEventListener('mouseout', e => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget) && !peekEl) { clearTimeout(peekTimer); peekTimer = 0; } });
- document.addEventListener('mousemove', e => {
-  if (!peekEl) return;
-  if (!inside(e.clientX, e.clientY, peekEl.getBoundingClientRect()) && !inside(e.clientX, e.clientY, peekCard && peekCard.getBoundingClientRect())) closePeek();
- });
- addEventListener('scroll', closePeek, { passive: true });
- addEventListener('resize', closePeek);
- addEventListener('hashchange', closePeek);
- document.addEventListener('keydown', e => { if (e.key === 'Escape') closePeek(); });
-}
-$('#grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) location.hash = c.dataset.id; });
-
-/* ---------- case study dialog ---------- */
-const dlg = $('#dlg');
-const gal = id => (SITE.gallery && SITE.gallery[id]) || [];
-const dTop = id => {
- const g = gal(id)[0];
- if (!g) return `<div class="media">${media(id, true)}</div>`;
- return `<div class="media${g.tall ? ' tall' : ''}">${galItem(g, true)}<span class="tag">${g.label}</span></div>${g.note ? `<p class="cap">${g.note}</p>` : ''}`;
-};
-const dRest = id => {
- const r = gal(id).slice(1);
- if (!r.length) return '';
- const two = r.filter(g => g.wide).length * 2 > r.length;
- return `<section class="gal"><h4>The process</h4><div class="grid3${two ? ' two' : ''}">${r.map((g, i) => `<figure class="${g.wide ? 'wide' : ''}"><div class="gbox">${galItem(g)}</div><figcaption><b><i>${String(i + 1).padStart(2, '0')}</i>${g.label}</b>${g.note || ''}</figcaption></figure>`).join('')}</div></section>`;
-};
-const open = id => {
- const i = P.findIndex(p => p.id === id); if (i < 0) return false;
- const p = P[i], prev = P[(i + P.length - 1) % P.length], nx = P[(i + 1) % P.length];
- dlg.innerHTML = `
-  ${p.id === 'stats' ? `<div class="media demo"><div class="phone"><iframe src="stats-demo/index.html" title="Live demo of the volleyball stats app" loading="lazy"></iframe></div><p>LIVE DEMO · TAP A PLAYER, THEN A GRADE · NOTHING IS SENT ANYWHERE</p></div>` : dTop(p.id)}
-  <div class="in">
-   <div class="top"><div><span class="when">${p.when}</span><h3 id="d-title">${p.title}</h3></div><button class="x" id="d-x" aria-label="Close">${ico('x')}</button></div>
-   <p class="lead">${p.short}</p>
-   ${p.stats.length ? `<div class="stats">${p.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}
-   <ul>${p.bullets.map(([h,t])=>`<li><b>${h}</b><span>${t.charAt(0).toUpperCase() + t.slice(1)}</span></li>`).join('')}</ul>
-   ${dRest(p.id)}
-   <div class="row2">
-    <div class="box"><h4>What I learned</h4><p>${p.learned}</p></div>
-    ${p.next ? `<div class="box"><h4>Next</h4><p>${p.next}</p></div>` : ''}
-   </div>
-   <p class="tools"><b>Tools:</b> ${p.tools}</p>
-   ${SITE.code[p.id] ? `<a class="btn" href="${SITE.code[p.id]}" target="_blank" rel="noopener">${ico('github')}See the code</a>` : ''}
-   <div class="pager"><a href="#${prev.id}">← ${prev.title}</a><a href="#${nx.id}">${nx.title} →</a></div>
-  </div>`;
- fixMedia(dlg);
- $('#d-x').addEventListener('click', close);
- if (!dlg.open) { try { dlg.showModal(); } catch (_) { dlg.setAttribute('open', ''); } }
- dlg.scrollTop = 0;
- return true;
-};
-const close = () => {
- dlg.querySelectorAll('video').forEach(v => v.pause());
- if (dlg.open) dlg.close();
- if (P.some(p => '#' + p.id === location.hash)) { try { history.replaceState(null, '', location.pathname + location.search + '#work'); } catch (_) { location.hash = 'work'; } }
-};
-dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
-const route = () => { const id = location.hash.slice(1); if (!open(id) && dlg.open) dlg.close(); };
-window.addEventListener('hashchange', route);
-
-/* ---------- experience, skills, about ---------- */
-$('#tl').innerHTML = EXP.map(x => `
- <article class="${x.now ? 'now' : ''}">
-  <div class="when"><i></i>${x.when}</div>
-  <div><h3>${x.title}</h3><p class="role">${x.sub}</p><p>${x.text}</p>${x.link ? `<a href="#${x.link}">Read more ${ico('arrow')}</a>` : ''}</div>
- </article>`).join('');
-$('#sk').innerHTML = SK.map(([h,t], i) => `<div><h3>${ico(SKI[i])}${h}</h3><p>${t}</p></div>`).join('');
-$('#facts').innerHTML = FACTS.map(([i,h,t]) => `<div>${ico(i)}<p><b>${h}</b><span>${t}</span></p></div>`).join('');
-
-/* ---------- reveal on scroll, nav ---------- */
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const reveal = (!still && 'IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
-document.querySelectorAll('.rv').forEach(el => reveal ? reveal.observe(el) : el.classList.add('in'));
-render();
-route();
-const navA = [...document.querySelectorAll('#navlinks a.tx')];
-const navObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-navA.forEach(a => { const s = document.getElementById(a.getAttribute('href').slice(1)); if (s) navObs.observe(s); });
-
-/* ---------- the turret demo ----------
-   Ported from my turret code (github.com/veer-agarwal/robotarm):
-   KF1 and the 30 ms lead come from turret_predict.py, the SEARCH / TRACK / LOCK / FIRE rule from turret_hud.py.
-   The screen stands in for the camera picture, and your cursor is the drone. */
-class KF1 {                                   // constant-velocity Kalman filter for one angle (q, r as in turret_predict.py)
+/* ===================================================================
+   THE TURRET DEMO
+   Ported from the live site (which ports turret_predict.py,
+   turret_track.py and turret_hud.py): constant-velocity Kalman filter
+   per axis, camera latency, gating, lead, the servo limits and the
+   SEARCH / TRACK / LOCK / FIRE rule. Camera latency is 22 ms, the
+   measured value from the project write-up. Darts alternate green
+   (c = 0) and purple (c = 1).
+   =================================================================== */
+class KF1 {                                    // constant-velocity Kalman filter for one angle
  constructor(x0, q = 2e6, r = 0.25) { this.x = [x0, 0]; this.P = [[1, 0], [0, 400]]; this.q = q; this.r = r; this.t = null; }
  predictTo(t) {
   if (this.t === null) { this.t = t; return; }
@@ -729,255 +600,646 @@ class KF1 {                                   // constant-velocity Kalman filter
  }
  at(t) { return this.x[0] + this.x[1] * (t - this.t); }
 }
-const LEAD = 0.03, LATENCY = 0.04;             // aim 30 ms ahead; the picture is ~40 ms old when it arrives
-const LOCK_K = 1.2, FIRE_K = 0.6, HOLD_MS = 150, STEADY_N = 6;
-const STATES = ["SEARCH", "TRACK", "LOCK", "FIRE"];
-const CAM_HZ = 60, GATE = 8.0, COAST_DAMP = 0.75, GIVE_UP = 30, RUNAWAY = 300; // turret_predict.py / turret_track.py
-const SERVO_A = 2232, SERVO_V = 220;           // servo ACC 254 and SPEED 2500 in deg/s^2 and deg/s (Feetech, 4096 steps/rev)
-const DRONE_WN = 5.5, DRONE_ACC = 3500;        // on its own (no cursor) the drone flies smoothly back to its loop
-
-const hero = $('#top'), cv = $('#hud'), cx = cv.getContext('2d'), over = $('#over'), nav = $('#nav');
-let W = 0, H = 0, dpr = 1, k = 0.08;           // k = degrees per pixel (120 degree picture across the screen)
-const resize = () => {
- dpr = Math.min(2, window.devicePixelRatio || 1); W = hero.clientWidth; H = hero.clientHeight;
- cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); k = 120 / Math.max(W, 900);
+const TURRET = {
+ LEAD: 0.03, LATENCY: 0.022,                 // aim 30 ms ahead; the picture is 22 ms old when it arrives (measured)
+ LOCK_K: 1.2, FIRE_K: 0.6, HOLD_MS: 150, STEADY_N: 6,
+ STATES: ["SEARCH", "TRACK", "LOCK", "FIRE"],
+ CAM_HZ: 60, GATE: 8.0, COAST_DAMP: 0.75, GIVE_UP: 30, RUNAWAY: 300,
+ SERVO_A: 2232, SERVO_V: 220,                 // servo ACC 254 and SPEED 2500 in deg/s^2 and deg/s (Feetech, 4096 steps/rev)
+ DRONE_WN: 5.5, DRONE_ACC: 3500,              // on its own the drone flies smoothly back to its loop
+ RATE: 7, DART_V: 7000,                       // darts per second (the real blaster), dart speed in px/s
+ LEAD_FADE: [4, 10]                           // deg/s: no lead below 4, full lead above 10
 };
-resize(); addEventListener('resize', () => { resize(); kp = null; goal = null; if (still) frame(0); });
 
-let predict = true, autoFly = false, armed = true, leadMs = 30, lastCap = -1, misses = 0, wasFollowing = false, sv = { p: 0, t: 0 }, fireT = 0, shots = 0, hits = 0, prevX = null, vxs = 0, spin = 0, lastMove = -1e9, clock = 0, last = 0, seenN = 0, lockSince = null, holdMs = 0, state = 'SEARCH';
-const tgt = { x: 0, y: 0 }, vel = { x: 0, y: 0 }, mouse = { x: 0, y: 0 }, hist = [];
-let darts = [], bursts = [];
-const RATE = 7, DART_V = 7000;                 // darts per second (the real blaster), dart speed in px/s
-const LEAD_FADE = [4, 10];                     // deg/s: no lead below 4, full lead above 10 (turret_track.py)
-let kp = null, kt = null, head = null, goal = null, aimFl = 0, leadS = 0, holdGoal = false, disp = null, meas = { x: 0, y: 0 };
-const piv = () => W > 900 ? { x: W * 0.6, y: H - 64 } : { x: W * 0.74, y: H - 110 };
-const autoPos = t => ({ x: W * (W > 900 ? .6 : .5) + W * .22 * Math.sin(t * .7) + W * .05 * Math.sin(t * 1.9), y: H * .42 + H * .16 * Math.sin(t * 1.15 + .8) });
-const p0 = autoPos(0); tgt.x = p0.x; tgt.y = p0.y;
+/* new TurretSim({ pivot(W,H), autoPos(t,W,H), fov, minW, muzzle, hitR, box })
+   pivot: where the turret's pan-tilt axis sits in the picture (px).
+   autoPos: the drone's flight loop when nobody is steering it.
+   fov: degrees across max(W, minW) px (live site: 120 over max(W, 900)).
+   muzzle: px from pivot to barrel tip. hitR: dart hit radius. box: half size of the drone box used for lock tolerance. */
+class TurretSim {
+ constructor(o = {}) {
+  this.pivotFn = o.pivot || ((W, H) => W > 900 ? { x: W * .6, y: H - 64 } : { x: W * .74, y: H - 110 });
+  this.autoFn = o.autoPos || ((t, W, H) => ({ x: W * (W > 900 ? .6 : .5) + W * .22 * Math.sin(t * .7) + W * .05 * Math.sin(t * 1.9), y: H * .42 + H * .16 * Math.sin(t * 1.15 + .8) }));
+  this.fov = o.fov || 120; this.minW = o.minW || 900;
+  this.muzzle = o.muzzle ?? 58; this.hitR = o.hitR ?? 26; this.box = o.box ?? 24;
+  this.traceMax = o.traceMax || 900;
+  this.W = 0; this.H = 0; this.k = .08;
+  this.predict = true; this.autoFly = true; this.armed = true;
+  this.reset();
+ }
+ reset() {
+  Object.assign(this, {
+   leadMs: 30, lastCap: -1, misses: 0, wasFollowing: false, sv: { p: 0, t: 0 }, fireT: 0, shots: 0, hits: 0, vxs: 0, spin: 0,
+   lastMove: -1e9, clock: 0, seenN: 0, lockSince: null, holdMs: 0, state: "SEARCH", err: 99,
+   tgt: { x: 0, y: 0 }, vel: { x: 0, y: 0 }, mouse: { x: 0, y: 0 }, hist: [], darts: [], bursts: [], trace: [],
+   kp: null, kt: null, head: null, goal: null, aimFl: 0, leadS: 0, holdGoal: false, disp: null, meas: { x: 0, y: 0 }, placed: false
+  });
+ }
+ resize(W, H) {
+  this.W = W; this.H = H; this.k = this.fov / Math.max(W, this.minW);
+  this.kp = null; this.goal = null;
+  if (!this.placed && W > 0) { const p = this.autoFn(0, W, H); this.tgt.x = p.x; this.tgt.y = p.y; this.placed = true; }
+ }
+ pivot() { return this.pivotFn(this.W, this.H); }
+ pointer(x, y) { this.mouse.x = x; this.mouse.y = y; this.lastMove = this.clock; }
+ leave() { this.lastMove = -1e9; }
+ get following() { return !this.autoFly && this.clock - this.lastMove < 2.5; }
+ /* where the turret points, in px (eased for drawing) */
+ aim() { const h = this.head; if (!h) return null; return this.disp ? { x: this.disp.ax, y: this.disp.ay } : { x: h.p / this.k, y: -h.t / this.k }; }
+ /* where the camera last saw the drone (the detection box), px */
+ seen() { return this.disp ? { x: this.disp.mx, y: this.disp.my } : this.meas; }
+ /* the lead mark: where the filter says the drone will be, px (null with prediction off) */
+ leadMark() { return this.disp && this.predict ? { x: this.disp.gx, y: this.disp.gy } : null; }
+ /* barrel angle in radians (canvas convention) */
+ angle() { const a = this.aim(), pv = this.pivot(); return a ? Math.atan2(a.y - pv.y, a.x - pv.x) : -Math.PI / 2; }
+ /* drone bank angle for drawing */
+ roll() { return Math.max(-.35, Math.min(.35, this.vxs * .0005)); }
+ /* 0..1 progress of the lock hold timer */
+ holdFrac() { return (this.state === "LOCK" || this.state === "FIRE") ? Math.min(1, this.holdMs / TURRET.HOLD_MS) : 0; }
+ /* ready-made strings for a readout */
+ readout() {
+  const h = this.head || { p: 0, t: 0 }, sg = v => (v >= 0 ? "+" : "") + v.toFixed(1);
+  return { state: this.state, err: this.err >= 99 ? "--" : this.err.toFixed(2), lead: this.predict ? this.leadMs : 0, latency: Math.round(TURRET.LATENCY * 1000),
+   rate: TURRET.RATE, hits: this.hits, shots: this.shots, pan: sg(h.p), tilt: sg(h.t), predict: this.predict, autoFly: this.autoFly };
+ }
+ step(dt) {
+  const T = TURRET, k = this.k, W = this.W, H = this.H, tgt = this.tgt, vel = this.vel;
+  this.clock += dt; const clock = this.clock;
+  const following = this.following;
+  if (following && !this.wasFollowing && Math.hypot(this.mouse.x - tgt.x, this.mouse.y - tgt.y) > 60) this.kp = null;   // new target picked up
+  this.wasFollowing = following;
+  if (following) {                                                    // the drone is your cursor
+   const nvx = (this.mouse.x - tgt.x) / Math.max(dt, .001), nvy = (this.mouse.y - tgt.y) / Math.max(dt, .001);
+   vel.x += (nvx - vel.x) * Math.min(1, dt * 12); vel.y += (nvy - vel.y) * Math.min(1, dt * 12);
+   tgt.x = this.mouse.x; tgt.y = this.mouse.y;
+  } else {
+   const want = this.autoFn(clock, W, H), wn = T.DRONE_WN;
+   let ax = wn * wn * (want.x - tgt.x) - 2 * wn * vel.x, ay = wn * wn * (want.y - tgt.y) - 2 * wn * vel.y;
+   const am = Math.hypot(ax, ay); if (am > T.DRONE_ACC) { ax *= T.DRONE_ACC / am; ay *= T.DRONE_ACC / am; }
+   vel.x += ax * dt; vel.y += ay * dt; tgt.x += vel.x * dt; tgt.y += vel.y * dt;
+  }
+  this.hist.push({ t: clock, x: tgt.x, y: tgt.y });                   // the camera sees this LATENCY later
+  // camera frames at CAM_HZ; each runs the same update as Predictive.update: predict, gate, correct, then a new goal
+  while (this.hist.length && this.hist[0].t <= clock - T.LATENCY) {
+   const m = this.hist.shift(); if (m.t - this.lastCap < 1 / T.CAM_HZ - 1e-6) continue; this.lastCap = m.t; this.meas = m;
+   const mp = m.x * k, mt = -m.y * k;                                 // pixel -> (pan, tilt) degrees
+   if (!this.kp) { this.kp = new KF1(mp); this.kt = new KF1(mt); this.misses = 0; this.seenN = 0; if (!this.head) { this.head = { p: mp, t: mt }; this.sv = { p: 0, t: 0 }; } }
+   const kp = this.kp, kt = this.kt;
+   kp.predictTo(m.t); kt.predictTo(m.t);
+   if (this.seenN >= T.STEADY_N && Math.hypot(mp - kp.x[0], mt - kt.x[0]) > T.GATE) {   // a jump the drone can't make: reject it
+    this.misses++; kp.x[1] *= T.COAST_DAMP; kt.x[1] *= T.COAST_DAMP;
+    if (this.misses > T.GIVE_UP) this.kp = null;                     // lost it: pick it up again next frame
+    continue;
+   }
+   this.misses = 0; kp.correct(mp); kt.correct(mt); this.seenN++;
+   // darts also lead by their flight time, faded out on a slow target
+   const pv0 = this.pivot(), flight = Math.hypot(m.x - pv0.x, m.y - pv0.y) / T.DART_V;
+   const rate = Math.hypot(kp.x[1], kt.x[1]), w = Math.min(1, Math.max(0, (rate - T.LEAD_FADE[0]) / (T.LEAD_FADE[1] - T.LEAD_FADE[0])));
+   const lead = (T.LEAD + flight) * w; this.leadMs = this.predict ? Math.round(lead * 1000) : 0; this.aimFl = flight * w; this.leadS = lead;
+   this.holdGoal = Math.max(Math.abs(kp.x[1]), Math.abs(kt.x[1])) > T.RUNAWAY;
+   if (!this.predict) this.goal = { p: mp, t: mt };
+   else if (!this.holdGoal) this.goal = { p: kp.at(clock + lead), t: kt.at(clock + lead) };
+  }
+  const kp = this.kp, kt = this.kt, head = this.head;
+  if (!head || !this.goal || !kp) { this.err = 99; return 99; }
+  // between camera frames the filter's own extrapolation keeps the goal moving, so the servo never sees a step
+  if (this.predict && !this.holdGoal) this.goal = { p: kp.at(clock + this.leadS), t: kt.at(clock + this.leadS) };
+  const goal = this.goal;
+  // what's drawn: the camera box, the lead mark and the aim, eased over ~30 ms so nothing ticks at the camera rate
+  const seen = this.predict ? { x: kp.at(clock - T.LATENCY) / k, y: -kt.at(clock - T.LATENCY) / k } : { x: this.meas.x, y: this.meas.y };
+  const show = { mx: seen.x, my: seen.y, gx: goal.p / k, gy: -goal.t / k };
+  let disp = this.disp;
+  if (!disp || Math.hypot(disp.mx - show.mx, disp.my - show.my) > 400) disp = this.disp = { ...show, ax: head.p / k, ay: -head.t / k };
+  const ea = 1 - Math.exp(-dt / .03);
+  disp.mx += (show.mx - disp.mx) * ea; disp.my += (show.my - disp.my) * ea;
+  // the lead mark, drawn for looks: smoothed velocity times a smoothed lead, on a critically damped spring
+  if (!disp.sv) disp.sv = { vx: 0, vy: 0, l: this.leadS, px: kp.at(clock) / k, py: -kt.at(clock) / k, gvx: 0, gvy: 0 };
+  const S = disp.sv, ev = 1 - Math.exp(-dt / .08), ep = 1 - Math.exp(-dt / .02);
+  S.vx += (kp.x[1] / k - S.vx) * ev; S.vy += (-kt.x[1] / k - S.vy) * ev; S.l += ((this.predict ? this.leadS : 0) - S.l) * ev;
+  S.px += (kp.at(clock) / k - S.px) * ep; S.py += (-kt.at(clock) / k - S.py) * ep;
+  const wx = S.px + S.vx * S.l, wy = S.py + S.vy * S.l, WN = 28;
+  for (let n = Math.ceil(dt * 240), h = dt / n, i = 0; i < n; i++) {
+   S.gvx += (WN * WN * (wx - disp.gx) + 2 * WN * (S.vx - S.gvx)) * h; S.gvy += (WN * WN * (wy - disp.gy) + 2 * WN * (S.vy - S.gvy)) * h;
+   disp.gx += S.gvx * h; disp.gy += S.gvy * h;
+  }
+  // servo in position mode: accelerates at most SERVO_A, tops out at SERVO_V and brakes to stop on the goal
+  for (const a of ["p", "t"]) {
+   const e = goal[a] - head[a], vd = Math.sign(e) * Math.min(T.SERVO_V, Math.sqrt(1.6 * T.SERVO_A * Math.abs(e)), Math.abs(e) / .02);
+   this.sv[a] += Math.max(-T.SERVO_A * dt, Math.min(T.SERVO_A * dt, vd - this.sv[a])); head[a] += this.sv[a] * dt;
+  }
+  const eh = 1 - Math.exp(-dt / .015); disp.ax += (head.p / k - disp.ax) * eh; disp.ay += (-head.t / k - disp.ay) * eh;
+  // fire rule (turret_hud.py FireControl): aim error = where the muzzle points vs where the drone will be when a dart gets there
+  const mpP = this.predict ? kp.at(clock + this.aimFl) : tgt.x * k, mpT = this.predict ? kt.at(clock + this.aimFl) : -tgt.y * k;
+  const err = Math.hypot(head.p - mpP, head.t - mpT);
+  const half = this.box * k, lockDeg = Math.max(.3, T.LOCK_K * half), fireDeg = Math.max(.15, T.FIRE_K * half);
+  if (err > lockDeg) { this.lockSince = null; this.holdMs = 0; this.state = "TRACK"; }
+  else {
+   if (this.lockSince === null) this.lockSince = clock;
+   this.holdMs = 1000 * (clock - this.lockSince);
+   const ready = this.holdMs >= T.HOLD_MS && err <= fireDeg && this.seenN >= T.STEADY_N;
+   this.state = ready && this.armed ? "FIRE" : "LOCK";
+  }
+  // the blaster: 7 darts a second while in FIRE, aimed where the turret points, alternating green and purple
+  const pv = this.pivot(), aimX = head.p / k, aimY = -head.t / k, ang = Math.atan2(aimY - pv.y, aimX - pv.x);
+  if (this.state === "FIRE") {
+   this.fireT += dt;
+   while (this.fireT >= 1 / T.RATE) {
+    this.fireT -= 1 / T.RATE; const c = this.shots % 2; this.shots++;
+    const sx = pv.x + Math.cos(ang) * this.muzzle, sy = pv.y + Math.sin(ang) * this.muzzle, dist = Math.hypot(aimX - sx, aimY - sy);
+    this.darts.push({ x: sx, y: sy, vx: Math.cos(ang) * T.DART_V, vy: Math.sin(ang) * T.DART_V, left: dist / T.DART_V, c });
+   }
+  } else this.fireT = 1 / T.RATE;                // first dart goes the moment it can fire
+  for (const d of this.darts) {
+   d.x += d.vx * dt; d.y += d.vy * dt; d.left -= dt;
+   if (d.left <= 0) {
+    d.done = true; d.x += d.vx * d.left; d.y += d.vy * d.left;      // land exactly where it arrives
+    const hit = Math.hypot(d.x - tgt.x, d.y - tgt.y) < this.hitR;
+    if (hit) this.hits++;
+    this.bursts.push({ x: d.x, y: d.y, age: 0, hit, c: d.c, a: Math.atan2(d.vy, d.vx) });
+   }
+  }
+  this.darts = this.darts.filter(d => !d.done);
+  for (const b of this.bursts) b.age += dt;
+  this.bursts = this.bursts.filter(b => b.age < .35);
+  this.vxs = vel.x; this.spin += dt * 60;
+  this.err = err;
+  this.trace.push({ t: clock, p: head.p, tl: head.t, tp: tgt.x * k, tt: -tgt.y * k, err, state: this.state });
+  if (this.trace.length > this.traceMax) this.trace.shift();
+  return err;
+ }
+}
 
-hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; lastMove = clock; if (still) frame(0); });
-hero.addEventListener('pointerdown', e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; lastMove = clock; });
-hero.addEventListener('pointerleave', () => { lastMove = -1e9; });
-const tPred = $('#t-pred');
-const setPred = v => { predict = v; tPred.setAttribute('aria-pressed', v); tPred.textContent = v ? 'Predict on' : 'Predict off'; };
-tPred.addEventListener('click', () => setPred(!predict));
-const tFly = $('#t-fly');
-const setFly = v => { autoFly = v; tFly.setAttribute('aria-pressed', v); tFly.textContent = v ? 'Auto flight on' : 'Auto flight off'; hero.style.cursor = v ? 'default' : ''; };
-tFly.addEventListener('click', () => setFly(!autoFly));
-setFly(true);
-addEventListener('keydown', e => { if (scrollY > H * .5 || e.target.closest?.('input,textarea,dialog')) return; if (e.key === 'p' || e.key === 'P') setPred(!predict); if (e.key === 't' || e.key === 'T') setFly(!autoFly); });
+/* Default drawings, ported from the live site's frame(). Every function takes
+   a palette so a style can recolor or thicken them, or skip them and draw its own.
+   pal: { ink, fill, mute, dim, lock, fire, green, purple, guard, prop, lw, laser, laserDot, miss } */
+const TD = {
+ pal: { ink: "#f2f2f2", fill: "#000", mute: "#6a6a6a", dim: "#2b2b2b", lock: "#9b5cf6", fire: "#ff4545", green: "#3ddc84", purple: "#9b5cf6",
+  guard: "rgba(255,255,255,.07)", prop: "rgba(255,255,255,.55)", lw: 1.5, laser: "rgba(255,69,69,.16)", laserDot: "rgba(255,69,69,.45)", miss: "rgba(140,140,140,.6)" },
+ P(p) { return Object.assign({}, TD.pal, p || {}); },
+ /* SEARCH/TRACK ink, LOCK lock color, FIRE fire color */
+ stateColor(sim, p) { p = TD.P(p); return sim.state === "FIRE" ? p.fire : sim.state === "LOCK" ? p.lock : p.ink; },
+ rr(cx, x, y, w, h, r) { cx.beginPath(); if (cx.roundRect) cx.roundRect(x, y, w, h, r); else cx.rect(x, y, w, h); },
+ /* small quadcopter with prop guards, like the Tello */
+ drone(cx, sim, p, x = sim.tgt.x, y = sim.tgt.y, s = 1) {
+  p = TD.P(p); const lw = p.lw / 1.5;
+  cx.save(); cx.translate(x, y); cx.rotate(sim.roll()); cx.scale(s, s);
+  const arms = [[-19, -15], [19, -15], [-19, 15], [19, 15]];
+  cx.strokeStyle = p.ink; cx.lineWidth = 2.2 * lw; cx.lineCap = "round";
+  cx.beginPath(); for (const [a, b] of arms) { cx.moveTo(a * .35, b * .35); cx.lineTo(a, b); } cx.stroke();
+  arms.forEach(([a, b], i) => {
+   cx.fillStyle = p.guard; cx.beginPath(); cx.arc(a, b, 11, 0, 7); cx.fill();
+   cx.strokeStyle = p.ink; cx.lineWidth = 1.4 * lw; cx.beginPath(); cx.arc(a, b, 12.5, 0, 7); cx.stroke();
+   const r = (i % 2 ? -1 : 1) * sim.spin + i;
+   cx.strokeStyle = p.prop; cx.lineWidth = 1.6 * lw; cx.beginPath();
+   cx.moveTo(a + Math.cos(r) * 10, b + Math.sin(r) * 10); cx.lineTo(a - Math.cos(r) * 10, b - Math.sin(r) * 10); cx.stroke();
+   cx.fillStyle = p.ink; cx.beginPath(); cx.arc(a, b, 2, 0, 7); cx.fill();
+  });
+  cx.fillStyle = p.fill; cx.strokeStyle = p.ink; cx.lineWidth = 1.6 * lw;
+  TD.rr(cx, -10, -13, 20, 26, 6); cx.fill(); cx.stroke();
+  cx.fillStyle = p.lock; cx.beginPath(); cx.arc(0, -9, 2.6, 0, 7); cx.fill();
+  cx.fillStyle = sim.state === "FIRE" ? p.fire : p.mute; cx.beginPath(); cx.arc(0, 6, 1.6, 0, 7); cx.fill();
+  cx.restore(); cx.lineCap = "butt";
+ },
+ /* the detection box (diamond) where the camera last saw the drone */
+ seenBox(cx, sim, p, size = 34) {
+  p = TD.P(p); const m = sim.seen(); if (!sim.head) return;
+  cx.strokeStyle = TD.stateColor(sim, p); cx.lineWidth = 1.4 * p.lw / 1.5; cx.beginPath();
+  cx.moveTo(m.x, m.y - size); cx.lineTo(m.x + size, m.y); cx.lineTo(m.x, m.y + size); cx.lineTo(m.x - size, m.y); cx.closePath(); cx.stroke();
+ },
+ leadMark(cx, sim, p) {
+  p = TD.P(p); const g = sim.leadMark(); if (!g) return;
+  cx.strokeStyle = p.mute; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(g.x - 5, g.y); cx.lineTo(g.x + 5, g.y); cx.moveTo(g.x, g.y - 5); cx.lineTo(g.x, g.y + 5); cx.stroke();
+ },
+ /* laser designator: always on, very dim */
+ laser(cx, sim, p) {
+  p = TD.P(p); const a = sim.aim(); if (!a) return; const pv = sim.pivot(), ang = sim.angle();
+  const tip = { x: pv.x + Math.cos(ang) * sim.muzzle, y: pv.y + Math.sin(ang) * sim.muzzle };
+  cx.save(); cx.strokeStyle = p.laser; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(tip.x, tip.y); cx.lineTo(a.x, a.y); cx.stroke();
+  cx.fillStyle = p.laserDot; cx.beginPath(); cx.arc(a.x, a.y, 1.8, 0, 7); cx.fill(); cx.restore();
+ },
+ /* foam darts in flight: a short streak and a capsule body with a darker tip */
+ darts(cx, sim, p, len = 16) {
+  p = TD.P(p);
+  for (const d of sim.darts) {
+   const col = d.c ? p.purple : p.green, ang = Math.atan2(d.vy, d.vx), u = 1 / TURRET.DART_V;
+   const tx = d.x - d.vx * u * 40, ty = d.y - d.vy * u * 40;
+   const g = cx.createLinearGradient(tx, ty, d.x, d.y); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, col);
+   cx.save(); cx.globalAlpha = .35; cx.strokeStyle = g; cx.lineWidth = 3; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(d.x, d.y); cx.stroke(); cx.restore();
+   cx.save(); cx.translate(d.x, d.y); cx.rotate(ang);
+   cx.fillStyle = col; TD.rr(cx, -len, -2.6, len, 5.2, 2.6); cx.fill();
+   cx.fillStyle = p.dartTip || "rgba(0,0,0,.35)"; TD.rr(cx, -3.5, -2.6, 3.5, 5.2, 2.6); cx.fill();
+   cx.restore();
+  }
+ },
+ /* impacts: a ring in the dart's color on a hit, grey on a miss */
+ bursts(cx, sim, p) {
+  p = TD.P(p);
+  for (const b of sim.bursts) {
+   const f = b.age / .35, col = b.c ? p.purple : p.green;
+   cx.save(); cx.globalAlpha = b.hit ? 1 - f : .6 * (1 - f); cx.strokeStyle = b.hit ? col : p.miss;
+   cx.lineWidth = 1.6; cx.beginPath(); cx.arc(b.x, b.y, 4 + f * (b.hit ? 22 : 10), 0, 7); cx.stroke(); cx.restore();
+  }
+ },
+ /* the pan-tilt on its stand. baseY = floor line (default H - 8) */
+ turret(cx, sim, p, baseY) {
+  p = TD.P(p); const pv = sim.pivot(), ang = sim.angle(), sc = TD.stateColor(sim, p); baseY = baseY ?? sim.H - 8;
+  cx.save(); cx.strokeStyle = p.ink; cx.lineWidth = p.lw; cx.lineJoin = "round";
+  cx.beginPath(); cx.moveTo(pv.x - 70, baseY); cx.lineTo(pv.x + 70, baseY); cx.stroke();
+  cx.beginPath(); cx.moveTo(pv.x - 48, baseY); cx.lineTo(pv.x - 48, pv.y + 34); cx.lineTo(pv.x + 48, pv.y + 34); cx.lineTo(pv.x + 48, baseY); cx.stroke();
+  cx.beginPath(); cx.moveTo(pv.x - 30, pv.y + 34); cx.lineTo(pv.x - 18, pv.y + 2); cx.lineTo(pv.x + 18, pv.y + 2); cx.lineTo(pv.x + 30, pv.y + 34); cx.stroke();
+  cx.translate(pv.x, pv.y); cx.rotate(ang);
+  cx.fillStyle = p.fill; TD.rr(cx, -24, -15, 48, 30, 6); cx.fill(); cx.stroke();
+  TD.rr(cx, 24, -5, sim.muzzle - 24, 10, 2); cx.stroke();
+  cx.strokeStyle = sc; cx.beginPath(); cx.arc(-8, 0, 6, 0, 7); cx.stroke();
+  cx.restore();
+  cx.fillStyle = sc; cx.beginPath(); cx.arc(pv.x, pv.y, 2.5, 0, 7); cx.fill();
+ },
+ reticle(cx, sim, p, r = 20) {
+  p = TD.P(p); const a = sim.aim(); if (!a) return;
+  cx.strokeStyle = TD.stateColor(sim, p); cx.lineWidth = 1.3 * p.lw / 1.5; cx.beginPath(); cx.arc(a.x, a.y, r, 0, 7);
+  const o = r * 1.6, i2 = r * 1.2;
+  for (const [x1, y1, x2, y2] of [[-o, 0, -i2, 0], [i2, 0, o, 0], [0, -o, 0, -i2], [0, i2, 0, o]]) { cx.moveTo(a.x + x1, a.y + y1); cx.lineTo(a.x + x2, a.y + y2); }
+  cx.stroke();
+ },
+ /* the whole scene in the live site's order */
+ scene(cx, sim, p) {
+  if (!sim.head) { TD.drone(cx, sim, p); return; }
+  TD.seenBox(cx, sim, p); TD.leadMark(cx, sim, p); TD.drone(cx, sim, p); TD.laser(cx, sim, p);
+  TD.darts(cx, sim, p); TD.bursts(cx, sim, p); TD.turret(cx, sim, p); TD.reticle(cx, sim, p);
+ }
+};
 
-const step = dt => {
- clock += dt;
- const following = !autoFly && clock - lastMove < 2.5;
- if (following && !wasFollowing && Math.hypot(mouse.x - tgt.x, mouse.y - tgt.y) > 60) kp = null;   // new target picked up
- wasFollowing = following;
- if (following) {                                                    // the drone is your cursor
-  const nvx = (mouse.x - tgt.x) / Math.max(dt, .001), nvy = (mouse.y - tgt.y) / Math.max(dt, .001);
-  vel.x += (nvx - vel.x) * Math.min(1, dt * 12); vel.y += (nvy - vel.y) * Math.min(1, dt * 12);
-  tgt.x = mouse.x; tgt.y = mouse.y;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* mountTurret({ canvas, host, draw(cx, sim, W, H), sim: {TurretSim options}, onFrame(sim), keys })
+   Sizes the canvas to its CSS box (with devicePixelRatio), runs the sim while the host is on screen,
+   lets the cursor fly the drone when auto flight is off, and handles the T and P keys.
+   Sets host.dataset.fly = "auto" | "manual" and host.dataset.predict = "on" | "off" (use for cursor:none etc).
+   Returns { sim, setPredict, setAutoFly, togglePredict, toggleAutoFly, onChange(fn), bind(btn, "predict"|"fly", labels?) }.
+   bind() makes a button toggle that setting and keeps aria-pressed (and its text, if labels = [onText, offText]) in step. */
+const mountTurret = ({ canvas, host = canvas, draw, sim: so = {}, onFrame, keys = true }) => {
+ const sim = new TurretSim(so), cx = canvas.getContext("2d");
+ let W = 0, H = 0, raf = 0, last = 0, vis = false, keyVis = false;
+ const subs = [];
+ const emit = () => { host.dataset.fly = sim.autoFly ? "auto" : "manual"; host.dataset.predict = sim.predict ? "on" : "off"; subs.forEach(f => f(sim)); };
+ const paint = () => { if (!W || !H) return; cx.clearRect(0, 0, W, H); draw(cx, sim, W, H); if (onFrame) onFrame(sim); };
+ const resize = () => {
+  const r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return;
+  W = r.width; H = r.height; const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  sim.resize(W, H);
+  if (REDUCED) for (let i = 0; i < 40; i++) sim.step(1 / 60);       // reduced motion: one still frame, locked on
+  paint();
+ };
+ const loop = now => {
+  raf = 0;
+  if (!vis || document.hidden) { last = 0; return; }
+  const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
+  sim.step(dt); paint();
+  raf = requestAnimationFrame(loop);
+ };
+ const start = () => { if (!REDUCED && !raf && vis && !document.hidden && W) raf = requestAnimationFrame(loop); };
+ const ro = new ResizeObserver(() => { resize(); start(); }); ro.observe(canvas);
+ const io = new IntersectionObserver(es => { for (const e of es) { vis = e.isIntersecting; keyVis = e.intersectionRatio >= .3; } start(); }, { threshold: [0, .3] });
+ io.observe(host);
+ document.addEventListener("visibilitychange", start);
+ const pos = e => { const r = canvas.getBoundingClientRect(); sim.pointer(e.clientX - r.left, e.clientY - r.top); };
+ host.addEventListener("pointermove", pos); host.addEventListener("pointerdown", pos); host.addEventListener("pointerleave", () => sim.leave());
+ const api = {
+  sim, canvas,
+  setPredict(v) { sim.predict = !!v; emit(); }, setAutoFly(v) { sim.autoFly = !!v; emit(); },
+  togglePredict() { api.setPredict(!sim.predict); }, toggleAutoFly() { api.setAutoFly(!sim.autoFly); },
+  onChange(f) { subs.push(f); f(sim); return api; },
+  bind(btn, which, labels) {
+   if (!btn) return api;
+   btn.addEventListener("click", () => which === "predict" ? api.togglePredict() : api.toggleAutoFly());
+   return api.onChange(s => { const on = which === "predict" ? s.predict : s.autoFly; btn.setAttribute("aria-pressed", on); if (labels) btn.textContent = on ? labels[0] : labels[1]; });
+  }
+ };
+ if (keys) addEventListener("keydown", e => {
+  if (!keyVis || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+  if (e.target.closest && e.target.closest("input,textarea,select,[contenteditable]")) return;
+  if (document.querySelector("dialog[open]")) return;
+  const key = e.key.toLowerCase(); if (key === "t") api.toggleAutoFly(); if (key === "p") api.togglePredict();
+ });
+ resize(); emit(); start();
+ return api;
+};
+</script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const ext = h => h.startsWith('mailto:') || h.startsWith('#') ? '' : ' target="_blank" rel="noopener"';
+
+/* top bar and page 1 links */
+$('#nl').innerHTML = NAV.map(n => `<a href="#${n.id}">${n.label}</a>`).join('');
+$('#links').innerHTML = `<a class="btn pri" href="#work">View projects</a>` + ['file', 'linkedin', 'github'].map(k => LINKS.find(l => l.kind === k)).map(l => `<a class="btn" href="${l.href}"${ext(l.href)}>${l.label}</a>`).join('');
+
+/* projects */
+const PAL = { bg: '#f3f3f1', grid: '#e9e9e6', ink: '#141414', line: '#d6d6d2', mute: '#8a8a8a', acc: '#6d3fe0', acc2: '#e5372b', fire: '#e5372b', chip: '#dedede', font: 'JetBrains Mono, monospace' };
+const EC = [["Median aim error", "In simulation, target at 90°/s", "0.1", "°"], ["Detection", "Held-out flight", ">95", "%"], ["Detection time", "Per frame", "11", "ms"], ["Training data", "Recorded and labeled", "3,500", "frames"]];
+const ecTable = () => `<table class="ect stack"><caption><b>Table 1.</b> Characteristics</caption><thead><tr><th>Parameter</th><th>Conditions</th><th class="v">Value</th><th>Unit</th></tr></thead><tbody>${EC.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="v">${r[2]}</td><td class="u">${r[3]}</td></tr>`).join('')}</tbody></table>`;
+/* schematic drawings, built from each project's real parts */
+const INK = '#141414', MU = '#6b6b6b', AC = '#6d3fe0';
+const Tx = (x, y, t, o = '') => `<text x="${x}" y="${y}" fill="${INK}" stroke="none" ${o}>${t}</text>`;
+const Tm = (x, y, t, o = '') => `<text x="${x}" y="${y}" fill="${MU}" stroke="none" font-size="9" ${o}>${t}</text>`;
+const mid = 'text-anchor="middle"';
+const Bx = (x, y, w, h, l1, l2, acc) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"${acc ? ` stroke="${AC}"` : ''}/>` + Tx(x + w / 2, y + h / 2 + (l2 ? -3 : 4), l1, `${mid} font-weight="700"`) + (l2 ? Tm(x + w / 2, y + h / 2 + 11, l2, mid) : '');
+const Wr = (pts, o = '') => `<polyline points="${pts}" marker-end="url(#sar)" ${o}/>`;
+const Ln = (pts, o = '') => `<polyline points="${pts}" ${o}/>`;
+const SV = body => `<svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><marker id="sar" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="${INK}"/></marker><pattern id="sgr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#f1f1ef"/></pattern></defs><rect width="480" height="300" fill="url(#sgr)"/><g fill="none" stroke="${INK}" stroke-width="1.2" font-family="'JetBrains Mono', monospace" font-size="10.5">${body}</g></svg>`;
+const Tc = (x, y, t, o = '') => `<text x="${x}" y="${y}" fill="${INK}" stroke="none" font-size="9.5" ${o}>${t}</text>`;
+/* callout: a dot on the part, a leader, and the label (side 1 = label to the right, -1 = to the left) */
+const CO = (x1, y1, x2, y2, t, side = 1) => `<circle cx="${x1}" cy="${y1}" r="2" fill="${INK}" stroke="none"/><polyline points="${x1},${y1} ${x2},${y2} ${x2 + side * 12},${y2}" stroke="${MU}" stroke-width=".9"/>` + Tc(x2 + side * 16, y2 + 3, t, side < 0 ? 'text-anchor="end"' : '');
+const GR = (x1, x2, y) => Ln(`${x1},${y} ${x2},${y}`) + `<path d="${Array.from({ length: Math.floor((x2 - x1) / 14) }, (_, i) => `M${x1 + 8 + i * 14} ${y}l-8 8`).join('')}" stroke="${MU}" stroke-width=".8"/>`;
+const LK = pts => `<polyline points="${pts}" stroke="${INK}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+const CL = (x, y1, y2) => `<path d="M${x} ${y1}V${y2}" stroke="${MU}" stroke-width=".8" stroke-dasharray="10 3 2 3"/>`;
+const joint = (x, y, n, dx = 10, dy = -9) => `<circle cx="${x}" cy="${y}" r="6.5" fill="#fff"/><circle cx="${x}" cy="${y}" r="1.6" fill="${INK}" stroke="none"/>` + Tm(x + dx, y + dy, n);
+/* technical drawings of the physical things, labeled only with parts named in each write-up */
+const SCH = {
+ turret: () => SV(
+  GR(40, 440, 262) + CL(235, 112, 272) + Tm(240, 118, 'pan axis') +
+  `<rect x="160" y="226" width="150" height="36" rx="4" fill="#fff"/><rect x="213" y="233" width="44" height="22" stroke-dasharray="3 2"/>` +
+  `<path d="M214 226V180H256V226" fill="#fff"/><rect x="258" y="176" width="18" height="24" stroke-dasharray="3 2"/>` +
+  `<g transform="rotate(-12 235 170)"><rect x="150" y="150" width="172" height="32" rx="6" fill="#fff"/><rect x="322" y="157" width="70" height="14" rx="3" fill="#fff"/>` +
+  `<rect x="252" y="130" width="40" height="20" rx="3" fill="#fff"/><circle cx="294" cy="140" r="6" fill="#fff"/><rect x="324" y="174" width="44" height="8" rx="2" fill="#fff" stroke="${AC}"/></g>` +
+  `<circle cx="235" cy="170" r="9" fill="#fff"/><circle cx="235" cy="170" r="2" fill="${INK}" stroke="none"/>` +
+  `<path d="M397 129.4L417 125.2" stroke="#2e9e5b" stroke-width="4" stroke-linecap="round"/><path d="M432 122L452 117.8" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round"/>` +
+  CO(264, 128, 232, 62, 'camera · 120 fps, 130° fisheye', -1) + CO(186, 176, 112, 150, 'dart blaster', -1) + CO(235, 244, 124, 240, 'pan servo', -1) +
+  CO(345, 157, 372, 200, 'laser · ESP32', 1) + CO(272, 190, 372, 226, 'tilt servo', 1) + CO(300, 250, 372, 252, '3D-printed base', 1) +
+  Tm(20, 288, 'TURRET · SIDE VIEW')),
+ arc: () => SV(
+  GR(40, 440, 262) +
+  `<rect x="136" y="214" width="28" height="14" fill="#fff"/><rect x="316" y="214" width="28" height="14" fill="#fff"/>` +
+  `<circle cx="150" cy="240" r="22" fill="#fff"/><circle cx="150" cy="240" r="7"/><circle cx="330" cy="240" r="22" fill="#fff"/><circle cx="330" cy="240" r="7"/>` +
+  `<rect x="108" y="186" width="264" height="32" rx="4" fill="#fff"/><rect x="196" y="193" width="88" height="18" stroke-dasharray="3 2"/>` +
+  `<rect x="214" y="164" width="52" height="22" fill="#fff"/><rect x="196" y="122" width="78" height="42" rx="7" fill="#fff"/><rect x="274" y="134" width="92" height="12" rx="2" fill="#fff"/>` +
+  `<rect x="208" y="108" width="34" height="14" rx="2" fill="#fff"/><circle cx="242" cy="115" r="4" fill="#fff"/>` +
+  CO(222, 108, 182, 68, 'camera · vision aiming', -1) + CO(240, 175, 124, 150, 'gimbal · joint limits', -1) + CO(150, 240, 96, 236, 'drivetrain', -1) +
+  CO(358, 140, 372, 104, 'barrel', 1) + CO(282, 202, 372, 176, 'Jetson AGX Orin', 1) +
+  Tm(20, 288, 'SENTRY · SIDE VIEW (GAZEBO MODEL)')),
+ arm: () => SV(
+  GR(30, 450, 262) + `<rect x="92" y="240" width="56" height="22" rx="3" fill="#fff"/>` +
+  LK('120,236 120,220 204,132 298,164 320,186') +
+  `<path d="M326 204L322 234M338 204L344 234" stroke-width="2.4"/><rect x="320" y="234" width="26" height="28" fill="#fff"/>` +
+  `<rect x="300" y="188" width="14" height="10" stroke="${AC}" fill="#fff"/>` +
+  joint(120, 236, 'J1', -26, 4) + joint(120, 220, 'J2', -26, -2) + joint(204, 132, 'J3') + joint(298, 164, 'J4') + joint(320, 186, 'J5', 10, -10) + joint(332, 198, 'J6', 12, 4) +
+  CO(160, 178, 104, 150, 'six servos, J1–J6', -1) + CO(250, 148, 280, 96, '3D-printed links', 1) +
+  CO(314, 193, 384, 168, 'wrist camera', 1) + CO(344, 226, 384, 206, 'gripper', 1) + CO(346, 252, 384, 244, 'block', 1) +
+  Tm(20, 288, 'SO-101 ARM · SIDE VIEW')),
+ glove: () => SV(
+  `<g transform="translate(20 22)"><path d="M150 236 L150 156 Q140 146 140 126 L140 76 Q140 64 152 64 Q164 64 164 76 L164 116 L168 116 L168 56 Q168 44 180 44 Q192 44 192 56 L192 112 L196 112 L196 52 Q196 40 208 40 Q220 40 220 52 L220 114 L224 114 L224 66 Q224 54 236 54 Q248 54 248 66 L248 144 Q248 154 262 134 L276 116 Q286 104 296 112 Q304 120 296 132 L262 190 Q246 214 240 236" fill="#fff"/>` +
+  `<path d="M152 78L180 150M180 58L192 150M208 54L206 150M236 68L218 150" stroke="${MU}" stroke-width=".8" stroke-dasharray="2 2"/>` +
+  [[152, 72], [180, 52], [208, 48], [236, 62]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="${AC}"/>`).join('') +
+  `<rect x="172" y="150" width="56" height="38" fill="#fff"/><rect x="182" y="157" width="20" height="13"/><rect x="208" y="170" width="12" height="10" stroke="${AC}"/></g>` +
+  CO(256, 84, 316, 58, 'capacitive touch pads', 1) + CO(212, 186, 120, 170, 'ESP32', -1) + CO(234, 198, 120, 214, 'MPU-6050 IMU', -1) + CO(248, 206, 316, 236, 'BLE to computer', 1) +
+  Tm(20, 288, 'GLOVE · TOP VIEW')),
+ droid: () => SV(
+  GR(40, 440, 262) +
+  `<circle cx="230" cy="198" r="62" fill="#fff"/><circle cx="230" cy="198" r="46" stroke="${MU}" stroke-dasharray="4 3"/>` +
+  `<rect x="198" y="164" width="64" height="22" stroke-dasharray="3 2"/><rect x="198" y="192" width="64" height="14" stroke-dasharray="3 2"/><rect x="208" y="214" width="44" height="18" stroke-dasharray="3 2"/>` +
+  `<path d="M222 136Q226 122 236 112M240 137Q244 124 252 114"/>` +
+  `<path d="M200 106L286 84Q298 82 298 94L300 112Q300 120 290 120L206 122Q198 122 198 114Z" fill="#fff"/><circle cx="282" cy="101" r="7" fill="#fff" stroke="${AC}"/>` +
+  `<path d="M220 108h16M220 113h16" stroke="${MU}"/><path d="M212 104L198 68M222 101L214 62"/>` +
+  CO(282, 101, 340, 64, 'USB camera', 1) + CO(228, 110, 150, 78, 'microphone board', -1) + CO(230, 175, 130, 150, 'Raspberry Pi 5', -1) +
+  CO(230, 199, 130, 194, 'custom PCB · KiCad', -1) + CO(252, 223, 330, 238, 'gearmotors', 1) +
+  Tm(20, 288, 'D-O DROID · SIDE VIEW · IN PROGRESS')),
+ stats: () => SV(
+  `<rect x="176" y="18" width="128" height="266" rx="18" fill="#fff"/><rect x="186" y="36" width="108" height="230" rx="4"/>` + Ln('224,27 256,27') +
+  `<rect x="194" y="44" width="92" height="16" fill="#fff"/><rect x="258" y="47" width="22" height="10" rx="5" stroke="${AC}"/>` +
+  [0, 1, 2].map(r => [0, 1, 2].map(c => r * 3 + c < 7 ? `<rect x="${194 + c * 32}" y="${68 + r * 28}" width="28" height="22" fill="#fff"/>` : '').join('')).join('') +
+  ['#f4c7c3', '#f7d8bd', '#f5e7b0', '#cfe8cf', '#c9daf5'].map((f, i) => `<rect x="${194 + i * 19}" y="160" width="16" height="18" fill="${f}"/>` + Tm(202 + i * 19, 172, String(i), mid)).join('') +
+  `<rect x="194" y="190" width="92" height="18"/>` + Tm(240, 202, 'undo', mid) + `<rect x="194" y="216" width="42" height="10" rx="5"/><rect x="240" y="216" width="42" height="10" rx="5"/>` +
+  CO(194, 90, 120, 90, 'tap a player', -1) + CO(194, 169, 120, 169, 'grade 0–4', -1) + CO(269, 52, 324, 40, 'syncs to Google Sheets', 1) +
+  CO(286, 199, 324, 199, 'undo last', 1) + CO(282, 221, 324, 240, 'queues if Wi-Fi drops', 1) +
+  Tm(20, 288, 'PHONE · FRONT VIEW'))
+};
+const CAP = { turret: 'Side view: pan-tilt, dart blaster, camera and laser.', arc: 'Side view of the Sentry as modeled in Gazebo.', arm: 'Side view of the SO-101 arm picking up the block.', glove: 'Top view of the glove.', droid: 'Side view of the D-O droid. In progress.', stats: 'Front view of the app on a phone.' };
+const capOf = p => CAP[p.id] + (p.video ? ' Hover the drawing to play the video.' : p.demo ? ' Hover the drawing to try the app.' : '');
+let filter = 'All';
+const card = p => {
+ const feat = p.featured && filter === 'All', n = P.indexOf(p) + 1;
+ return `<a class="pj${feat ? ' feat' : ''}" href="#${p.id}" data-id="${p.id}" aria-label="Open ${p.title}">
+  <figure><div class="pm">${SCH[p.id]()}${p.wip ? '<span class="wip">In progress</span>' : ''}</div><figcaption><b>Figure 2-${n}.</b> ${capOf(p)}</figcaption></figure>
+  <div class="txt"><p class="w">${p.when}</p><h3>${p.title}</h3><p class="s">${p.short}</p>${feat ? ecTable() : ''}<p class="tg">${p.tags.join(' · ')}</p><span class="more">Read more ${ico('arrow')}</span></div>
+ </a>`;
+};
+const fk = $('#fk'), grid = $('#grid');
+fk.innerHTML = FILTERS.map(f => `<button type="button" data-f="${f}" aria-pressed="false">${f}</button>`).join('');
+const render = () => { grid.innerHTML = filterProjects(filter).map(card).join(''); fk.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter)); };
+fk.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filter = b.dataset.f; closePeek(); render(); } });
+
+/* hover pop-out: a larger copy of the card, shaped to its video (mouse only; phones keep the schematic) */
+let peekEl = null, peekCard = null, peekTimer = 0, statsFrame = null;
+const peekSrc = p => p.demo ? 'stats' : (p.video || '');
+const closePeek = () => {
+ clearTimeout(peekTimer); peekTimer = 0;
+ if (!peekEl) return;
+ const el = peekEl, v = el.querySelector('video'); peekEl = null; peekCard = null;
+ if (v) v.pause();
+ el.classList.remove('on');
+ setTimeout(() => el.remove(), 220);
+};
+const openPeek = c => {
+ const p = projectById(c.closest('.pj').dataset.id), src = p && peekSrc(p);
+ if (!p || !src || !c.isConnected) return;
+ closePeek();
+ const r = c.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, m = 12, k = r.width > 700 ? 1.08 : 1.45;
+ const a = p.aspect || 16 / 9, row = a < 1;
+ const el = document.createElement('div');
+ el.className = 'peek' + (row ? ' row' : ''); el.setAttribute('aria-hidden', 'true');
+ el.innerHTML = `<div class="pv"></div><div class="pb"><span class="w">${p.when}</span><h3>${p.title}</h3><p>${p.short}</p><span class="more">Read more ${ico('arrow')}</span></div>`;
+ const pv = el.querySelector('.pv');
+ if (src === 'stats') {
+  statsFrame = statsFrame || Object.assign(document.createElement('iframe'), { src: SITE.statsDemo, title: 'Stats app home screen', tabIndex: -1 });
+  pv.appendChild(statsFrame);
  } else {
- const want = autoPos(clock);
- let ax = DRONE_WN * DRONE_WN * (want.x - tgt.x) - 2 * DRONE_WN * vel.x, ay = DRONE_WN * DRONE_WN * (want.y - tgt.y) - 2 * DRONE_WN * vel.y;
- const am = Math.hypot(ax, ay); if (am > DRONE_ACC) { ax *= DRONE_ACC / am; ay *= DRONE_ACC / am; }
- vel.x += ax * dt; vel.y += ay * dt; tgt.x += vel.x * dt; tgt.y += vel.y * dt;
+  const v = Object.assign(document.createElement('video'), { src, poster: posterOf(src), muted: true, loop: true, playsInline: true, autoplay: true });
+  v.setAttribute('muted', ''); pv.appendChild(v);
+  const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
  }
- hist.push({ t: clock, x: tgt.x, y: tgt.y });                        // the camera sees this LATENCY later
- // camera frames at CAM_HZ; each one runs the same update as Predictive.update: predict, gate, correct, then a new goal
- while (hist.length && hist[0].t <= clock - LATENCY) {
-  const m = hist.shift(); if (m.t - lastCap < 1 / CAM_HZ - 1e-6) continue; lastCap = m.t; meas = m;
-  const mp = m.x * k, mt = -m.y * k;                                  // pixel -> (pan, tilt) degrees
-  if (!kp) { kp = new KF1(mp); kt = new KF1(mt); misses = 0; seenN = 0; if (!head) { head = { p: mp, t: mt }; sv = { p: 0, t: 0 }; } }
-  kp.predictTo(m.t); kt.predictTo(m.t);
-  if (seenN >= STEADY_N && Math.hypot(mp - kp.x[0], mt - kt.x[0]) > GATE) {       // a jump the drone can't make: reject it
-   misses++; kp.x[1] *= COAST_DAMP; kt.x[1] *= COAST_DAMP;
-   if (misses > GIVE_UP) kp = null;                                   // lost it: pick it up again next frame
-   continue;
-  }
-  misses = 0; kp.correct(mp); kt.correct(mt); seenN++;
-  // darts also lead by their flight time, faded out on a slow target (turret_track.py)
-  const pv0 = piv(), flight = Math.hypot(m.x - pv0.x, m.y - pv0.y) / DART_V;
-  const rate = Math.hypot(kp.x[1], kt.x[1]), w = Math.min(1, Math.max(0, (rate - LEAD_FADE[0]) / (LEAD_FADE[1] - LEAD_FADE[0])));
-  const lead = (LEAD + flight) * w; leadMs = predict ? Math.round(lead * 1000) : 0; aimFl = flight * w; leadS = lead;
-  holdGoal = Math.max(Math.abs(kp.x[1]), Math.abs(kt.x[1])) > RUNAWAY;
-  if (!predict) goal = { p: mp, t: mt };
-  else if (Math.max(Math.abs(kp.x[1]), Math.abs(kt.x[1])) <= RUNAWAY) goal = { p: kp.at(clock + lead), t: kt.at(clock + lead) };
+ document.body.appendChild(el);
+ let W, H;
+ if (row) {
+  const mh = Math.min(Math.max(r.height * k, 440), vh - 2 * m), mw = mh * a;
+  const tw = Math.max(280, Math.min(380, r.width * k - mw));
+  W = Math.min(mw + tw, vw - 2 * m);
+  pv.style.cssText = `width:${mw}px;height:${mh}px`; el.style.width = W + 'px'; H = mh;
+ } else {
+  W = Math.min(r.width * k, vw - 2 * m);
+  pv.style.cssText = `width:${W}px;height:${W / a}px`; el.style.width = W + 'px';
+  H = el.offsetHeight;
+  if (H > vh - 2 * m) { const s2 = (vh - 2 * m - (H - W / a)) / (W / a); W *= s2; pv.style.cssText = `width:${W}px;height:${W / a}px`; el.style.width = W + 'px'; H = el.offsetHeight; }
  }
- if (!head || !goal || !kp) return 99;
- // between camera frames the filter's own extrapolation keeps the goal moving, so the servo never sees a step
- if (predict && !holdGoal) goal = { p: kp.at(clock + leadS), t: kt.at(clock + leadS) };
- // what's drawn: the camera box, the lead mark and the aim, eased over ~30 ms so nothing ticks at the camera rate
- const seen = predict ? { x: kp.at(clock - LATENCY) / k, y: -kt.at(clock - LATENCY) / k } : { x: meas.x, y: meas.y };
- const show = { mx: seen.x, my: seen.y, gx: goal.p / k, gy: -goal.t / k };
- if (!disp || Math.hypot(disp.mx - show.mx, disp.my - show.my) > 400) disp = { ...show, ax: head.p / k, ay: -head.t / k };
- const ea = 1 - Math.exp(-dt / .03);
- disp.mx += (show.mx - disp.mx) * ea; disp.my += (show.my - disp.my) * ea;
- // the lead mark, drawn for looks: where the drone is now plus a heavily smoothed velocity times a smoothed lead,
- // then a critically damped spring on top, so it glides instead of twitching with every camera frame
- if (!disp.sv) disp.sv = { vx: 0, vy: 0, l: leadS, px: kp.at(clock) / k, py: -kt.at(clock) / k, gvx: 0, gvy: 0 };
- const S = disp.sv, ev = 1 - Math.exp(-dt / .08), ep = 1 - Math.exp(-dt / .02);
- S.vx += (kp.x[1] / k - S.vx) * ev; S.vy += (-kt.x[1] / k - S.vy) * ev; S.l += ((predict ? leadS : 0) - S.l) * ev;
- S.px += (kp.at(clock) / k - S.px) * ep; S.py += (-kt.at(clock) / k - S.py) * ep;
- const wx = S.px + S.vx * S.l, wy = S.py + S.vy * S.l, WN = 28;
- for (let n = Math.ceil(dt * 240), h = dt / n, i = 0; i < n; i++) {
-  S.gvx += (WN * WN * (wx - disp.gx) + 2 * WN * (S.vx - S.gvx)) * h; S.gvy += (WN * WN * (wy - disp.gy) + 2 * WN * (S.vy - S.gvy)) * h;
-  disp.gx += S.gvx * h; disp.gy += S.gvy * h;
- }
- // servo in position mode: accelerates at most SERVO_A, tops out at SERVO_V and brakes to stop on the goal, so no jolts
- for (const a of ['p', 't']) {
-  const e = goal[a] - head[a], vd = Math.sign(e) * Math.min(SERVO_V, Math.sqrt(1.6 * SERVO_A * Math.abs(e)), Math.abs(e) / .02);
-  sv[a] += Math.max(-SERVO_A * dt, Math.min(SERVO_A * dt, vd - sv[a])); head[a] += sv[a] * dt;
- }
- const eh = 1 - Math.exp(-dt / .015); disp.ax += (head.p / k - disp.ax) * eh; disp.ay += (-head.t / k - disp.ay) * eh;
- // fire rule (turret_hud.py FireControl)
- // aim error: where the muzzle points vs where the drone will be when a dart gets there
- const mpP = predict ? kp.at(clock + aimFl) : tgt.x * k, mpT = predict ? kt.at(clock + aimFl) : -tgt.y * k;
- const err = Math.hypot(head.p - mpP, head.t - mpT);
- const half = 24 * k, lockDeg = Math.max(.3, LOCK_K * half), fireDeg = Math.max(.15, FIRE_K * half);
- if (err > lockDeg) { lockSince = null; holdMs = 0; state = 'TRACK'; }
- else {
-  if (lockSince === null) lockSince = clock;
-  holdMs = 1000 * (clock - lockSince);
-  const ready = holdMs >= HOLD_MS && err <= fireDeg && seenN >= STEADY_N;
-  state = ready && armed ? 'FIRE' : 'LOCK';
- }
- // the blaster: 7 darts a second while in FIRE, aimed where the turret points
- const pv = piv(), aimX = head.p / k, aimY = -head.t / k, ang = Math.atan2(aimY - pv.y, aimX - pv.x);
- if (state === 'FIRE') {
-  fireT += dt;
-  while (fireT >= 1 / RATE) {
-   fireT -= 1 / RATE; shots++;
-   const sx = pv.x + Math.cos(ang) * 58, sy = pv.y + Math.sin(ang) * 58, dist = Math.hypot(aimX - sx, aimY - sy);
-   darts.push({ x: sx, y: sy, vx: Math.cos(ang) * DART_V, vy: Math.sin(ang) * DART_V, left: dist / DART_V });
-  }
- } else fireT = 1 / RATE;                       // first dart goes the moment it can fire
- for (const d of darts) {
-  d.x += d.vx * dt; d.y += d.vy * dt; d.left -= dt;
-  if (d.left <= 0) {
-   d.done = true; d.x += d.vx * d.left; d.y += d.vy * d.left;          // land exactly where it arrives
-   const hit = Math.hypot(d.x - tgt.x, d.y - tgt.y) < 26;
-   if (hit) hits++;
-   bursts.push({ x: d.x, y: d.y, age: 0, hit });
-  }
- }
- darts = darts.filter(d => !d.done);
- for (const b of bursts) b.age += dt;
- bursts = bursts.filter(b => b.age < .35);
- vxs = vel.x;
- spin += dt * 60;
- return err;
+ if (src === 'stats') statsFrame.style.transform = `translateX(-50%) scale(${parseFloat(pv.style.height) / 780})`;
+ const L = Math.max(m, Math.min(vw - W - m, r.left + r.width / 2 - W / 2));
+ const Tp = Math.max(m, Math.min(vh - H - m, r.top + r.height / 2 - H / 2));
+ el.style.left = L + 'px'; el.style.top = Tp + 'px';
+ if (!REDUCED) el.style.transform = `translate(${r.left - L}px,${r.top - Tp}px) scale(${r.width / W},${r.height / H})`;
+ el.getBoundingClientRect();
+ el.classList.add('on'); el.style.transform = 'none';
+ peekEl = el; peekCard = c;
+ el.addEventListener('click', () => { location.hash = p.id; closePeek(); });
 };
+const within = (x, y, b) => b && x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+ grid.addEventListener('mouseover', e => {
+  const c = e.target.closest('.pm'); if (!c || c === peekCard || c.contains(e.relatedTarget)) return;
+  clearTimeout(peekTimer); peekTimer = setTimeout(() => openPeek(c), 160);
+ });
+ grid.addEventListener('mouseout', e => { const c = e.target.closest('.pm'); if (c && !c.contains(e.relatedTarget) && !peekEl) { clearTimeout(peekTimer); peekTimer = 0; } });
+ document.addEventListener('mousemove', e => {
+  if (!peekEl) return;
+  if (!within(e.clientX, e.clientY, peekEl.getBoundingClientRect()) && !within(e.clientX, e.clientY, peekCard && peekCard.getBoundingClientRect())) closePeek();
+ });
+ addEventListener('scroll', closePeek, { passive: true });
+ addEventListener('resize', closePeek);
+ addEventListener('hashchange', closePeek);
+ document.addEventListener('keydown', e => { if (e.key === 'Escape') closePeek(); });
+}
+render();
 
-/* drawing */
-const C = { w: '#f2f2f2', m: '#6a6a6a', d: '#2b2b2b', f: '#141414', c: '#9b5cf6', o: '#ff4545' };
-const col = () => state === 'FIRE' ? C.o : state === 'LOCK' ? C.c : C.w;
-const mono = (s, x, y, size, color, align = 'left') => { cx.font = `500 ${size}px "JetBrains Mono", ui-monospace, monospace`; cx.fillStyle = color; cx.textAlign = align; cx.fillText(s, x, y); };
-const drawDrone = (x, y) => {                   // a small quadcopter with prop guards, like the Tello
- const roll = Math.max(-.35, Math.min(.35, vxs * .0005));
- cx.save(); cx.translate(x, y); cx.rotate(roll);
- const arms = [[-19, -15], [19, -15], [-19, 15], [19, 15]];
- cx.strokeStyle = C.w; cx.lineWidth = 2.2; cx.lineCap = 'round';
- cx.beginPath(); for (const [a, b] of arms) { cx.moveTo(a * .35, b * .35); cx.lineTo(a, b); } cx.stroke();
- arms.forEach(([a, b], i) => {
-  cx.fillStyle = 'rgba(255,255,255,.07)'; cx.beginPath(); cx.arc(a, b, 11, 0, 7); cx.fill();
-  cx.strokeStyle = C.w; cx.lineWidth = 1.4; cx.beginPath(); cx.arc(a, b, 12.5, 0, 7); cx.stroke();
-  const r = (i % 2 ? -1 : 1) * spin + i;
-  cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.lineWidth = 1.6; cx.beginPath();
-  cx.moveTo(a + Math.cos(r) * 10, b + Math.sin(r) * 10); cx.lineTo(a - Math.cos(r) * 10, b - Math.sin(r) * 10); cx.stroke();
-  cx.fillStyle = C.w; cx.beginPath(); cx.arc(a, b, 2, 0, 7); cx.fill();
- });
- cx.fillStyle = '#000'; cx.strokeStyle = C.w; cx.lineWidth = 1.6;
- cx.beginPath(); cx.roundRect ? cx.roundRect(-10, -13, 20, 26, 6) : cx.rect(-10, -13, 20, 26); cx.fill(); cx.stroke();
- cx.fillStyle = C.c; cx.beginPath(); cx.arc(0, -9, 2.6, 0, 7); cx.fill();
- cx.fillStyle = state === 'FIRE' ? C.o : C.m; cx.beginPath(); cx.arc(0, 6, 1.6, 0, 7); cx.fill();
- cx.restore(); cx.lineCap = 'butt';
+/* experience, skills */
+$('#xp tbody').innerHTML = EXP.map(x => `<tr><td>${x.when}${x.now ? '<br><span class="now">Current</span>' : ''}</td><td><b>${x.title}</b><span class="r">${x.sub}</span></td><td>${x.text}${x.link ? `<br><a href="#${x.link}">Read the RoboMaster write-up →</a>` : ''}</td></tr>`).join('');
+$('#sk tbody').innerHTML = SK.map(([a, t, i]) => `<tr><td><span class="ai">${ico(i)}${a}</span></td><td>${t}</td></tr>`).join('');
+
+/* about */
+$('#facts').innerHTML = FACTS.map(([, h, t], i) => `<li><span>${i + 1}.</span><div><b>${h}</b><p>${t}</p></div></li>`).join('');
+$('#contact').innerHTML = LINKS.map(l => `<a href="${l.href}"${ext(l.href)}>${ico(l.kind)}${l.label}</a>`).join('');
+
+/* write-ups */
+const dlg = $('#dlg');
+const open = (p, { prev, next }) => {
+ const g0 = p.gallery[0], rest = p.gallery.slice(1);
+ let top;
+ if (p.demo) top = `<div class="d-m demo"><div class="phone"><iframe src="${SITE.statsDemo}" title="Live demo of the volleyball stats app" loading="lazy"></iframe></div></div><figcaption><b>Figure 1.</b> Live demo · tap a player, then a grade · nothing is sent anywhere.</figcaption>`;
+ else if (g0) top = `<div class="d-m${g0.tall ? ' tall' : ''}">${mediaTag(g0, { auto: true })}</div><figcaption><b>Figure 1. ${g0.label}.</b> ${g0.note || ''}</figcaption>`;
+ else top = `<div class="d-m art">${SCH[p.id]()}</div><figcaption><b>Figure 1.</b> ${CAP[p.id]} No media yet.</figcaption>`;
+ const two = rest.filter(g => g.wide).length * 2 > rest.length;
+ const stats = p.id === 'turret' ? ecTable() : p.stats.length ? `<table class="ect stack"><caption><b>Table 1.</b> Characteristics</caption><thead><tr><th>Parameter</th><th class="v">Value</th></tr></thead><tbody>${p.stats.map(([v, l]) => `<tr><td>${l.charAt(0).toUpperCase() + l.slice(1)}</td><td class="v">${v}</td></tr>`).join('')}</tbody></table>` : '';
+ dlg.innerHTML = `
+  <div class="d-band"><div><p class="w">${p.when}</p><h2 id="d-title">${p.title}</h2></div><button type="button" class="d-x" id="d-x">Close ${ico('x')}</button></div>
+  <div class="d-in">
+   <p class="lead">${p.short}</p>
+   <figure class="d-fig">${top}</figure>
+   ${stats}
+   <h3 class="ss">Description</h3>
+   <ul class="desc">${p.bullets.map(([h, t]) => `<li><b>${h}.</b> ${t}</li>`).join('')}</ul>
+   ${rest.length ? `<div class="gal"><h3 class="ss">The process</h3><div class="g${two ? ' two' : ''}">${rest.map((g, i) => `<figure class="${g.wide ? 'wide' : ''}"><div class="gb">${mediaTag(g)}</div><figcaption><b>Figure ${i + 2}. ${g.label}.</b> ${g.note || ''}</figcaption></figure>`).join('')}</div></div>` : ''}
+   <div class="notes2"><div><h4>What I learned</h4><p>${p.learned}</p></div>${p.next ? `<div><h4>Next</h4><p>${p.next}</p></div>` : ''}</div>
+   <p class="tools"><b>Tools:</b> ${p.tools}</p>
+   ${p.code ? `<a class="btn" href="${p.code}" target="_blank" rel="noopener">${ico('github')}See the code</a>` : ''}
+   <nav class="pgr" aria-label="More projects"><a href="#${prev.id}">← ${prev.title}</a><a href="#${next.id}">${next.title} →</a></nav>
+  </div>`;
+ $('#d-x').addEventListener('click', () => router.close());
+ if (!dlg.open) { try { dlg.showModal(); } catch (_) { dlg.setAttribute('open', ''); } }
+ dlg.scrollTop = 0;
 };
-const frame = err => {
- cx.clearRect(0, 0, W, H);
- const cxp = W / 2, cyp = H / 2, R = Math.hypot(W, H) / 2;
- // faint camera field: range rings and centre lines
- cx.strokeStyle = C.f; cx.lineWidth = 1;
- for (const f of [.22, .44, .66, .88]) { cx.beginPath(); cx.ellipse(cxp, cyp, R * f, R * f * .62, 0, 0, 7); cx.stroke(); }
- cx.beginPath(); cx.moveTo(0, cyp); cx.lineTo(W, cyp); cx.moveTo(cxp, 0); cx.lineTo(cxp, H); cx.stroke();
- if (!head) return;
- const aim = disp ? { x: disp.ax, y: disp.ay } : { x: head.p / k, y: -head.t / k }, sc = col();
- const mk = disp ? { x: disp.mx, y: disp.my } : meas;
- // pan tape (top)
- const ty = 92; cx.strokeStyle = C.d; cx.beginPath(); cx.moveTo(W * .2, ty); cx.lineTo(W * .8, ty); cx.stroke();
- const span = W * .3, base = head.p;
- for (let d = Math.ceil((base - span * k) / 5) * 5; d <= base + span * k; d += 5) {
-  const x = W / 2 + (d - base) / k; if (x < W * .2 || x > W * .8) continue;
-  const big = d % 10 === 0; cx.strokeStyle = big ? C.m : C.d; cx.beginPath(); cx.moveTo(x, ty); cx.lineTo(x, ty + (big ? 8 : 4)); cx.stroke();
-  if (big) mono(`${d > 0 ? '+' : ''}${d}`, x, ty + 22, 10, C.m, 'center');
- }
- cx.fillStyle = C.w; cx.beginPath(); cx.moveTo(W / 2, ty - 1); cx.lineTo(W / 2 - 5, ty - 9); cx.lineTo(W / 2 + 5, ty - 9); cx.fill();
- mono(`PAN ${head.p >= 0 ? '+' : ''}${head.p.toFixed(1)}°`, W * .2, ty - 10, 10, C.m);
- mono(`TILT ${head.t >= 0 ? '+' : ''}${head.t.toFixed(1)}°`, W * .8, ty - 10, 10, C.m, 'right');
- // state ladder + hold bar
- const sw = 76, sx = W / 2 - sw * 2, sy = 128, idx = STATES.indexOf(state);
- STATES.forEach((s, i) => {
-  const x = sx + i * sw, here = i === idx;
-  cx.strokeStyle = here ? sc : C.d; cx.strokeRect(x + .5, sy + .5, sw - 4, 22);
-  if (here) { cx.fillStyle = sc; cx.fillRect(x + .5, sy + .5, sw - 4, 22); }
-  mono(s, x + (sw - 4) / 2, sy + 15, 10, here ? '#000' : (i < idx ? C.w : C.m), 'center');
- });
- const frac = (state === 'LOCK' || state === 'FIRE') ? Math.min(1, holdMs / HOLD_MS) : 0;
- cx.fillStyle = C.d; cx.fillRect(sx, sy + 28, sw * 4 - 4, 2); cx.fillStyle = C.c; cx.fillRect(sx, sy + 28, (sw * 4 - 4) * frac, 2);
- mono(`ERR ${err.toFixed(2)}°   LEAD ${predict ? leadMs : 0} MS   LATENCY ${LATENCY * 1000} MS   ${RATE} DARTS/S   HITS ${hits}/${shots}`, W / 2, sy + 50, 10, C.m, 'center');
- // where the camera last saw it (diamond) and the lead mark
- cx.strokeStyle = sc; cx.lineWidth = 1.4; cx.beginPath();
- cx.moveTo(mk.x, mk.y - 34); cx.lineTo(mk.x + 34, mk.y); cx.lineTo(mk.x, mk.y + 34); cx.lineTo(mk.x - 34, mk.y); cx.closePath(); cx.stroke();
- if (predict && disp) { const gx = disp.gx, gy = disp.gy; cx.strokeStyle = C.m; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(gx - 5, gy); cx.lineTo(gx + 5, gy); cx.moveTo(gx, gy - 5); cx.lineTo(gx, gy + 5); cx.stroke(); }
- drawDrone(tgt.x, tgt.y);
- // turret
- const pv = piv(), ang = Math.atan2(aim.y - pv.y, aim.x - pv.x);
- const tip = { x: pv.x + Math.cos(ang) * 58, y: pv.y + Math.sin(ang) * 58 };
- cx.save(); cx.strokeStyle = 'rgba(255,69,69,.16)'; cx.lineWidth = 1;          // laser: always on, very dim
- cx.beginPath(); cx.moveTo(tip.x, tip.y); cx.lineTo(aim.x, aim.y); cx.stroke();
- cx.fillStyle = 'rgba(255,69,69,.45)'; cx.beginPath(); cx.arc(aim.x, aim.y, 1.8, 0, 7); cx.fill(); cx.restore();
- for (const d of darts) {                                                           // darts in flight
-  const u = 1 / DART_V, tx = d.x - d.vx * u * 26, ty = d.y - d.vy * u * 26;
-  const g = cx.createLinearGradient(tx, ty, d.x, d.y); g.addColorStop(0, 'rgba(255,69,69,0)'); g.addColorStop(1, C.o);
-  cx.strokeStyle = g; cx.lineWidth = 2.2; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(d.x, d.y); cx.stroke(); cx.lineCap = 'butt';
- }
- for (const b of bursts) {                                                          // impacts
-  const f = b.age / .35; cx.strokeStyle = b.hit ? `rgba(255,69,69,${1 - f})` : `rgba(140,140,140,${.6 * (1 - f)})`;
-  cx.lineWidth = 1.4; cx.beginPath(); cx.arc(b.x, b.y, 4 + f * (b.hit ? 22 : 10), 0, 7); cx.stroke();
- }
- cx.strokeStyle = C.w; cx.lineWidth = 1.5; cx.lineJoin = 'round';
- cx.beginPath(); cx.moveTo(pv.x - 70, H - 8); cx.lineTo(pv.x + 70, H - 8); cx.stroke();
- cx.beginPath(); cx.moveTo(pv.x - 48, H - 8); cx.lineTo(pv.x - 48, pv.y + 34); cx.lineTo(pv.x + 48, pv.y + 34); cx.lineTo(pv.x + 48, H - 8); cx.stroke();
- cx.beginPath(); cx.moveTo(pv.x - 30, pv.y + 34); cx.lineTo(pv.x - 18, pv.y + 2); cx.lineTo(pv.x + 18, pv.y + 2); cx.lineTo(pv.x + 30, pv.y + 34); cx.stroke();
- cx.save(); cx.translate(pv.x, pv.y); cx.rotate(ang);
- cx.fillStyle = '#000'; cx.beginPath(); cx.roundRect ? cx.roundRect(-24, -15, 48, 30, 6) : cx.rect(-24, -15, 48, 30); cx.fill(); cx.stroke();
- cx.beginPath(); cx.roundRect ? cx.roundRect(24, -5, 34, 10, 2) : cx.rect(24, -5, 34, 10); cx.stroke();
- cx.strokeStyle = sc; cx.beginPath(); cx.arc(-8, 0, 6, 0, 7); cx.stroke();
- cx.restore();
- cx.fillStyle = sc; cx.beginPath(); cx.arc(pv.x, pv.y, 2.5, 0, 7); cx.fill();
- // aim reticle
- cx.strokeStyle = sc; cx.lineWidth = 1.3; cx.beginPath(); cx.arc(aim.x, aim.y, 20, 0, 7);
- for (const [a, b, c2, d] of [[-32, 0, -24, 0], [24, 0, 32, 0], [0, -32, 0, -24], [0, 24, 0, 32]]) { cx.moveTo(aim.x + a, aim.y + b); cx.lineTo(aim.x + c2, aim.y + d); }
+const close = () => { dlg.querySelectorAll('video').forEach(v => v.pause()); if (dlg.open) dlg.close(); };
+const router = projectRouter({ open, close });
+dlg.addEventListener('click', e => { if (e.target === dlg) router.close(); });
+dlg.addEventListener('cancel', e => { e.preventDefault(); router.close(); });
+
+/* active section in the top bar */
+const navA = $$('#nl a[href^="#"]');
+const navIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+NAV.forEach(n => { const el = document.getElementById(n.id); if (el) navIO.observe(el); });
+
+/* ===================================================================
+   FIGURE 1: the turret demo. The drone
+   follows the cursor while it's over the figure, servos run fast unless
+   Real servo is checked.
+   =================================================================== */
+const FAST = { SERVO_A: 24000, SERVO_V: 1400, GATE: 30, GIVE_UP: 6, RUNAWAY: 600 };
+const REAL = { SERVO_A: 2232, SERVO_V: 220, GATE: 8, GIVE_UP: 30, RUNAWAY: 300 };
+const kServo = $('#k-servo');
+let realServo = false;
+const setServo = v => { realServo = !!v; Object.assign(TURRET, realServo ? REAL : FAST); kServo.setAttribute('aria-pressed', realServo); };
+setServo(false);
+kServo.addEventListener('click', () => setServo(!realServo));
+Object.defineProperty(TurretSim.prototype, 'following', { configurable: true, get() { return !this.autoFly && !!this.inside; } });
+
+const K = { ink: '#141414', mute: '#9a9a9a', grid: '#f1f1ef', axis: '#e0e0dc', acc: '#6d3fe0', fire: '#e5372b', paper: '#fff' };
+const pal = { ink: K.ink, fill: K.paper, mute: K.mute, lock: K.acc, fire: K.fire, green: '#2e9e5b', purple: '#8b5cf6', guard: 'rgba(109,63,224,.05)', prop: 'rgba(20,20,20,.45)', lw: 1.6, miss: 'rgba(20,20,20,.3)' };
+const box = (W, H) => ({ x0: W * .14, x1: W * .86, y0: H * .14, y1: H * .6 });
+const autoPos = (t, W, H) => { const b = box(W, H), mx = (b.x0 + b.x1) / 2, my = (b.y0 + b.y1) / 2, ax = (b.x1 - b.x0) / 2, ay = (b.y1 - b.y0) / 2;
+ return { x: mx + ax * (.8 * Math.sin(t * .7) + .2 * Math.sin(t * 1.9)), y: my + ay * Math.sin(t * 1.15 + .8) }; };
+const pivot = (W, H) => ({ x: W * .5, y: H - 44 });
+let trk = null, trkT = 0;
+const tracked = s => {
+ if (!s.kp) return null;
+ const k = s.k, e = s.predict ? { x: s.kp.at(s.clock) / k, y: -s.kt.at(s.clock) / k } : { x: s.meas.x, y: s.meas.y };
+ const dt = Math.max(0, s.clock - trkT); trkT = s.clock;
+ if (!trk || Math.hypot(trk.x - e.x, trk.y - e.y) > 300) trk = { x: e.x, y: e.y };
+ else { const f = 1 - Math.exp(-dt / .012); trk.x += (e.x - trk.x) * f; trk.y += (e.y - trk.y) * f; }
+ return trk;
+};
+const sCol = s => s.state === 'FIRE' ? K.fire : s.state === 'LOCK' ? K.acc : K.ink;
+const draw = (cx, s, W, H) => {
+ const step = 10 / s.k, ox = W / 2, oy = H / 2;                                       // a 10° grid, like a plot
+ cx.strokeStyle = K.grid; cx.lineWidth = 1; cx.beginPath();
+ for (let x = ox % step; x < W; x += step) { cx.moveTo(Math.round(x) + .5, 0); cx.lineTo(Math.round(x) + .5, H); }
+ for (let y = oy % step; y < H; y += step) { cx.moveTo(0, Math.round(y) + .5); cx.lineTo(W, Math.round(y) + .5); }
  cx.stroke();
+ cx.strokeStyle = K.axis; cx.beginPath(); cx.moveTo(Math.round(ox) + .5, 0); cx.lineTo(Math.round(ox) + .5, H); cx.moveTo(0, Math.round(oy) + .5); cx.lineTo(W, Math.round(oy) + .5); cx.stroke();
+ cx.font = '400 10px JetBrains Mono, monospace'; cx.fillStyle = K.mute; cx.textAlign = 'center';
+ for (let d = -60; d <= 60; d += 20) { const x = ox + d / s.k; if (x > 20 && x < W - 20 && d) cx.fillText((d > 0 ? '+' : '') + d + '°', x, H - 8); }
+ cx.textAlign = 'left';
+ for (let d = -40; d <= 40; d += 20) { const y = oy - d / s.k; if (y > 14 && y < H - 24 && d) cx.fillText((d > 0 ? '+' : '') + d + '°', 6, y - 4); }
+ cx.fillText('Pan', W - 36, oy - 6); cx.fillText('Tilt', ox + 6, 14);
+ const pv = s.pivot(), sc = sCol(s);
+ const turret = () => {
+  const a = s.angle();
+  cx.save(); cx.lineWidth = 1.6; cx.strokeStyle = K.ink; cx.fillStyle = K.paper; cx.lineJoin = 'round';
+  cx.beginPath(); cx.moveTo(pv.x - 44, pv.y + 60); cx.lineTo(pv.x - 26, pv.y + 12); cx.lineTo(pv.x + 26, pv.y + 12); cx.lineTo(pv.x + 44, pv.y + 60); cx.closePath(); cx.fill(); cx.stroke();
+  cx.translate(pv.x, pv.y); cx.rotate(a);
+  TD.rr(cx, 13, -5.5, s.muzzle - 13, 11, 3); cx.fill(); cx.stroke();
+  cx.fillStyle = K.acc; TD.rr(cx, s.muzzle - 8, -5.5, 8, 11, 2); cx.fill(); cx.stroke();
+  cx.fillStyle = K.paper; TD.rr(cx, -21, -15, 42, 30, 9); cx.fill(); cx.stroke();
+  cx.beginPath(); cx.arc(-5, 0, 6.5, 0, 7); cx.stroke();
+  cx.fillStyle = sc; cx.beginPath(); cx.arc(-5, 0, 2.6, 0, 7); cx.fill();
+  cx.restore();
+ };
+ if (!s.head) { TD.drone(cx, s, pal); turret(); return; }
+ const ap = s.aim(), ang = s.angle(), tip = { x: pv.x + Math.cos(ang) * s.muzzle, y: pv.y + Math.sin(ang) * s.muzzle };
+ cx.strokeStyle = 'rgba(229,55,43,.5)'; cx.lineWidth = 1.2; cx.setLineDash([1.5, 4.5]); cx.lineCap = 'round';
+ cx.beginPath(); cx.moveTo(tip.x, tip.y); cx.lineTo(ap.x, ap.y); cx.stroke(); cx.setLineDash([]);
+ for (const d of s.darts) { const u = Math.hypot(d.vx, d.vy); cx.strokeStyle = d.c ? '#8b5cf6' : '#2e9e5b'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(d.x - d.vx / u * 13, d.y - d.vy / u * 13); cx.lineTo(d.x, d.y); cx.stroke(); }
+ cx.lineCap = 'butt';
+ TD.bursts(cx, s, pal);
+ TD.drone(cx, s, pal);
+ const t = tracked(s);
+ if (t) { const q = 34, L = 10; cx.strokeStyle = sc; cx.lineWidth = 1.5; cx.beginPath();
+  for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const x = t.x + dx * q, y = t.y + dy * q; cx.moveTo(x - dx * L, y); cx.lineTo(x, y); cx.lineTo(x, y - dy * L); }
+  cx.stroke(); }
+ turret();
 };
 
-let running = false;
-const loop = now => {
- const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
- const err = step(dt); frame(err);
- if (scrollY < H) requestAnimationFrame(loop); else { running = false; last = 0; }
+const states = $$('#states i'), rErr = $('#r-err'), rLead = $('#r-lead'), rHits = $('#r-hits');
+let lastState = '', tick = 0;
+const onFrame = s => {
+ if (s.state !== lastState) { lastState = s.state; states.forEach(e => e.classList.toggle('on', e.dataset.s === s.state)); }
+ const now = performance.now(); if (now - tick < 120) return; tick = now;
+ const r = s.readout();
+ rErr.textContent = r.err === '--' ? '--' : r.err + '°'; rLead.textContent = r.lead + ' ms'; rHits.textContent = `${r.hits} of ${r.shots}`;
 };
-const onScroll = () => {
- const y = scrollY, f = Math.min(1, y / (H * .7));
- over.style.opacity = 1 - f; over.style.transform = `translateY(${-y * .15}px)`;
- cv.style.opacity = 1 - Math.min(1, y / H) * .85;
- nav.classList.toggle('solid', y > H - 90);
- if (!still && y < H && !running) { running = true; requestAnimationFrame(loop); }
-};
-addEventListener('scroll', onScroll, { passive: true });
-if (still) {                                    // reduced motion: one still frame, locked on
- for (let i = 0; i < 40; i++) step(1 / 60);
- frame(0);
-} else { running = true; requestAnimationFrame(loop); }
-onScroll();
+const stage = $('#stage');
+const T = mountTurret({ canvas: $('#cv'), host: stage, draw, onFrame, sim: { pivot, autoPos, muzzle: 62, fov: 120, minW: 700 } });
+T.setAutoFly(false);
+T.bind($('#k-fly'), 'fly').bind($('#k-pred'), 'predict');
+const inside = v => { T.sim.inside = v; };
+stage.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') inside(true); });
+stage.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' || e.buttons) inside(true); });
+stage.addEventListener('pointerdown', () => inside(true));
+stage.addEventListener('pointerup', e => { if (e.pointerType === 'touch') inside(false); });
+stage.addEventListener('pointercancel', () => inside(false));
+stage.addEventListener('pointerleave', () => inside(false));
+addEventListener('keydown', e => {
+ if (e.key.toLowerCase() !== 's' || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+ if ((e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) || document.querySelector('dialog[open]')) return;
+ if (stage.getBoundingClientRect().bottom < 0) return;
+ setServo(!realServo);
+});
 }
 </script>
 </body>
