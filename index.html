@@ -209,7 +209,11 @@ dialog::backdrop{background:rgba(30,30,30,.45)}
 .gb{position:relative;height:300px;background:#111;border:1px solid var(--hair)}
 .gb>video,.gb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .gb.paper{background:#fff}.gb>a{position:absolute;inset:0;cursor:zoom-in}.gb>a>img{width:100%;height:100%;object-fit:contain}
-.dls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.dls.x{margin:12px 0 0}
+.dls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+#pdfdlg{width:80vw;height:85vh;max-height:none;overflow:hidden}#pdfdlg[open]{display:flex;flex-direction:column}
+#pdfdlg .d-band{align-items:center;padding-top:16px;padding-bottom:14px}#pdfdlg .acts{display:flex;gap:10px;flex:none}
+#pdfdlg iframe{flex:1;width:100%;border:0;background:#525659}
+@media(max-width:760px){#pdfdlg{width:calc(100% - 16px);height:88vh}#pdfdlg .d-band{flex-wrap:wrap}}
 .gal .g.two{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .two figure.wide{grid-column:auto}.gal .two .gb{height:auto;aspect-ratio:16/10}
 .notes2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:30px 0 20px}
 .notes2>div{border-left:3px solid var(--acc);background:#f7f5fd;padding:14px 16px}
@@ -293,6 +297,7 @@ dialog::backdrop{background:rgba(30,30,30,.45)}
 <footer class="foot wrap"><span>Veer Agarwal · NYU Tandon ECE 2029</span><a href="#top">Back to top ↑</a></footer>
 
 <dialog id="dlg" aria-labelledby="d-title"></dialog>
+<dialog id="pdfdlg" aria-labelledby="pdf-title"></dialog>
 
 <script>/* ===================================================================
    CONTENT AND SHARED CODE
@@ -452,7 +457,7 @@ const EXP = [
    text: "ROS 2 test harness for the vision aiming pipeline, gimbal lag debugging in STM32 firmware, and a Gazebo model of the Sentry robot deployed to a Jetson AGX Orin.", link: "arc" },
  { now: true, when: "September 2026 to now", title: "Torch HPC", sub: "NYU Vertically Integrated Project",
    text: "Supporting administration of NYU's Torch supercomputer (Linux cluster, SLURM) and learning parallel computing workflows.",
-   file: { href: "downloads/Torch-HPC-VIP-Cloud-Bursting-Final-Presentation.pdf", label: "View my team's final presentation" } },
+   file: { href: "downloads/Torch-HPC-VIP-Cloud-Bursting-Final-Presentation.pdf", label: "See my team's final presentation", title: "Torch HPC VIP: cloud bursting final presentation" } },
  { when: "Fall 2026", title: "Research assistant, Akamai Technologies", sub: "Remote",
    text: "Studied how cloud and edge infrastructure can support robots, using a ROS 2 and Gazebo simulation." },
  { when: "Summer 2026", title: "Engineering intern, Frontier Metals", sub: "Clifton, NJ",
@@ -1116,7 +1121,19 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 render();
 
 /* experience, skills */
-$('#xp tbody').innerHTML = EXP.map(x => `<tr><td>${x.when}${x.now ? '<br><span class="now">Current</span>' : ''}</td><td><b>${x.title}</b><span class="r">${x.sub}</span></td><td>${x.text}${x.link ? `<br><a href="#${x.link}">Read the RoboMaster write-up →</a>` : ''}${x.file ? `<div class="dls x"><a class="btn" href="${x.file.href}" target="_blank" rel="noopener">${ico('file')}${x.file.label}</a></div>` : ''}</td></tr>`).join('');
+$('#xp tbody').innerHTML = EXP.map(x => `<tr><td>${x.when}${x.now ? '<br><span class="now">Current</span>' : ''}</td><td><b>${x.title}</b><span class="r">${x.sub}</span></td><td>${x.text}${x.link ? `<br><a href="#${x.link}">Read the RoboMaster write-up →</a>` : ''}${x.file ? `<br><a href="${x.file.href}" data-pdf data-title="${x.file.title}">${x.file.label} →</a>` : ''}</td></tr>`).join('');
+const pdfDlg = $('#pdfdlg');
+const closePdf = () => { if (pdfDlg.open) pdfDlg.close(); pdfDlg.innerHTML = ''; };
+$('#xp').addEventListener('click', e => {
+ const a = e.target.closest('a[data-pdf]'); if (!a) return;
+ e.preventDefault();
+ const href = a.getAttribute('href'), t = a.dataset.title || a.textContent;
+ pdfDlg.innerHTML = `<div class="d-band"><h2 id="pdf-title">${t}</h2><div class="acts"><a class="d-x" href="${href}" target="_blank" rel="noopener">Open in new tab ${ico('arrow')}</a><button type="button" class="d-x" id="pdf-x">Close ${ico('x')}</button></div></div><iframe src="${href}#view=FitH" title="${t}"></iframe>`;
+ $('#pdf-x').addEventListener('click', closePdf);
+ try { pdfDlg.showModal(); } catch (_) { pdfDlg.setAttribute('open', ''); }
+});
+pdfDlg.addEventListener('click', e => { if (e.target === pdfDlg) closePdf(); });
+pdfDlg.addEventListener('close', () => { pdfDlg.innerHTML = ''; });
 $('#sk tbody').innerHTML = SK.map(([a, t, i]) => `<tr><td><span class="ai">${ico(i)}${a}</span></td><td>${t}</td></tr>`).join('');
 
 /* about */
