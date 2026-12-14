@@ -208,6 +208,8 @@ dialog::backdrop{background:rgba(30,30,30,.45)}
 .gal figure.wide{grid-column:span 2}
 .gb{position:relative;height:300px;background:#111;border:1px solid var(--hair)}
 .gb>video,.gb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gb.paper{background:#fff}.gb>a{position:absolute;inset:0;cursor:zoom-in}.gb>a>img{width:100%;height:100%;object-fit:contain}
+.dls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .gal .g.two{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .two figure.wide{grid-column:auto}.gal .two .gb{height:auto;aspect-ratio:16/10}
 .notes2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:30px 0 20px}
 .notes2>div{border-left:3px solid var(--acc);background:#f7f5fd;padding:14px 16px}
@@ -395,17 +397,30 @@ const P = [
  { id: "glove", title: "Gesture-control glove", when: "Introduction to Engineering and Design, NYU, fall 2025",
    tags: ["Embedded"],
    short: "A wearable glove that works as a computer mouse over Bluetooth.",
-   stats: [],
+   stats: [["About $54", "parts cost per glove"], ["$2,899", "a pair of MiMu gloves, for comparison"], ["5", "mouse functions from hand tilt and four fingertip pads"]],
    bullets: [
-    ["Hardware", "An ESP32 with an MPU-6050 IMU and capacitive touch sensors on a glove."],
-    ["Firmware", "C++ firmware that turns hand motion and touches into mouse input and sends it to a computer over Bluetooth Low Energy."]],
-   tools: "ESP32, MPU-6050 IMU, capacitive touch sensors, C++, Arduino IDE, BLE",
+    ["My role", "Circuitry Lead on a four-person team, with Fernando Cardoso (project manager), Ivan Cholakov (design and CAD) and Monica Rosales Hernandez (code). I designed and built the circuit: an ESP32 on a breadboard wired to an MPR121 capacitive touch controller, an MPU-6050 IMU, a Bluetooth module and a step-down regulator from a 9 V battery, on a shared ground and I2C bus."],
+    ["Hardware", "An ESP32 with an MPU-6050 IMU and capacitive touch sensors on a glove, under a 3D-printed Fusion 360 casing on the back of the hand."],
+    ["Controls", "Tilting the hand moves the cursor. The thumb taps a pad on each fingertip: index for left click, middle (held while tilting the wrist) to scroll up or down, ring for right click, and pinky for the options button (middle click). An LED blinks until Bluetooth pairs, then stays on."],
+    ["Firmware", "C++ firmware that turns hand motion and touches into mouse input and sends it to a computer over Bluetooth Low Energy."],
+    ["Problems we solved", "The Arduino Nano we planned on couldn't act as a mouse to the computer, so we switched to the ESP32. We tuned the MPR121 touch thresholds so real presses register and noise doesn't, tuned the IMU's filtering and tilt thresholds to stop cursor drift, and fixed sensor startup failures by securing the I2C wiring and the common ground."],
+    ["Results", "It passed Benchmark A, Benchmark B and Commissioning on time with no penalties. In testing it moved the cursor, left-clicked, right-clicked, scrolled up and down, and opened the options menu."]],
+   tools: "ESP32, MPU-6050 IMU, MPR121 capacitive touch controller, C++, Arduino IDE, BLE, Fusion 360, 3D printing",
    learned: "How to use a microcontroller with multiple sensors at once, reading an MPU-6050 IMU and capacitive touch sensors on an ESP32, turn those readings into mouse movement and clicks in C++ firmware, and transmit that data to a computer over Bluetooth Low Energy.",
-   next: "",
+   next: "Add a power switch and a rechargeable battery with a door in the casing, solder the circuit in place of the breadboard to make it smaller, and add two-finger gestures like zoom.",
    code: "https://github.com/veer-agarwal/ESP32_hand_gesture_mouse",
+   files: [
+    { href: "downloads/Handy-Hand-Final-Design-Report.pdf", label: "Final design report (PDF)" },
+    { href: "downloads/Handy-Hand-Presentation.pdf", label: "Presentation slide (PDF)" }],
    video: "media/glove-mouse-test.mp4", aspect: 9 / 16,
    gallery: [
-    { src: "media/glove-mouse-test.mp4", tall: true, label: "Mouse test", note: "Using the glove on an online mouse test: moving the cursor, clicking and opening the right-click menu." }] },
+    { src: "media/glove-mouse-test.mp4", tall: true, label: "Mouse test", note: "Using the glove on an online mouse test: moving the cursor, clicking and opening the right-click menu." },
+    { src: "media/glove-cad-top.jpg", paper: true, zoom: true, label: "CAD model, top view", note: "The final Fusion 360 model, with the casing over the circuit on the back of the hand." },
+    { src: "media/glove-cad-side.jpg", wide: true, paper: true, zoom: true, label: "CAD model, side view", note: "The casing has five holes for the wires out to the fingertip pads and the battery." },
+    { src: "media/glove-cad-inside.jpg", paper: true, zoom: true, label: "CAD model without the casing", note: "The breadboard circuit on the back of the hand and a touch pad on each fingertip." },
+    { src: "media/glove-circuit.png", paper: true, zoom: true, label: "Circuit diagram", note: "The four fingertip touch pads, the touch controller, the IMU and the ESP32 on a breadboard, powered from a 9 V battery through a step-down regulator." },
+    { src: "media/glove-flowchart.png", paper: true, zoom: true, label: "Code flowchart", note: "The firmware checks every part at startup and shows an error if one fails. Each loop then reads the pads and the IMU, works out the gesture and sends it over Bluetooth." },
+    { src: "media/glove-final.jpg", wide: true, zoom: true, label: "The finished glove", note: "Top and bottom views, with the thumb cut out of the work glove." }] },
  { id: "droid", wip: true, title: "Autonomous D-O droid", when: "Personal project, in progress",
    tags: ["Embedded", "Perception"],
    short: "A self-driving, voice-responsive version of the open-source D-O v2 droid, with a custom control board.",
@@ -1125,9 +1140,10 @@ const open = (p, { prev, next }) => {
    ${stats}
    <h3 class="ss">Description</h3>
    <ul class="desc">${p.bullets.map(([h, t]) => `<li><b>${h}.</b> ${t}</li>`).join('')}</ul>
-   ${rest.length ? `<div class="gal"><h3 class="ss">The process</h3><div class="g${two ? ' two' : ''}">${rest.map((g, i) => `<figure class="${g.wide ? 'wide' : ''}"><div class="gb">${mediaTag(g)}</div><figcaption><b>Figure ${i + 2}. ${g.label}.</b> ${g.note || ''}</figcaption></figure>`).join('')}</div></div>` : ''}
+   ${rest.length ? `<div class="gal"><h3 class="ss">The process</h3><div class="g${two ? ' two' : ''}">${rest.map((g, i) => `<figure class="${g.wide ? 'wide' : ''}"><div class="gb${g.paper ? ' paper' : ''}">${g.zoom ? `<a href="${g.src}" target="_blank" rel="noopener" title="Open full size">${mediaTag(g)}</a>` : mediaTag(g)}</div><figcaption><b>Figure ${i + 2}. ${g.label}.</b> ${g.note || ''}</figcaption></figure>`).join('')}</div></div>` : ''}
    <div class="notes2"><div><h4>What I learned</h4><p>${p.learned}</p></div>${p.next ? `<div><h4>Next</h4><p>${p.next}</p></div>` : ''}</div>
    <p class="tools"><b>Tools:</b> ${p.tools}</p>
+   ${p.files && p.files.length ? `<div class="dls">${p.files.map(f => `<a class="btn" href="${f.href}" download>${ico('file')}${f.label}</a>`).join('')}</div>` : ''}
    ${p.code ? `<a class="btn" href="${p.code}" target="_blank" rel="noopener">${ico('github')}See the code</a>` : ''}
    <nav class="pgr" aria-label="More projects"><a href="#${prev.id}">← ${prev.title}</a><a href="#${next.id}">${next.title} →</a></nav>
   </div>`;
