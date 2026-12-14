@@ -461,7 +461,9 @@ const EXP = [
  { when: "Fall 2026", title: "Research assistant, Akamai Technologies", sub: "Remote",
    text: "Studied how cloud and edge infrastructure can support robots, using a ROS 2 and Gazebo simulation." },
  { when: "Summer 2026", title: "Engineering intern, Frontier Metals", sub: "Clifton, NJ",
-   text: "Helped build the scrapyard's operations web app from scratch (Flask, React, Supabase), read live weights from Optima and Rice Lake pallet scales over RS232-to-Ethernet, expanded the PoE camera system with FFmpeg HLS streaming, and scoped a Siemens mobile HMI upgrade for crane and granulator control." }
+   text: "Helped build the scrapyard's operations web app from scratch (Flask, React, Supabase), read live weights from Optima and Rice Lake pallet scales over RS232-to-Ethernet, expanded the PoE camera system with FFmpeg HLS streaming, and scoped a Siemens mobile HMI upgrade for crane and granulator control.",
+   repos: [{ href: "https://github.com/veer-agarwal/ScrapyardOperationsStreamlining", label: "See the operations app code" },
+           { href: "https://github.com/veer-agarwal/ScrapyardFixitTicket", label: "See the fix-it ticket code" }] }
 ];
 
 /* [area, items, icon, short area name for icons or charts] */
@@ -1121,7 +1123,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 render();
 
 /* experience, skills */
-$('#xp tbody').innerHTML = EXP.map(x => `<tr><td>${x.when}${x.now ? '<br><span class="now">Current</span>' : ''}</td><td><b>${x.title}</b><span class="r">${x.sub}</span></td><td>${x.text}${x.link ? `<br><a href="#${x.link}">Read the RoboMaster write-up →</a>` : ''}${x.file ? `<br><a href="${x.file.href}" data-pdf data-title="${x.file.title}">${x.file.label} →</a>` : ''}</td></tr>`).join('');
+$('#xp tbody').innerHTML = EXP.map(x => `<tr><td>${x.when}${x.now ? '<br><span class="now">Current</span>' : ''}</td><td><b>${x.title}</b><span class="r">${x.sub}</span></td><td>${x.text}${x.link ? `<br><a href="#${x.link}">Read the RoboMaster write-up →</a>` : ''}${x.file ? `<br><a href="${x.file.href}" data-pdf data-title="${x.file.title}">${x.file.label} →</a>` : ''}${x.repos ? x.repos.map(r => `<br><a href="${r.href}" target="_blank" rel="noopener">${r.label} →</a>`).join('') : ''}</td></tr>`).join('');
 const pdfDlg = $('#pdfdlg');
 const closePdf = () => { if (pdfDlg.open) pdfDlg.close(); pdfDlg.innerHTML = ''; };
 document.addEventListener('click', e => {
