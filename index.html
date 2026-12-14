@@ -1124,10 +1124,10 @@ render();
 $('#xp tbody').innerHTML = EXP.map(x => `<tr><td>${x.when}${x.now ? '<br><span class="now">Current</span>' : ''}</td><td><b>${x.title}</b><span class="r">${x.sub}</span></td><td>${x.text}${x.link ? `<br><a href="#${x.link}">Read the RoboMaster write-up →</a>` : ''}${x.file ? `<br><a href="${x.file.href}" data-pdf data-title="${x.file.title}">${x.file.label} →</a>` : ''}</td></tr>`).join('');
 const pdfDlg = $('#pdfdlg');
 const closePdf = () => { if (pdfDlg.open) pdfDlg.close(); pdfDlg.innerHTML = ''; };
-$('#xp').addEventListener('click', e => {
- const a = e.target.closest('a[data-pdf]'); if (!a) return;
+document.addEventListener('click', e => {
+ const a = e.target.closest(`a[data-pdf], a[href="${SITE.resume}"]`); if (!a || pdfDlg.contains(a)) return;
  e.preventDefault();
- const href = a.getAttribute('href'), t = a.dataset.title || a.textContent;
+ const href = a.getAttribute('href'), t = a.dataset.title || (href === SITE.resume ? 'Resume' : a.textContent.trim());
  pdfDlg.innerHTML = `<div class="d-band"><h2 id="pdf-title">${t}</h2><div class="acts"><a class="d-x" href="${href}" target="_blank" rel="noopener">Open in new tab ${ico('arrow')}</a><button type="button" class="d-x" id="pdf-x">Close ${ico('x')}</button></div></div><iframe src="${href}#view=FitH" title="${t}"></iframe>`;
  $('#pdf-x').addEventListener('click', closePdf);
  try { pdfDlg.showModal(); } catch (_) { pdfDlg.setAttribute('open', ''); }
