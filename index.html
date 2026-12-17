@@ -103,12 +103,14 @@ img{display:block;max-width:100%}
 .chk kbd{font:700 10.5px var(--mono);border:1px solid var(--hair);padding:0 4px;color:var(--mute)}
 .ro1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:2px;font:400 12.5px var(--mono);color:var(--mute)}
 .ro1 b{color:var(--ink);font-weight:500}
+/* keep the code link on its own line so the stats row never changes height as the counters grow (that re-centered the hero and nudged the figure) */
+.ro1::after{content:"";flex-basis:100%;order:1;margin-top:-4px}
 .states{display:inline-flex;gap:8px}
 .states i{font-style:normal;color:#b5b5b5}
 .states i.on{color:var(--ink);font-weight:700}
 .states i[data-s=LOCK].on{color:var(--acc)}
 .states i[data-s=FIRE].on{color:var(--fire)}
-.hf .code{margin-left:auto;font:500 13px var(--mono);color:var(--acc);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.hf .code{order:2;margin-left:auto;font:500 13px var(--mono);color:var(--acc);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media(max-width:980px){#top{min-height:0}.hgrid{grid-template-columns:minmax(0,1fr)}.hf{width:100%}.frame{aspect-ratio:4/4.3;max-height:78svh}}
 @media(max-width:640px){.facts3{grid-template-columns:minmax(0,1fr)}.meta{gap:4px 18px}}
 /* projects */
@@ -444,7 +446,7 @@ const P = [
    bullets: [
     ["Brain", "A Raspberry Pi 5 running the droid, with a USB camera and a microphone board for on-board vision and voice commands."],
     ["Custom PCB", "A control board I'm designing in KiCad for power regulation, motor drive and an RC receiver for manual override. I milled and drilled the first board on an LPKF ProtoMat S104 at the NYU makerspace, running the job from LPKF CircuitPro."],
-    ["Status", "Parts are in, the Pi is set up, the first custom board is milled, and the 3D printing is split between the two of us."]],
+    ["Status", "Parts are in, the Pi is set up, the first custom board is milled, and the 3D printing is done."]],
    tools: "Raspberry Pi 5, KiCad, LPKF ProtoMat S104, LPKF CircuitPro, Python, gearmotors and motor driver, servos, 3D printing",
    learned: "How to design a PCB in KiCad from schematic to layout, with power regulation, motor drivers and an RC receiver input on one board, and how to fit a Raspberry Pi 5, camera, microphone, power and motors into a compact 3D-printed body.",
    next: "Bring up the custom board and get the droid driving under its own control.",
