@@ -437,34 +437,23 @@ const P = [
     { src: "media/glove-circuit.png", paper: true, zoom: true, label: "Circuit diagram", note: "The four fingertip touch pads, the touch controller, the IMU and the ESP32 on a breadboard, powered from a 9 V battery through a step-down regulator." },
     { src: "media/glove-flowchart.png", paper: true, zoom: true, label: "Code flowchart", note: "The firmware checks every part at startup and shows an error if one fails. Each loop then reads the pads and the IMU, works out the gesture and sends it over Bluetooth." },
     { src: "media/glove-final.jpg", wide: true, zoom: true, label: "The finished glove", note: "Top and bottom views, with the thumb cut out of the work glove." }] },
- { id: "pcb", title: "Milled circuit board", when: "NYU makerspace, December 2026",
-   tags: ["Embedded"],
-   short: "A two-sided circuit board I milled and drilled on an LPKF ProtoMat S104 at the NYU makerspace.",
-   stats: [],
-   bullets: [
-    ["Machine", "An LPKF ProtoMat S104 milling machine, which cuts the copper away around each trace and drills the holes."],
-    ["Software", "The job ran from LPKF CircuitPro, which shows the board layout and the machining steps on screen."],
-    ["Board", "Copper traces on both sides, drilled holes and two mounting holes."]],
-   tools: "LPKF ProtoMat S104, LPKF CircuitPro",
-   learned: "", next: "", code: "",
-   video: "media/pcb-mill-head.mp4", aspect: 9 / 16,
-   gallery: [
-    { src: "media/pcb-board-both-sides.jpg", label: "The finished board", note: "Both sides of the board after milling and drilling." },
-    { src: "media/pcb-mill-head.mp4", tall: true, label: "Milling the traces", note: "The S104's head cutting the traces into the copper." },
-    { src: "media/pcb-at-the-s104.jpg", tall: true, zoom: true, label: "Off the machine", note: "The board, still in the copper sheet it was cut from, in front of the S104." },
-    { src: "media/pcb-circuitpro.jpg", tall: true, zoom: true, label: "Setting up the job", note: "LPKF CircuitPro on the screen beside the ProtoMat." }] },
  { id: "droid", wip: true, title: "Autonomous D-O droid", when: "Personal project, in progress",
    tags: ["Embedded", "Perception"],
    short: "A self-driving, voice-responsive version of the open-source D-O v2 droid, with a custom control board.",
    stats: [],
    bullets: [
     ["Brain", "A Raspberry Pi 5 running the droid, with a USB camera and a microphone board for on-board vision and voice commands."],
-    ["Custom PCB", "A control board I'm designing in KiCad for power regulation, motor drive and an RC receiver for manual override."],
-    ["Status", "Parts are in, the Pi is set up, and the 3D printing is split between the two of us."]],
-   tools: "Raspberry Pi 5, KiCad, Python, gearmotors and motor driver, servos, 3D printing",
+    ["Custom PCB", "A control board I'm designing in KiCad for power regulation, motor drive and an RC receiver for manual override. I milled and drilled the first board on an LPKF ProtoMat S104 at the NYU makerspace, running the job from LPKF CircuitPro."],
+    ["Status", "Parts are in, the Pi is set up, the first custom board is milled, and the 3D printing is split between the two of us."]],
+   tools: "Raspberry Pi 5, KiCad, LPKF ProtoMat S104, LPKF CircuitPro, Python, gearmotors and motor driver, servos, 3D printing",
    learned: "How to design a PCB in KiCad from schematic to layout, with power regulation, motor drivers and an RC receiver input on one board, and how to fit a Raspberry Pi 5, camera, microphone, power and motors into a compact 3D-printed body.",
    next: "Bring up the custom board and get the droid driving under its own control.",
-   code: "", video: "", aspect: 16 / 10, gallery: [] },
+   code: "", video: "media/pcb-mill-head.mp4", aspect: 9 / 16,
+   gallery: [
+    { src: "media/pcb-board-both-sides.jpg", label: "The droid's custom PCB", note: "Both sides of the control board after milling and drilling." },
+    { src: "media/pcb-mill-head.mp4", tall: true, label: "Milling the board", note: "The LPKF ProtoMat S104 cutting the traces into the copper." },
+    { src: "media/pcb-at-the-s104.jpg", tall: true, zoom: true, label: "Off the machine", note: "The board, still in the copper sheet it was cut from, in front of the S104." },
+    { src: "media/pcb-circuitpro.jpg", tall: true, zoom: true, label: "Setting up the job", note: "LPKF CircuitPro on the screen beside the ProtoMat." }] },
  { id: "stats", demo: true, title: "Volleyball stats web app", when: "For NYU men's volleyball, fall 2026",
    tags: ["Software"],
    short: "A phone web app my team's manager uses to log live serve and pass stats during games and practices. Open it to try a live demo.",
@@ -1036,14 +1025,6 @@ const SCH = {
   `<rect x="172" y="150" width="56" height="38" fill="#fff"/><rect x="182" y="157" width="20" height="13"/><rect x="208" y="170" width="12" height="10" stroke="${AC}"/></g>` +
   CO(256, 84, 316, 58, 'capacitive touch pads', 1) + CO(212, 186, 120, 170, 'ESP32', -1) + CO(234, 198, 120, 214, 'MPU-6050 IMU', -1) + CO(248, 206, 316, 236, 'BLE to computer', 1) +
   Tm(20, 288, 'GLOVE · TOP VIEW')),
- pcb: () => SV(
-  `<rect x="112" y="62" width="256" height="160" rx="3" fill="#fff"/><circle cx="196" cy="98" r="7"/><circle cx="196" cy="186" r="7"/>` +
-  ['136,84 136,196', '158,84 158,150 182,170 182,200', '224,82 224,140 262,140 262,206', '246,82 246,118 282,118', '300,80 300,118 330,130 344,206', '214,206 214,180 240,170 240,160', '296,206 296,170 314,160']
-   .map(t => Ln(t, `stroke="${AC}" stroke-width="3"`)).join('') +
-  [[136, 84], [136, 196], [158, 84], [182, 200], [224, 82], [262, 206], [246, 82], [282, 118], [300, 80], [344, 206], [214, 206], [240, 160], [296, 206], [314, 160]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="#fff"/>`).join('') +
-  [312, 324, 336, 348].map(x => `<circle cx="${x}" cy="92" r="2"/>`).join('') +
-  CO(338, 176, 390, 244, 'milled trace', 1) + CO(348, 92, 390, 44, 'drilled hole', 1) + CO(196, 186, 96, 246, 'mounting hole', -1) +
-  Tm(20, 288, 'CIRCUIT BOARD · TOP VIEW')),
  droid: () => SV(
   GR(40, 440, 262) +
   `<circle cx="230" cy="198" r="62" fill="#fff"/><circle cx="230" cy="198" r="46" stroke="${MU}" stroke-dasharray="4 3"/>` +
@@ -1064,7 +1045,7 @@ const SCH = {
   CO(286, 199, 324, 199, 'undo last', 1) + CO(282, 221, 324, 240, 'queues if Wi-Fi drops', 1) +
   Tm(20, 288, 'PHONE · FRONT VIEW'))
 };
-const CAP = { turret: 'Side view: pan-tilt, dart blaster, camera and laser.', arc: 'Side view of the Sentry as modeled in Gazebo.', arm: 'Side view of the SO-101 arm picking up the block.', glove: 'Top view of the glove.', pcb: 'Top view of the milled board.', droid: 'Side view of the D-O droid. In progress.', stats: 'Front view of the app on a phone.' };
+const CAP = { turret: 'Side view: pan-tilt, dart blaster, camera and laser.', arc: 'Side view of the Sentry as modeled in Gazebo.', arm: 'Side view of the SO-101 arm picking up the block.', glove: 'Top view of the glove.', droid: 'Side view of the D-O droid. In progress.', stats: 'Front view of the app on a phone.' };
 const capOf = p => CAP[p.id] + (p.video ? ' Hover the drawing to play the video.' : p.demo ? ' Hover the drawing to try the app.' : '');
 let filter = 'All';
 const card = p => {
